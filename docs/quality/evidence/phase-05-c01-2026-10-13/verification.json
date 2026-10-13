@@ -1,0 +1,60 @@
+{
+	"date": "2026-10-13",
+	"chunk": "P05-C01",
+	"status": "complete_locally",
+	"implementationBranch": "codex/p05-c01-scoped-support",
+	"integrationBaseline": "local main",
+	"checks": {
+		"postgresqlRegression": {
+			"passedCases": 376,
+			"isolatedSuites": 25,
+			"log": "broad-postgresql-and-fixture-diagnostic.log",
+			"runnerExit": 1,
+			"note": "All 25 PostgreSQL suites passed. The subsequent promotion HTTP fixture ran twice and conflicted on its fixed code. The runner was corrected to invoke it once; final-integration.log proves all built smoke checks after that fix."
+		},
+		"finalIntegration": {
+			"command": "FOUNDATION_TEST_FILE=libs/platform-core/src/lib/support-cases.integration.ts pnpm nx run platform-core:test-integration",
+			"exitCode": 0,
+			"caseScenarios": 11,
+			"log": "final-integration.log",
+			"includes": [
+				"51-migration compatibility",
+				"populated supported upgrade",
+				"disposable restore rehearsal",
+				"controlled Google callback and actual local MFA enrollment/challenges",
+				"all built Booking/goods/mixed/Finance/earning/case HTTP and worker smoke checks"
+			]
+		},
+		"workspace": {
+			"command": "pnpm nx run-many -t lint,typecheck,test --projects=contracts,platform-core,api,worker,web --parallel=3",
+			"exitCode": 0,
+			"unitTests": 123,
+			"workerTestsSkipped": 1,
+			"log": "workspace-final.log",
+			"finalIntegrationTestSourceChecks": ["final-types.log", "final-lint.log"]
+		},
+		"builds": ["api-worker-build.log", "web-build.log"],
+		"localDatabase": {
+			"migrations": 51,
+			"cases": 0,
+			"caseEvents": 0,
+			"supportGrants": 0,
+			"log": "local-migration.log"
+		},
+		"audits": ["docs:check", "contracts:check", "prettier", "git diff --check"]
+	},
+	"scope": [
+		"Owned exact goods line/quantity or Booking; required structured private text evidence",
+		"Support/return/dispute intake, exact existing ReturnCase linkage, original paid policies",
+		"Expiring scoped Support grant, fresh-MFA triage, participant communication",
+		"Immutable complete history, provenance, atomic audit/outbox, scoped private recovery/replay"
+	],
+	"boundaries": [
+		"All development/testing on the user local machine; no staging/remote host or deployment",
+		"No live funds or target provider acceptance",
+		"Evidence is structured text; arbitrary attachment IDs/URLs rejected; scanned attachment integration is separate",
+		"Return/dispute financial resolution/freezes remain C02; aftercare UI C10; privacy rights C08",
+		"Formal phase entry/exit, independent accessibility, governing retention, target recovery and public release remain open"
+	],
+	"nextChunk": "P05-C02"
+}

@@ -83,12 +83,16 @@ try {
 			))
 	)
 		run(['exec', 'node', 'tools/check-booking-holds.mjs'], { JUNCTION_RUNTIME_MODE: 'local' })
+	if (!authProbe && focusedTestName && /Phase 05 scoped support cases/i.test(focusedTestName))
+		run(['exec', 'node', 'tools/check-promotions-commission.mjs'], { JUNCTION_RUNTIME_MODE: 'local', CASE_HTTP_CHECK: '1' })
+
 	if (
 		!authProbe &&
 		(!focusedTestName || /atomic mixed hold|mixed payment inbox|mixed Purchase split|component earnings|reconciliation and payouts/i.test(focusedTestName))
 	)
 		run(['exec', 'node', 'tools/check-promotions-commission.mjs'], {
 			JUNCTION_RUNTIME_MODE: 'local',
+			CASE_HTTP_CHECK: !focusedTestName ? '1' : '0',
 			MIXED_HOLD_HTTP_CHECK: '1',
 			EARNING_HTTP_CHECK: !focusedTestName || /component earnings|reconciliation and payouts/i.test(focusedTestName) ? '1' : '0',
 			FINANCE_HTTP_CHECK: !focusedTestName || /reconciliation and payouts/i.test(focusedTestName) ? '1' : '0',

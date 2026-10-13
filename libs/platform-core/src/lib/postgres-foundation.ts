@@ -103,6 +103,7 @@ import { applicationRuntimeMode } from './runtime.js'
 import { ServiceDefinitions } from './service-definitions.js'
 import { ServiceScheduling } from './service-scheduling.js'
 import { FinanceSettlement } from './settlement.js'
+import { ScopedSupportCases } from './support-cases.js'
 import { MediaRejectedError, VideoProcessor } from './video-processor.js'
 
 type Transaction = Prisma.TransactionClient
@@ -162,6 +163,7 @@ export class PostgresFoundation {
 	private readonly scheduling: ServiceScheduling
 	private readonly services: ServiceDefinitions
 	private readonly checkoutFinance: CheckoutFinanceConfiguration
+	private readonly cases: ScopedSupportCases
 	private readonly settlement: FinanceSettlement
 	private readonly earnings: ComponentEarnings
 	private readonly mixedPurchases: MixedPurchases
@@ -320,6 +322,13 @@ export class PostgresFoundation {
 			(tx, id) => this.mixedPayments.beforeExpiry(tx, id),
 		)
 		this.earnings = new ComponentEarnings({
+			db: this.db,
+			derive: (tx, s, o) => this.derive(tx, s, o),
+			lockWorkspace: (tx, id) => this.workspaceLock(tx, id),
+			replay: (tx, c, k, m, r, f) => this.replayOrCreate(tx, c, k, m, r, f),
+			now: goodsClock,
+		})
+		this.cases = new ScopedSupportCases({
 			db: this.db,
 			derive: (tx, s, o) => this.derive(tx, s, o),
 			lockWorkspace: (tx, id) => this.workspaceLock(tx, id),
@@ -520,6 +529,19 @@ export class PostgresFoundation {
 	readVendorPayouts(sessionId: string | undefined) {
 		return this.settlement.vendorRead(sessionId)
 	}
+	listCases(s: string | undefined) {
+		return this.cases.list(s)
+	}
+	caseIntake(sessionId: string | undefined, key: string | undefined, input: unknown) {
+		return this.cases.intake(sessionId, key, input)
+	}
+	readCase(sessionId: string | undefined, id: string) {
+		return this.cases.read(sessionId, id)
+	}
+	caseCommand(sessionId: string | undefined, key: string | undefined, id: string, input: unknown) {
+		return this.cases.command(sessionId, key, id, input)
+	}
+
 	financeCommand(sessionId: string | undefined, key: string | undefined, input: unknown) {
 		return this.settlement.command(sessionId, key, input)
 	}

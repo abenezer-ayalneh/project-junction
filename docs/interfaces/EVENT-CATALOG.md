@@ -54,3 +54,7 @@ All development and verification are local. [C06 evidence](../quality/PHASE-04-L
 ### Phase 04 C09 local Finance records
 
 `FinanceRecordCreated` commits with each immutable scoped proposal, approval, reconciliation/exception/resolution, weekly batch, component transfer reservation or controlled observation. Its payload contains record/kind/source references and `sandbox: true`; economic ledger entries continue to emit `LedgerTransactionPosted`/`LedgerTransactionReversed`. Unknown observations retain the stable transfer identity and reservations. Events do not represent external provider or bank settlement.
+
+## Local Phase 05 C01 case events — 2026-10-13
+
+`SupportCaseRecorded` carries only case ID/action and aggregate version. Customer, Vendor and acting Support workspaces receive scoped durable references, never evidence text or financial commands. Original intake, subsequent communication and triage are append-only private `SupportCaseEvent` records with actor/role, time and monotonically increasing version. Case, event, audit and outbox persist in one transaction; failure rolls them all back. Financial/dispute outcomes and notification delivery remain subsequent chunks.

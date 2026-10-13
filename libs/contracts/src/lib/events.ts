@@ -4,6 +4,7 @@ export const DomainEventSchema = z.object({
 	eventId: z.string().uuid(),
 	type: z.enum([
 		'FoundationCommandAccepted',
+		'SupportCaseRecorded',
 		'MixedComponentRefundCompleted',
 		'MixedPurchaseCommitted',
 		'MixedPaymentRequested',

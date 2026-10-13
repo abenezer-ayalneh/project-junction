@@ -1,0 +1,37 @@
+
+> nx run platform-core:lint
+
+> eslint .
+
+(node:10020) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:10020) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+/Users/abeni/Documents/projects/misc/project-junction/libs/platform-core/src/lib/local-mixed-payment.spec.ts
+  14:48  warning  Forbidden non-null assertion  @typescript-eslint/no-non-null-assertion
+  15:21  warning  Forbidden non-null assertion  @typescript-eslint/no-non-null-assertion
+
+/Users/abeni/Documents/projects/misc/project-junction/libs/platform-core/src/lib/mixed-payments.ts
+  139:25  warning  Forbidden non-null assertion  @typescript-eslint/no-non-null-assertion
+  142:63  warning  Forbidden non-null assertion  @typescript-eslint/no-non-null-assertion
+  437:7   warning  Forbidden non-null assertion  @typescript-eslint/no-non-null-assertion
+
+/Users/abeni/Documents/projects/misc/project-junction/libs/platform-core/src/lib/mixed-refunds.ts
+   79:25  warning  Forbidden non-null assertion  @typescript-eslint/no-non-null-assertion
+   89:19  warning  Forbidden non-null assertion  @typescript-eslint/no-non-null-assertion
+  204:55  warning  Forbidden non-null assertion  @typescript-eslint/no-non-null-assertion
+  247:78  warning  Forbidden non-null assertion  @typescript-eslint/no-non-null-assertion
+
+✖ 9 problems (0 errors, 9 warnings)
+
+
+
+
+ NX   Successfully ran target lint for project platform-core
+
+
+  Run duration:      13.6s
+  Cache:             0/1 hit (0%)
+  Critical path:     13.5s (1 task)
+  Recoverable time:  <1ms

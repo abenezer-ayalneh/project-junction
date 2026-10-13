@@ -33,3 +33,7 @@ Local C03 promotion participant state is `reserved` → `released` or `consumed`
 ## Phase 04 C09 local settlement simulation
 
 Approved policy → one weekly batch → per-Vendor component transfer reservation. Transfer observation is pending → unknown (reservation retained) → succeeded or failed. A terminal observation is immutable and unique; success commits exact balanced transfer postings, while failure releases eligibility only for a later weekly batch. Original batches/reservations and observations remain append-only. A proposal cannot approve itself; linked fee corrections append a reversal and exception resolution, never rewrite a ledger balance. See [financial domain implementation](../domain/PAYMENTS-LEDGER-PROMOTIONS-AND-PAYOUTS.md#local-phase-04-c09-reconciliation-and-payout-simulation--2026-10-13).
+
+## Local Phase 05 C01 case intake and triage — 2026-10-13
+
+Cases begin `open` with immutable purchased policy and component identity. Participant messages append an event/version without changing state. A scoped Support operator with fresh MFA may set `in_review`, `awaiting_customer` or `awaiting_vendor`; support assistance may become `closed`. Each triage needs a reason and expected version. Closed cases reject further commands; stale updates require reloading current history. Return/dispute closure and economic decisions remain C02. Replays return current state after current authority checks. This intake model does not change `STATE-RET-001` logistics/refund or `STATE-TRUST-001` enforcement.

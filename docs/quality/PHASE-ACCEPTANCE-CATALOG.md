@@ -149,3 +149,7 @@ TST-P03-001–004 have complete local allocation, controlled policy/delta/refund
 ## Phase 04 final local acceptance — 2026-10-13
 
 P04-C01–C10 are complete locally. TST-P04-001–004 and every Phase 04 requirement are mapped to current PostgreSQL, built HTTP/actual worker, source finance vectors and fresh served Edge evidence in the [Phase 04 final audit](./evidence/phase-04-c10-2026-10-13/acceptance-audit.md). Local earning-window and payout integration now supplies the previously deferred Phase 02–03 mixed-finance dependencies; legacy standalone commerce is not retrospectively posted. Formal provider, phase-entry/exit and public-release gates remain open.
+
+## Local Phase 05 C01 partial TST-P05-001 evidence — 2026-10-13
+
+The C01 case slice tests owned-component intake, required private evidence, original policy, participant/Support scope, fresh MFA, replay/current recovery, stale/concurrent updates and immutable atomic history. It does not accept the full TST-P05-001 financial mediation/dual-control scenario: return/dispute decisions and approved financial actions remain subsequent chunks. Formal Phase 05 acceptance is unchanged.

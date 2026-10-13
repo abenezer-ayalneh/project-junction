@@ -616,6 +616,11 @@ try {
 		const { checkComponentEarnings } = await import('./check-component-earnings.mjs')
 		await checkComponentEarnings({ repository, identity, request, owner, finance, vendor, location, product, secret })
 	}
+	if (process.env.CASE_HTTP_CHECK === '1') {
+		const { checkSupportCases } = await import('./check-support-cases.mjs')
+		await checkSupportCases({ repository, identity, request, owner, finance, vendor, location, product, secret })
+	}
+
 	cli('revoke')
 	assert.equal(
 		(

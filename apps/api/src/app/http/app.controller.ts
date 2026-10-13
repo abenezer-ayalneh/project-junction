@@ -957,6 +957,48 @@ export class AppController {
 		return this.foundation.releaseMixedHold(sessionId, key, id)
 	}
 
+	@Get('cases')
+	@Header('Cache-Control', 'no-store')
+	@ApiSecurity('junction-auth-cookie')
+	@ApiOperation({ summary: 'List up to 100 recent cases within current participant or Support scope.' })
+	@ApiOkResponse({ schema: OpenApiSchemaRefs.caseList })
+	listCases(@AuthenticatedSession() s: string | undefined) {
+		return this.foundation.listCases(s)
+	}
+	@Post('cases')
+	@Header('Cache-Control', 'no-store')
+	@ApiSecurity('junction-auth-cookie')
+	@ApiOperation({ summary: 'Open an owned-component case with private evidence.' })
+	@ApiHeader({ name: 'idempotency-key', required: true })
+	@ApiBody({ schema: OpenApiSchemaRefs.caseIntake })
+	@ApiCreatedResponse({ schema: OpenApiSchemaRefs.caseResult })
+	caseIntake(@AuthenticatedSession() s: string | undefined, @Headers('idempotency-key') k: string | undefined, @Body() body: unknown) {
+		return this.foundation.caseIntake(s, k, body)
+	}
+	@Get('cases/:caseId')
+	@Header('Cache-Control', 'no-store')
+	@ApiSecurity('junction-auth-cookie')
+	@ApiOperation({ summary: 'Read a case as a scoped participant or Support operator.' })
+	@ApiOkResponse({ schema: OpenApiSchemaRefs.caseRead })
+	readCase(@AuthenticatedSession() s: string | undefined, @Param('caseId') id: string) {
+		return this.foundation.readCase(s, id)
+	}
+	@Post('cases/:caseId/events')
+	@Header('Cache-Control', 'no-store')
+	@ApiSecurity('junction-auth-cookie')
+	@ApiOperation({ summary: 'Append case communication or an authorized triage event.' })
+	@ApiHeader({ name: 'idempotency-key', required: true })
+	@ApiBody({ schema: OpenApiSchemaRefs.caseCommand })
+	@ApiCreatedResponse({ schema: OpenApiSchemaRefs.caseResult })
+	caseCommand(
+		@AuthenticatedSession() s: string | undefined,
+		@Headers('idempotency-key') k: string | undefined,
+		@Param('caseId') id: string,
+		@Body() body: unknown,
+	) {
+		return this.foundation.caseCommand(s, k, id, body)
+	}
+
 	@Post('platform/finance/operations')
 	@Header('Cache-Control', 'no-store')
 	@ApiOperation({ summary: 'Run a scoped local Finance simulation with recent MFA and dual approval.' })

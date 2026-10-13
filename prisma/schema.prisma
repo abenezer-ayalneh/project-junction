@@ -8,6 +8,9 @@ datasource db {
 }
 
 model User {
+ supportGrants SupportGrant[] @relation("SupportOperator")
+ supportCases SupportCase[] @relation("CaseCustomer")
+ supportEvents SupportCaseEvent[] @relation("CaseActor")
  financeRecords FinanceRecord[]
   bookingWaitlists BookingWaitlist[]
   bookingHolds BookingHold[]
@@ -33,6 +36,9 @@ model User {
 }
 
 model Workspace {
+ supportGrants SupportGrant[] @relation("SupportGrantWorkspace")
+ customerCases SupportCase[] @relation("CaseCustomerWorkspace")
+ vendorCases SupportCase[] @relation("CaseVendorWorkspace")
  financeRecords FinanceRecord[]
   bookingWaitlists BookingWaitlist[]
   bookingHolds BookingHold[]
@@ -82,6 +88,7 @@ model Session {
 }
 
 model Vendor {
+ supportCases SupportCase[]
   bookingHolds BookingHold[]
   goodsOrders           GoodsVendorOrder[]
   goodsHoldLines        GoodsHoldLine[]
@@ -321,6 +328,7 @@ model SearchDocument {
 }
 
 model Location {
+ supportCases SupportCase[]
   scheduleCalendar Json? @map("schedule_calendar")
   scheduleVersion Int @default(0) @map("schedule_version")
   goodsOrders               GoodsVendorOrder[]
@@ -884,6 +892,7 @@ model GoodsDeliveryInspection {
 }
 
 model GoodsReturnCase {
+ supportCases SupportCase[]
   id                String                  @id @default(dbgenerated("uuidv7()")) @db.Uuid
   orderLineId       String                  @map("order_line_id") @db.Uuid
   orderLine         GoodsOrderLine          @relation(fields: [orderLineId], references: [id], onDelete: NoAction, onUpdate: NoAction)
@@ -1505,4 +1514,61 @@ model FinanceRecord {
  @@unique([workspaceId, operationKey])
  @@index([workspaceId,kind],map:"finance_records_scope_kind")
  @@map("finance_records")
+}
+
+model SupportGrant {
+  user               User      @relation("SupportOperator", fields: [userId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  workspace          Workspace @relation("SupportGrantWorkspace", fields: [workspaceId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  id                 String    @id @default(dbgenerated("uuidv7()")) @db.Uuid
+  userId             String    @map("user_id") @db.Uuid
+  workspaceId        String    @map("workspace_id") @db.Uuid
+  vendorWorkspaceIds String[]  @map("vendor_workspace_ids") @db.Uuid
+  expiresAt          DateTime  @map("expires_at") @db.Timestamptz(6)
+  revokedAt          DateTime? @map("revoked_at") @db.Timestamptz(6)
+
+  @@unique([userId, workspaceId])
+  @@map("support_grants")
+}
+
+model SupportCase {
+  customer            User               @relation("CaseCustomer", fields: [customerId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  customerWorkspace   Workspace          @relation("CaseCustomerWorkspace", fields: [customerWorkspaceId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  vendor              Vendor             @relation(fields: [vendorId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  vendorWorkspace     Workspace          @relation("CaseVendorWorkspace", fields: [vendorWorkspaceId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  location            Location?          @relation(fields: [locationId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  returnCase          GoodsReturnCase?   @relation(fields: [returnId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  id                  String             @id @default(dbgenerated("uuidv7()")) @db.Uuid
+  kind                String
+  target              Json
+  customerId          String             @map("customer_id") @db.Uuid
+  customerWorkspaceId String             @map("customer_workspace_id") @db.Uuid
+  vendorId            String             @map("vendor_id") @db.Uuid
+  vendorWorkspaceId   String             @map("vendor_workspace_id") @db.Uuid
+  locationId          String?            @map("location_id") @db.Uuid
+  returnId            String?            @map("return_id") @db.Uuid
+  policySnapshot      Json               @map("policy_snapshot")
+  state               String             @default("open")
+  version             Int                @default(1)
+  createdAt           DateTime           @map("created_at") @db.Timestamptz(6)
+  events              SupportCaseEvent[]
+
+  @@index([customerWorkspaceId, customerId], map: "support_customer_scope")
+  @@index([vendorWorkspaceId, vendorId], map: "support_vendor_scope")
+  @@map("support_cases")
+}
+
+model SupportCaseEvent {
+  actor      User        @relation("CaseActor", fields: [actorId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  id         String      @id @default(dbgenerated("uuidv7()")) @db.Uuid
+  caseId     String      @map("case_id") @db.Uuid
+  case       SupportCase @relation(fields: [caseId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  version    Int
+  action     String
+  actorId    String      @map("actor_id") @db.Uuid
+  actorRole  String      @map("actor_role")
+  payload    Json
+  occurredAt DateTime    @map("occurred_at") @db.Timestamptz(6)
+
+  @@unique([caseId, version])
+  @@map("support_case_events")
 }
