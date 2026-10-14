@@ -74,6 +74,7 @@ const migrations = [
 	'prisma/migrations/20261014020000_verified_reviews/migration.sql',
 	'prisma/migrations/20261014030000_scoped_engagement/migration.sql',
 	'prisma/migrations/20261014060000_notifications/migration.sql',
+	'prisma/migrations/20261014070000_personalization_analytics/migration.sql',
 ]
 
 try {
@@ -111,6 +112,11 @@ try {
 	const inventoryListing = randomUUID()
 	const inventoryMovement = randomUUID()
 	for (const migration of migrations.slice(1)) {
+		if (migration.endsWith('20261014070000_personalization_analytics/migration.sql'))
+			await client.query('INSERT INTO discovery_preferences(user_id,workspace_id,personalization_opt_in,updated_at) VALUES($1,$2,true,now())', [
+				ids.user,
+				ids.workspace,
+			])
 		if (migration.endsWith('20261014030000_scoped_engagement/migration.sql'))
 			await client.query("INSERT INTO saved_searches(user_id,workspace_id,kind,query) VALUES($1,$2,'product','historical desk')", [
 				ids.user,
@@ -171,6 +177,15 @@ try {
 	])
 	assert.equal((await client.query('SELECT count(*)::int AS count FROM trust_records')).rows[0].count, 0)
 
+	assert.deepEqual(
+		(await client.query('SELECT personalization_opt_in FROM discovery_preferences WHERE user_id=$1 AND workspace_id=$2', [ids.user, ids.workspace])).rows,
+		[{ personalization_opt_in: true }],
+	)
+	await client.query('INSERT INTO discovery_preferences(user_id,workspace_id,personalization_opt_in,updated_at) VALUES($1,$2,false,now())', [
+		ids.user,
+		randomUUID(),
+	])
+	assert.equal((await client.query('SELECT count(*)::int AS count FROM discovery_preferences WHERE user_id=$1', [ids.user])).rows[0].count, 2)
 	assert.deepEqual((await client.query('SELECT kind,query,filters FROM saved_searches WHERE user_id=$1', [ids.user])).rows, [
 		{ kind: 'product', query: 'historical desk', filters: null },
 	])

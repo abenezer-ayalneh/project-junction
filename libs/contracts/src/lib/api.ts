@@ -719,7 +719,7 @@ export const CatalogImportResultSchema = z.object({
 })
 export type CatalogImportResult = z.infer<typeof CatalogImportResultSchema>
 
-export const DiscoveryPreferenceUpdateSchema = z.object({ personalizationOptIn: z.boolean() })
+export const DiscoveryPreferenceUpdateSchema = z.object({ personalizationOptIn: z.boolean() }).strict()
 export const DiscoveryPreferenceSchema = z.object({ personalizationOptIn: z.boolean() })
 export const CustomerDiscoveryStateSchema = z.object({
 	personalizationOptIn: z.boolean(),
@@ -1164,4 +1164,31 @@ export const NotificationHistorySchema = z.object({
 			),
 		}),
 	),
+})
+
+export const AnalyticsQuerySchema = z.object({ days: z.coerce.number().int().min(1).max(90).default(30) }).strict()
+export const AnalyticsMetricSchema = z.enum([
+	'listing_saved',
+	'listing_removed',
+	'vendor_followed',
+	'vendor_unfollowed',
+	'goods_quoted',
+	'goods_held',
+	'goods_purchased',
+	'goods_cancelled',
+	'goods_collected',
+	'goods_delivered',
+	'goods_returned',
+	'booking_quoted',
+	'booking_held',
+	'booking_confirmed',
+	'booking_cancelled',
+	'booking_completed',
+	'booking_no_show',
+	'stock_moved',
+	'listing_published',
+])
+export const AnalyticsSummarySchema = z.object({
+	days: z.number().int(),
+	metrics: z.array(z.object({ day: z.string().regex(/^\d{4}-\d{2}-\d{2}$/), kind: AnalyticsMetricSchema, count: z.number().int().nonnegative() })),
 })

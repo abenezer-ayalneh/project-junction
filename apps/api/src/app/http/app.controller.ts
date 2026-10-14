@@ -209,6 +209,7 @@ export class AppController {
 	}
 
 	@Get('public/recommendations')
+	@Header('Cache-Control', 'private, no-store')
 	@ApiOperation({ summary: 'Return deterministic public discovery recommendations with an explainable reason.' })
 	recommendations(@AuthenticatedSession() sessionId: string | undefined) {
 		return this.foundation.recommendPublicListings(sessionId)
@@ -351,6 +352,21 @@ export class AppController {
 		return this.foundation.readCustomerDiscoveryState(sessionId)
 	}
 
+	@Get('vendors/:vendorId/analytics')
+	@Header('Cache-Control', 'private, no-store')
+	@ApiSecurity('junction-auth-cookie')
+	@ApiOkResponse({ schema: OpenApiSchemaRefs.analyticsSummary })
+	vendorAnalytics(@AuthenticatedSession() s: string | undefined, @Param('vendorId') id: string, @Query() query: unknown) {
+		return this.foundation.vendorAnalytics(s, id, query)
+	}
+	@Get('platform/analytics')
+	@Header('Cache-Control', 'private, no-store')
+	@ApiSecurity('junction-auth-cookie')
+	@ApiOkResponse({ schema: OpenApiSchemaRefs.analyticsSummary })
+	platformAnalytics(@AuthenticatedSession() s: string | undefined, @Query() query: unknown) {
+		return this.foundation.platformAnalytics(s, query)
+	}
+
 	@Get('notifications')
 	@ApiOkResponse({ schema: OpenApiSchemaRefs.notificationHistory })
 	@Header('Cache-Control', 'private, no-store')
@@ -380,6 +396,7 @@ export class AppController {
 	}
 
 	@Post('discovery/preference')
+	@Header('Cache-Control', 'private, no-store')
 	@ApiOperation({ summary: 'Set an explicit, revocable personalization preference.' })
 	@ApiSecurity('junction-auth-cookie')
 	setDiscoveryPreference(@AuthenticatedSession() sessionId: string | undefined, @Body() body: unknown) {

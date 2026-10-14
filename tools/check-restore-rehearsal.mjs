@@ -54,7 +54,10 @@ async function fixtureCounts() {
  (SELECT jsonb_agg(to_jsonb(r) ORDER BY r.id) FROM saved_searches r) AS "savedSearches",
  (SELECT jsonb_agg(to_jsonb(r) ORDER BY r.id) FROM notifications r) AS "notifications",
  (SELECT jsonb_agg(to_jsonb(r) ORDER BY r.id) FROM notification_deliveries r) AS "notificationDeliveries",
- (SELECT jsonb_agg(to_jsonb(r) ORDER BY r.user_id,r.workspace_id) FROM notification_preferences r) AS "notificationPreferences"
+ (SELECT jsonb_agg(to_jsonb(r) ORDER BY r.user_id,r.workspace_id) FROM notification_preferences r) AS "notificationPreferences",
+(SELECT jsonb_agg(to_jsonb(r) ORDER BY r.user_id,r.workspace_id) FROM discovery_preferences r) AS "discoveryPreferences",
+(SELECT jsonb_agg(to_jsonb(r) ORDER BY r.event_id,r.vendor_id,r.kind) FROM analytics_events r) AS "analyticsEvents",
+(SELECT jsonb_agg(to_jsonb(r) ORDER BY r.event_id) FROM analytics_projections r) AS "analyticsProjections"
 	`)
 	return result.rows[0]
 }
@@ -104,6 +107,18 @@ try {
 		[notification, ids.event, ids.user, ids.workspace, ids.vendor],
 	)
 	await pool.query("INSERT INTO notification_deliveries(notification_id,attempt,outcome) VALUES($1,1,'failed')", [notification])
+	await pool.query('INSERT INTO discovery_preferences(user_id,workspace_id,personalization_opt_in,updated_at) VALUES($1,$2,true,now()),($1,$3,false,now())', [
+		ids.user,
+		ids.workspace,
+		randomUUID(),
+	])
+	await pool.query("INSERT INTO analytics_events(fact_key,event_id,vendor_id,kind,day) VALUES($1,$2,$3,'stock_moved',current_date)", [
+		ids.event,
+		ids.event,
+		ids.vendor,
+	])
+	await pool.query('INSERT INTO analytics_projections(event_id) VALUES($1)', [ids.event])
+
 	// Restore a populated immutable Trust history, not only empty new tables.
 	await pool.query('BEGIN')
 	try {

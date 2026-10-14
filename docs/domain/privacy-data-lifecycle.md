@@ -103,3 +103,9 @@ Exact retention periods for messages, evidence, reviews, audit, provider events,
 - immutable Ledger/Stock/Case histories remain valid after deletion; `[DEC-049, DEC-140]`
 - logs and provider metadata expose no secret or sensitive free text; and
 - expired demo workspaces cannot be reopened or leak provider/object references. `[DEC-107–DEC-109]`
+
+## Local P05-C07 personalization and analytics — 2026-10-14
+
+Personalization consent defaults off independently for each User/workspace. Explicit withdrawal is ordered with recommendation reads under the engagement lock, retains deliberately saved listings/follows, and clears displayed recommendations. Only currently published in-scope saves and followed Vendors supply explainable reasons; anonymous/default/withdrawn discovery uses public publication rules. Consent changes are audited with purpose and policy version; unknown tracking fields are rejected.
+
+First-party analytics projects committed facts into daily UTC Vendor metrics. Projection rows contain source event/fact identity, Vendor, typed metric and day; no Customer/User/session/device identifiers, searches, location coordinates, private messages, evidence or provider payloads. Owner reads require the current Vendor membership; Platform reads require current review capability and stay within the authorized workspace. The 1–90-day query bound does not authorize retention or deletion. Projection receipt/fact deduplication and rebuilds cannot change business truth. No browser-view collection, session replay, fingerprinting, advertising or third-party behavioral tracker is introduced. Rights/retention remain C08 and governing-policy gates.

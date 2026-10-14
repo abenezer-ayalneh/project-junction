@@ -638,6 +638,10 @@ try {
 		const { checkVerifiedReviews } = await import('./check-verified-reviews.mjs')
 		await checkVerifiedReviews({ repository, identity, request, owner, vendor, location, product, secret })
 	}
+	if (process.env.ANALYTICS_HTTP_CHECK === '1') {
+		const { checkAnalytics } = await import('./check-personalization-analytics.mjs')
+		await checkAnalytics({ repository, identity, request, owner, vendor, product })
+	}
 	if (process.env.TRUST_HTTP_CHECK === '1') {
 		const { checkTrustEnforcement } = await import('./check-trust-enforcement.mjs')
 		await checkTrustEnforcement({ repository, identity, request, owner, vendor, product, finance })

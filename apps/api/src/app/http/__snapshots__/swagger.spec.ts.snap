@@ -93,6 +93,68 @@ exports[`OpenAPI v1 contract publishes a stable, persistence-free public contrac
         ],
         "type": "object",
       },
+      "AnalyticsSummary": {
+        "additionalProperties": false,
+        "properties": {
+          "days": {
+            "maximum": 9007199254740991,
+            "minimum": -9007199254740991,
+            "type": "integer",
+          },
+          "metrics": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "count": {
+                  "maximum": 9007199254740991,
+                  "minimum": 0,
+                  "type": "integer",
+                },
+                "day": {
+                  "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+                  "type": "string",
+                },
+                "kind": {
+                  "enum": [
+                    "listing_saved",
+                    "listing_removed",
+                    "vendor_followed",
+                    "vendor_unfollowed",
+                    "goods_quoted",
+                    "goods_held",
+                    "goods_purchased",
+                    "goods_cancelled",
+                    "goods_collected",
+                    "goods_delivered",
+                    "goods_returned",
+                    "booking_quoted",
+                    "booking_held",
+                    "booking_confirmed",
+                    "booking_cancelled",
+                    "booking_completed",
+                    "booking_no_show",
+                    "stock_moved",
+                    "listing_published",
+                  ],
+                  "type": "string",
+                },
+              },
+              "required": [
+                "day",
+                "kind",
+                "count",
+              ],
+              "type": "object",
+            },
+            "type": "array",
+          },
+        },
+        "required": [
+          "days",
+          "metrics",
+        ],
+        "type": "object",
+      },
       "ApiError": {
         "additionalProperties": false,
         "properties": {
@@ -39778,6 +39840,32 @@ exports[`OpenAPI v1 contract publishes a stable, persistence-free public contrac
         ],
       },
     },
+    "/v1/platform/analytics": {
+      "get": {
+        "operationId": "AppController_platformAnalytics",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AnalyticsSummary",
+                },
+              },
+            },
+            "description": "",
+          },
+        },
+        "security": [
+          {
+            "junction-auth-cookie": [],
+          },
+        ],
+        "tags": [
+          "foundation",
+        ],
+      },
+    },
     "/v1/platform/catalog-health": {
       "get": {
         "operationId": "AppController_readPlatformCatalogHealth",
@@ -42811,6 +42899,41 @@ exports[`OpenAPI v1 contract publishes a stable, persistence-free public contrac
           },
         ],
         "summary": "Set assigned Staff mode calendars with hours, breaks, timezone and date replacements.",
+        "tags": [
+          "foundation",
+        ],
+      },
+    },
+    "/v1/vendors/{vendorId}/analytics": {
+      "get": {
+        "operationId": "AppController_vendorAnalytics",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "vendorId",
+            "required": true,
+            "schema": {
+              "type": "string",
+            },
+          },
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AnalyticsSummary",
+                },
+              },
+            },
+            "description": "",
+          },
+        },
+        "security": [
+          {
+            "junction-auth-cookie": [],
+          },
+        ],
         "tags": [
           "foundation",
         ],

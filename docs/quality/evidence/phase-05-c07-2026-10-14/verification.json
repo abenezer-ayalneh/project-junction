@@ -1,0 +1,48 @@
+{
+	"date": "2026-10-14",
+	"chunk": "P05-C07",
+	"status": "complete_locally",
+	"implementationBranch": "codex/p05-c07-personalization-analytics",
+	"baseline": "local main 9978f8d61",
+	"checks": {
+		"focusedPostgreSQL": {
+			"status": "passed",
+			"cases": 8,
+			"log": "focused-http.log"
+		},
+		"httpWorker": {
+			"status": "passed",
+			"scope": "signed-cookie opt-in/withdrawal/scope plus mixed goods/Booking funnel, actual worker"
+		},
+		"workspace": {
+			"status": "passed",
+			"unitTests": 139,
+			"workerSkipped": 1,
+			"note": "build/typecheck combined invocation had generated declaration race; subsequent separate typecheck passed",
+			"logs": ["workspace.log", "typecheck.log", "lint.log"]
+		},
+		"database": {
+			"status": "passed",
+			"migrations": 57,
+			"logs": ["compatibility.log", "upgrade.log", "restore.log", "local-migration.log"]
+		},
+		"fullRegression": {
+			"status": "passed",
+			"postgresqlCases": 467,
+			"isolatedSuites": 32,
+			"httpWorker": "all full-run built HTTP/actual-worker checks passed",
+			"log": "regression.log"
+		},
+		"presentation": {
+			"status": "passed",
+			"scope": "three UI cases; local desktop and 390px mobile Vendor activity page inspected; mechanical detector no findings"
+		}
+	},
+	"gates": [
+		"live provider/Push/SMS",
+		"governing retention and rights workflow C08",
+		"independent accessibility",
+		"target recovery",
+		"formal phase/public release"
+	]
+}

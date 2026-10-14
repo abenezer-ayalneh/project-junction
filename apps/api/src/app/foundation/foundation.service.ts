@@ -363,6 +363,12 @@ export class FoundationService {
 		return this.durable.recommendPublicListings(sessionId)
 	}
 
+	vendorAnalytics(s: string | undefined, id: string, query: unknown) {
+		return this.durable.vendorAnalytics(s, id, query)
+	}
+	platformAnalytics(s: string | undefined, query: unknown) {
+		return this.durable.platformAnalytics(s, query)
+	}
 	notificationPreference(s: string | undefined, input?: unknown) {
 		return this.durable.notificationPreference(s, input)
 	}

@@ -55,7 +55,10 @@ export function MarketplaceHeader({ searchQuery = '' }: { searchQuery?: string }
 				<Link className="rounded-md px-3 py-1.5 text-sm text-muted-foreground hover:bg-muted hover:text-foreground" href="/search">
 					Categories
 				</Link>
-				<Link className="ml-auto whitespace-nowrap px-3 py-1.5 text-sm text-muted-foreground hover:text-foreground" href="/vendor-workspace">
+				<Link className="ml-auto whitespace-nowrap px-3 py-1.5 text-sm text-muted-foreground hover:text-foreground" href="/vendor-workspace/analytics">
+					Vendor activity
+				</Link>
+				<Link className="whitespace-nowrap px-3 py-1.5 text-sm text-muted-foreground hover:text-foreground" href="/vendor-workspace">
 					Vendor workspace
 				</Link>
 			</nav>

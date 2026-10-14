@@ -49,6 +49,7 @@ export function CustomerDiscovery({ listings, vendors }: { listings: PublicListi
 	function loadState() {
 		void run(async () => {
 			setState(CustomerDiscoveryStateSchema.parse(await request('/customer/discovery')))
+			setRecommendations(null)
 			setMessage('Customer discovery state loaded.')
 		})
 	}
@@ -60,6 +61,7 @@ export function CustomerDiscovery({ listings, vendors }: { listings: PublicListi
 			await request(`/listings/${listingId}/save`, { saved })
 			window.dispatchEvent(new Event('junction:discovery-changed'))
 			setState(CustomerDiscoveryStateSchema.parse(await request('/customer/discovery')))
+			setRecommendations(null)
 			setMessage(saved ? 'Listing saved.' : 'Listing removed from saved items.')
 		})
 	}
@@ -70,6 +72,7 @@ export function CustomerDiscovery({ listings, vendors }: { listings: PublicListi
 		void run(async () => {
 			await request(`/vendors/${vendorId}/follow`, { following })
 			setState(CustomerDiscoveryStateSchema.parse(await request('/customer/discovery')))
+			setRecommendations(null)
 			setMessage(following ? 'Vendor followed.' : 'Vendor unfollowed.')
 		})
 	}
@@ -78,6 +81,7 @@ export function CustomerDiscovery({ listings, vendors }: { listings: PublicListi
 		void run(async () => {
 			await request('/discovery/preference', { personalizationOptIn })
 			setState(CustomerDiscoveryStateSchema.parse(await request('/customer/discovery')))
+			setRecommendations(null)
 			setMessage(personalizationOptIn ? 'Personalization enabled.' : 'Personalization disabled.')
 		})
 	}
@@ -141,8 +145,8 @@ export function CustomerDiscovery({ listings, vendors }: { listings: PublicListi
 					</div>
 				</div>
 			)}
-			<div className="mt-8 rounded-xl border p-5">
-				<label className="flex items-center gap-3 text-sm font-medium">
+			<div className="mt-8 rounded-xl border p-5 text-center">
+				<label className="flex items-center justify-center gap-3 text-sm font-medium">
 					<input
 						type="checkbox"
 						checked={state?.personalizationOptIn ?? false}
@@ -150,9 +154,9 @@ export function CustomerDiscovery({ listings, vendors }: { listings: PublicListi
 						onChange={(event) => updatePreference(event.target.checked)}
 						className="size-4 accent-foreground"
 					/>
-					Use my saved and followed activity for recommendations
+					Use saved listings and followed Vendors for recommendations
 				</label>
-				<p className="mt-2 text-xs text-muted-foreground">Off by default. You can turn it off at any time.</p>
+				<p className="mt-2 text-xs text-muted-foreground">Off by default in each workspace. Turning it off keeps your saved items.</p>
 				<Button className="mt-4" type="button" variant="outline" disabled={busy} onClick={loadRecommendations}>
 					Show recommendations
 				</Button>

@@ -106,3 +106,7 @@ The chat confirmed support for media processing but did not confirm exact public
 - Simple/variant selection always resolves to one SKU before stock is checked. `[DEC-018, DEC-102]`
 - Staff assignment never changes a Service Option’s commercial/time contract. `[DEC-149]`
 - Analytics contains no raw secrets, message bodies, session replay, fingerprint, or unnecessary personal data. `[DEC-123]`
+
+## Local P05-C07 projection — 2026-10-14
+
+Explicit per-workspace personalization uses current published saved-listing categories and followed Vendors, with immediate withdrawal and public default reasons. Vendor Owner daily activity reports derive from committed saves/follows, goods/Booking quotes and holds, Purchases, cancellations, completion/returns, inventory movements and publication. Counts are advisory asynchronous UTC projections, deduplicated across audience copies and mixed component projections; authenticated summaries expose only date, typed metric and count. Rebuild uses outbox and authoritative transaction references. No individual profiling, raw searches, browser views, cross-Vendor access or third-party behavioral collection. Retention/rights and formal privacy/accessibility/target acceptance remain separate gates.

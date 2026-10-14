@@ -83,6 +83,14 @@ try {
 			))
 	)
 		run(['exec', 'node', 'tools/check-booking-holds.mjs'], { JUNCTION_RUNTIME_MODE: 'local' })
+	if (!authProbe && focusedTestName && /Phase 05 personalization analytics/i.test(focusedTestName))
+		run(['exec', 'node', 'tools/check-promotions-commission.mjs'], {
+			JUNCTION_RUNTIME_MODE: 'local',
+			ANALYTICS_HTTP_CHECK: '1',
+			MIXED_HOLD_HTTP_CHECK: '1',
+			MIXED_PAYMENT_HTTP_CHECK: '1',
+			MIXED_PURCHASE_HTTP_CHECK: '1',
+		})
 	if (!authProbe && focusedTestName && /Phase 05 notifications/i.test(focusedTestName))
 		run(['exec', 'node', 'tools/check-promotions-commission.mjs'], { JUNCTION_RUNTIME_MODE: 'local', NOTIFICATION_HTTP_CHECK: '1' })
 	if (!authProbe && focusedTestName && /Phase 05 engagement content/i.test(focusedTestName))
@@ -104,6 +112,8 @@ try {
 	)
 		run(['exec', 'node', 'tools/check-promotions-commission.mjs'], {
 			JUNCTION_RUNTIME_MODE: 'local',
+			NOTIFICATION_HTTP_CHECK: !focusedTestName ? '1' : '0',
+			ANALYTICS_HTTP_CHECK: !focusedTestName ? '1' : '0',
 			TRUST_HTTP_CHECK: !focusedTestName ? '1' : '0',
 			REVIEW_HTTP_CHECK: !focusedTestName ? '1' : '0',
 			ENGAGEMENT_HTTP_CHECK: !focusedTestName ? '1' : '0',

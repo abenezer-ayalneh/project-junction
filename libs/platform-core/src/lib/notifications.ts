@@ -144,7 +144,12 @@ export class Notifications {
 			const r = await tx.verifiedReview.findUnique({ where: { id: e.aggregateId } })
 			if (r) out.push({ userId: r.customerId, workspaceId: r.customerWorkspaceId, optional: false })
 		} else if (e.type.startsWith('Goods')) {
-			const id = typeof e.payload['orderId'] === 'string' ? e.payload['orderId'] : e.aggregateId
+			const f = await tx.goodsFulfillment.findUnique({ where: { id: e.aggregateId } }),
+				ret =
+					e.type === 'GoodsReturnRecorded'
+						? await tx.goodsReturnCase.findUnique({ where: { id: e.aggregateId }, include: { orderLine: true } })
+						: null
+			const id = typeof e.payload['orderId'] === 'string' ? e.payload['orderId'] : (f?.orderId ?? ret?.orderLine.orderId ?? e.aggregateId)
 			const r = await tx.goodsVendorOrder.findUnique({ where: { id }, include: { purchase: true } })
 			if (r) {
 				out.push({ userId: r.purchase.customerId, workspaceId: r.purchase.workspaceId, optional: false })

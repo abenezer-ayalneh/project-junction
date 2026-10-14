@@ -4,6 +4,7 @@ import {
 	AccessContextResponseSchema,
 	ActiveVendorSelectionResultSchema,
 	ActiveVendorSelectionSchema,
+	AnalyticsSummarySchema,
 	ApiErrorSchema,
 	BookingAmendmentCommandSchema,
 	BookingAmendmentResultSchema,
@@ -211,6 +212,7 @@ function schemaFor(schema: z.ZodType): SchemaObject {
 }
 
 export const OpenApiSchemaRefs = {
+	analyticsSummary: { $ref: '#/components/schemas/AnalyticsSummary' },
 	caseResolution: { $ref: '#/components/schemas/CaseResolutionCommand' },
 	vendorUpdateCommandResult: { $ref: '#/components/schemas/VendorUpdateCommandResult' },
 	vendorUpdateSubmit: { $ref: '#/components/schemas/VendorUpdateSubmit' },
@@ -428,6 +430,7 @@ export const OpenApiSchemaRefs = {
 
 function publicSchemas(): Record<string, SchemaObject> {
 	return {
+		AnalyticsSummary: schemaFor(AnalyticsSummarySchema),
 		AccessContextResponse: schemaFor(AccessContextResponseSchema),
 		MixedPurchaseRead: schemaFor(MixedPurchaseReadSchema),
 		MixedInvoiceCommand: schemaFor(MixedInvoiceCommandSchema),

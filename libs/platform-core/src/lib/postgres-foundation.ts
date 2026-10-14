@@ -90,8 +90,10 @@ import { DiditSandboxAdapter } from './didit.js'
 import { ComponentEarnings, refreshEarnings } from './earnings.js'
 import { engagementLock } from './engagement-authority.js'
 import { type ExternalEffectAdapter, UnconfiguredExternalEffectAdapter } from './external-effects.js'
+import { FirstPartyAnalytics } from './first-party-analytics.js'
 import { GoodsCancellation } from './goods-cancellation.js'
 import { GoodsCheckout } from './goods-checkout.js'
+import { goodsAudit, goodsEmit } from './goods-support.js'
 import { IdempotencyConflictError, stableHash } from './idempotency.js'
 import { LocalGoodsPaymentAdapter } from './local-goods-payment.js'
 import { LocalMixedPaymentAdapter } from './local-mixed-payment.js'
@@ -177,6 +179,7 @@ export class PostgresFoundation {
 	private readonly caseOperations: CaseOperations
 	private readonly cases: ScopedSupportCases
 	private readonly vendorUpdates: VendorUpdates
+	private readonly analytics: FirstPartyAnalytics
 	private readonly notifications: Notifications
 	private readonly inquiries: OfferingInquiries
 	private readonly engagement: SavedEngagement
@@ -355,6 +358,7 @@ export class PostgresFoundation {
 			mixedRefunds: this.mixedRefunds,
 		}
 		this.vendorUpdates = new VendorUpdates(caseDeps)
+		this.analytics = new FirstPartyAnalytics(caseDeps)
 		this.notifications = new Notifications(caseDeps)
 		this.inquiries = new OfferingInquiries(caseDeps)
 		this.engagement = new SavedEngagement(caseDeps)
@@ -2993,15 +2997,31 @@ export class PostgresFoundation {
 		return this.notifications.deliver(provider)
 	}
 
+	projectAnalytics() {
+		return this.analytics.project()
+	}
+	vendorAnalytics(s: string | undefined, id: string, query: unknown) {
+		return this.analytics.vendor(s, id, query)
+	}
+	platformAnalytics(s: string | undefined, query: unknown) {
+		return this.analytics.platform(s, query)
+	}
+
 	async setDiscoveryPreference(sessionId: string | undefined, input: unknown) {
 		const preference = DiscoveryPreferenceUpdateSchema.parse(input)
 		return this.db.$transaction(async (tx) => {
+			await engagementLock(tx)
 			const context = await this.derive(tx, sessionId)
 			const userId = this.customerId(context)
 			const result = await tx.discoveryPreference.upsert({
-				where: { userId },
+				where: { userId_workspaceId: { userId, workspaceId: context.workspaceId } },
 				create: { userId, workspaceId: context.workspaceId, personalizationOptIn: preference.personalizationOptIn },
 				update: { workspaceId: context.workspaceId, personalizationOptIn: preference.personalizationOptIn },
+			})
+			await goodsAudit(tx, context.workspaceId, userId, 'discovery.preference', {
+				personalizationOptIn: preference.personalizationOptIn,
+				purpose: 'saved-and-followed-recommendations',
+				policyVersion: 1,
 			})
 			return DiscoveryPreferenceSchema.parse(result)
 		})
@@ -3012,7 +3032,7 @@ export class PostgresFoundation {
 			const context = await this.derive(tx, sessionId)
 			const userId = this.customerId(context)
 			const [preference, saved, followed] = await Promise.all([
-				tx.discoveryPreference.findUnique({ where: { userId } }),
+				tx.discoveryPreference.findUnique({ where: { userId_workspaceId: { userId, workspaceId: context.workspaceId } } }),
 				tx.savedListing.findMany({
 					where: {
 						userId,
@@ -3047,8 +3067,20 @@ export class PostgresFoundation {
 				},
 			})
 			if (!listing) throw new AccessDeniedError()
+			const existed = await tx.savedListing.findUnique({ where: { userId_listingId: { userId, listingId } } })
 			if (saved) await tx.savedListing.upsert({ where: { userId_listingId: { userId, listingId } }, create: { userId, listingId }, update: {} })
 			else await tx.savedListing.deleteMany({ where: { userId, listingId } })
+			if (Boolean(existed) !== saved)
+				await goodsEmit(
+					tx,
+					() => new Date(),
+					context.workspaceId,
+					'SavedListingChanged',
+					listingId,
+					(await tx.outboxEvent.count({ where: { type: 'SavedListingChanged', payload: { path: ['aggregateId'], equals: listingId } } })) + 1,
+					null,
+					{ saved },
+				)
 			return EngagementMutationSchema.parse({ saved })
 		})
 	}
@@ -3063,49 +3095,80 @@ export class PostgresFoundation {
 				where: { id: vendorId, workspaceId: context.workspaceId, ...(following ? { applicationState: 'approved', publishedAt: { not: null } } : {}) },
 			})
 			if (!vendor) throw new AccessDeniedError()
+			const existed = await tx.vendorFollow.findUnique({ where: { userId_vendorId: { userId, vendorId } } })
 			if (following) await tx.vendorFollow.upsert({ where: { userId_vendorId: { userId, vendorId } }, create: { userId, vendorId }, update: {} })
 			else await tx.vendorFollow.deleteMany({ where: { userId, vendorId } })
+			if (Boolean(existed) !== following)
+				await goodsEmit(
+					tx,
+					() => new Date(),
+					context.workspaceId,
+					'VendorFollowChanged',
+					vendorId,
+					(await tx.outboxEvent.count({ where: { type: 'VendorFollowChanged', payload: { path: ['aggregateId'], equals: vendorId } } })) + 1,
+					null,
+					{ following },
+				)
 			return VendorFollowMutationSchema.parse({ following })
 		})
 	}
 
 	async recommendPublicListings(sessionId: string | undefined) {
-		let context: AccessContext | undefined
-		if (sessionId) context = await this.db.$transaction((tx) => this.derive(tx, sessionId))
-		let followedVendorIds = new Set<string>()
-		let savedCategories = new Set<string>()
-		if (context?.actor.kind === 'user') {
-			const preference = await this.db.discoveryPreference.findUnique({ where: { userId: context.actor.userId } })
-			if (preference?.workspaceId === context.workspaceId && preference.personalizationOptIn) {
-				const [follows, saved] = await Promise.all([
-					this.db.vendorFollow.findMany({ where: { userId: context.actor.userId }, select: { vendorId: true } }),
-					this.db.savedListing.findMany({ where: { userId: context.actor.userId }, include: { listing: { select: { category: true } } } }),
-				])
-				followedVendorIds = new Set(follows.map((row) => row.vendorId))
-				savedCategories = new Set(saved.map((row) => row.listing.category))
+		return this.db.$transaction(async (tx) => {
+			await engagementLock(tx)
+			let context: AccessContext | undefined
+			if (sessionId) context = await this.derive(tx, sessionId)
+			let followedVendorIds = new Set<string>()
+			let savedCategories = new Set<string>()
+			if (context?.actor.kind === 'user') {
+				const preference = await tx.discoveryPreference.findUnique({
+					where: { userId_workspaceId: { userId: context.actor.userId, workspaceId: context.workspaceId } },
+				})
+				if (preference?.workspaceId === context.workspaceId && preference.personalizationOptIn) {
+					const [follows, saved] = await Promise.all([
+						tx.vendorFollow.findMany({
+							where: {
+								userId: context.actor.userId,
+								vendor: { workspaceId: context.workspaceId, applicationState: 'approved', publishedAt: { not: null } },
+							},
+							select: { vendorId: true },
+						}),
+						tx.savedListing.findMany({
+							where: {
+								userId: context.actor.userId,
+								listing: {
+									state: 'published',
+									vendor: { workspaceId: context.workspaceId, applicationState: 'approved', publishedAt: { not: null } },
+								},
+							},
+							include: { listing: { select: { category: true } } },
+						}),
+					])
+					followedVendorIds = new Set(follows.map((row) => row.vendorId))
+					savedCategories = new Set(saved.map((row) => row.listing.category))
+				}
 			}
-		}
-		const listings = await this.db.listing.findMany({
-			where: {
-				state: 'published',
-				vendor: { applicationState: 'approved', publishedAt: { not: null }, workspace: { kind: this.publicWorkspaceKind } },
-			},
-			orderBy: { publishedAt: 'desc' },
-			take: 20,
-			include: { variants: true },
-		})
-		return RecommendationPageSchema.parse({
-			items: listings.map((listing) => ({
-				...this.listingResult(listing),
-				reason: followedVendorIds.has(listing.vendorId)
-					? 'From a Vendor you follow.'
-					: savedCategories.has(listing.category)
-						? 'Matches a category you saved.'
-						: 'Recently published in public discovery.',
-			})),
+			const listings = await tx.listing.findMany({
+				where: {
+					state: 'published',
+					vendor: { applicationState: 'approved', publishedAt: { not: null }, workspace: { kind: this.publicWorkspaceKind } },
+				},
+				orderBy: { publishedAt: 'desc' },
+				take: 20,
+				include: { variants: true },
+			})
+			return RecommendationPageSchema.parse({
+				items: listings.map((listing) => ({
+					...this.listingResult(listing),
+					reason: followedVendorIds.has(listing.vendorId)
+						? 'From a Vendor you follow.'
+						: savedCategories.has(listing.category)
+							? 'Matches a category you saved.'
+							: 'Recently published in public discovery.',
+				})),
+			})
 		})
 	}
-
 	async rebuildSearchDocuments() {
 		const listings = await this.db.listing.findMany({
 			where: { state: 'published' },

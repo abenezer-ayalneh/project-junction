@@ -170,3 +170,36 @@ describe('Listing Save action', () => {
 		expect(mutations).toEqual([true, true])
 	})
 })
+
+it('clears displayed personalized recommendations after withdrawal', async () => {
+	const { CustomerDiscovery } = await import('../src/components/customer-discovery')
+	const listing = {
+		id: '11111111-1111-4111-8111-111111111111',
+		kind: 'product',
+		state: 'published',
+		category: 'goods',
+		title: 'A saved offering',
+		images: [],
+		description: 'An offering',
+		priceCents: 1000,
+		version: 1,
+		vendorId: '22222222-2222-4222-8222-222222222222',
+	}
+	let optIn = true
+	globalThis.fetch = jest.fn((url: string) => {
+		if (url.endsWith('/discovery/preference')) optIn = false
+		const body = url.endsWith('/public/recommendations')
+			? { items: [{ ...listing, reason: 'From a Vendor you follow.' }] }
+			: { personalizationOptIn: optIn, savedListingIds: [], followedVendorIds: [] }
+		return Promise.resolve({ ok: true, json: () => Promise.resolve(body) })
+	}) as typeof fetch
+	render(<CustomerDiscovery listings={[]} vendors={[]} />)
+	fireEvent.click(screen.getByRole('button', { name: 'Load saved state' }))
+	await waitFor(() =>
+		expect((screen.getByLabelText('Use saved listings and followed Vendors for recommendations') as globalThis.HTMLInputElement).checked).toBe(true),
+	)
+	fireEvent.click(screen.getByRole('button', { name: 'Show recommendations' }))
+	await screen.findByText('From a Vendor you follow.')
+	fireEvent.click(screen.getByLabelText('Use saved listings and followed Vendors for recommendations'))
+	await waitFor(() => expect(screen.queryByText('From a Vendor you follow.')).toBeNull())
+})
