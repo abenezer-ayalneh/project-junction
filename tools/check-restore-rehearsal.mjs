@@ -41,7 +41,9 @@ async function fixtureCounts() {
 			(SELECT count(*)::int FROM "sessions") AS "sessionCount",
 			(SELECT count(*)::int FROM "provider_inbox_events") AS "inboxCount",
 			(SELECT count(*)::int FROM "outbox_events") AS "outboxCount",
-			(SELECT count(*)::int FROM "audit_logs") AS "auditCount"
+			(SELECT count(*)::int FROM "audit_logs") AS "auditCount",
+   (SELECT jsonb_agg(to_jsonb(r) ORDER BY r.vendor_id) FROM trust_records r) AS "trustRecords",
+   (SELECT jsonb_agg(to_jsonb(e) ORDER BY e.vendor_id,e.version) FROM trust_events e) AS "trustHistory"
 	`)
 	return result.rows[0]
 }
@@ -84,6 +86,33 @@ try {
 		[ids.workspace, ids.user, 'restore.fixture', ids.event, JSON.stringify({ fixture: true })],
 	)
 
+	// Restore a populated immutable Trust history, not only empty new tables.
+	await pool.query('BEGIN')
+	try {
+		await pool.query("INSERT INTO trust_records(vendor_id,state,risk,version,appeal_deadline) VALUES($1,'warning','standard',1,now()+interval '30 days')", [
+			ids.vendor,
+		])
+		await pool.query(
+			"INSERT INTO trust_events(vendor_id,version,action,actor_id,actor_role,payload,occurred_at) VALUES($1,1,'enforcement',$2,'trust',$3::jsonb,now())",
+			[
+				ids.vendor,
+				ids.user,
+				JSON.stringify({
+					action: 'enforce',
+					expectedVersion: 0,
+					state: 'warning',
+					risk: 'standard',
+					reason: 'Disposable restoration evidence for immutable Trust history.',
+					evidence: [{ category: 'policy', statement: 'Disposable private restoration evidence only.' }],
+				}),
+			],
+		)
+		await pool.query('COMMIT')
+	} catch (error) {
+		await pool.query('ROLLBACK')
+		throw error
+	}
+
 	if (process.env.MEDIA_RESTORE_REHEARSAL === '1') {
 		const { createMediaRestoreFixture } = await import('./media-restore-fixture.mjs')
 		mediaFixture = await createMediaRestoreFixture(pool, schemaUrl.toString(), ids)
@@ -124,8 +153,11 @@ try {
 		dumpPath,
 	])
 	assert.deepEqual(await fixtureCounts(), expected)
+	await assert.rejects(pool.query("UPDATE trust_events SET payload='{}'::jsonb WHERE vendor_id=$1", [ids.vendor]), /immutable/)
+	await assert.rejects(pool.query('UPDATE trust_records SET version=version+1 WHERE vendor_id=$1', [ids.vendor]), /complete/)
+	assert.deepEqual(await fixtureCounts(), expected)
 	await mediaFixture?.reconcileAfterRestore()
-	process.stdout.write('Disposable PostgreSQL restore rehearsal passed.\n')
+	process.stdout.write('Disposable PostgreSQL restore rehearsal passed, including populated immutable Trust history.\n')
 } finally {
 	try {
 		await mediaFixture?.dispose()

@@ -957,6 +957,30 @@ export class AppController {
 		return this.foundation.releaseMixedHold(sessionId, key, id)
 	}
 
+	@Get('trust/vendors/:vendorId')
+	@Header('Cache-Control', 'no-store')
+	@ApiSecurity('junction-auth-cookie')
+	@ApiOperation({ summary: 'Read private Vendor enforcement and appeal history under current authority.' })
+	@ApiOkResponse({ schema: OpenApiSchemaRefs.trustRead })
+	readTrust(@AuthenticatedSession() s: string | undefined, @Param('vendorId') id: string) {
+		return this.foundation.readTrust(s, id)
+	}
+	@Post('trust/vendors/:vendorId/commands')
+	@Header('Cache-Control', 'no-store')
+	@ApiSecurity('junction-auth-cookie')
+	@ApiOperation({ summary: 'Record scoped enforcement, appeal or distinct checked approval.' })
+	@ApiHeader({ name: 'idempotency-key', required: true })
+	@ApiBody({ schema: OpenApiSchemaRefs.trustCommand })
+	@ApiCreatedResponse({ schema: OpenApiSchemaRefs.trustResult })
+	trustCommand(
+		@AuthenticatedSession() s: string | undefined,
+		@Headers('idempotency-key') k: string | undefined,
+		@Param('vendorId') id: string,
+		@Body() body: unknown,
+	) {
+		return this.foundation.trustCommand(s, k, id, body)
+	}
+
 	@Get('cases/:caseId/operations')
 	@Header('Cache-Control', 'no-store')
 	@ApiSecurity('junction-auth-cookie')

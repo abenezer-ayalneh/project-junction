@@ -108,6 +108,7 @@ import { ServiceDefinitions } from './service-definitions.js'
 import { ServiceScheduling } from './service-scheduling.js'
 import { FinanceSettlement } from './settlement.js'
 import { ScopedSupportCases } from './support-cases.js'
+import { TrustEnforcement } from './trust-enforcement.js'
 import { MediaRejectedError, VideoProcessor } from './video-processor.js'
 
 type Transaction = Prisma.TransactionClient
@@ -169,6 +170,7 @@ export class PostgresFoundation {
 	private readonly checkoutFinance: CheckoutFinanceConfiguration
 	private readonly caseOperations: CaseOperations
 	private readonly cases: ScopedSupportCases
+	private readonly trust: TrustEnforcement
 	private readonly settlement: FinanceSettlement
 	private readonly earnings: ComponentEarnings
 	private readonly mixedPurchases: MixedPurchases
@@ -341,6 +343,7 @@ export class PostgresFoundation {
 			now: goodsClock,
 			mixedRefunds: this.mixedRefunds,
 		}
+		this.trust = new TrustEnforcement(caseDeps)
 		const caseReservations = new CaseReservations(this.mixedRefunds, goodsClock)
 		this.cases = new ScopedSupportCases(caseDeps, async (tx, row) => {
 			await caseReservations.reserve(tx, row)
@@ -405,7 +408,7 @@ export class PostgresFoundation {
 	}
 
 	accessContext(sessionId: string | undefined) {
-		return this.db.$transaction((tx) => this.derive(tx, sessionId))
+		return this.db.$transaction((tx) => this.derive(tx, sessionId, { allowRestrictedVendor: true }))
 	}
 
 	async listOwnerMemberships(sessionId: string | undefined) {
@@ -417,7 +420,7 @@ export class PostgresFoundation {
 					userId: context.actor.userId,
 					role: 'vendor_owner',
 					revokedAt: null,
-					vendor: { workspaceId: context.workspaceId, applicationState: { notIn: ['rejected', 'restricted'] } },
+					vendor: { workspaceId: context.workspaceId, applicationState: { not: 'rejected' } },
 				},
 				include: { vendor: true },
 				orderBy: { vendorId: 'asc' },
@@ -547,6 +550,13 @@ export class PostgresFoundation {
 	readVendorPayouts(sessionId: string | undefined) {
 		return this.settlement.vendorRead(sessionId)
 	}
+	async readTrust(s: string | undefined, id: string) {
+		return this.trust.read(s, id)
+	}
+	async trustCommand(s: string | undefined, k: string | undefined, id: string, input: unknown) {
+		return this.trust.command(s, k, id, input)
+	}
+
 	caseResolution(s: string | undefined, k: string | undefined, id: string, input: unknown) {
 		return this.caseOperations.command(s, k, id, input)
 	}
@@ -1679,6 +1689,7 @@ export class PostgresFoundation {
 		this.requireResourceId(vendorId)
 		const key = IdempotencyKeySchema.parse(keyInput)
 		const review = VendorApplicationReviewSchema.parse(input)
+		if (review.decision === 'restrict') throw new AccessDeniedError('Use scoped Trust enforcement with evidence and approval.')
 		return this.db.$transaction(async (tx) => {
 			const context = await this.derive(tx, sessionId)
 			if (!context.capabilities.includes('platform:vendor:review')) throw new AccessDeniedError()
@@ -1688,9 +1699,8 @@ export class PostgresFoundation {
 			const result = await this.replayOrCreate(tx, context, key, 'POST /v1/vendor-applications/:vendorId/review', { vendorId, review }, async () => {
 				const vendor = await tx.vendor.findUnique({ where: { id: vendorId } })
 				if (!vendor || vendor.workspaceId !== context.workspaceId) throw new AccessDeniedError()
-				if (vendor.applicationState !== 'pending' && !(review.decision === 'restrict' && vendor.applicationState === 'approved'))
-					throw new AccessDeniedError('The Vendor application is no longer eligible for this decision.')
-				const state = review.decision === 'approve' ? 'approved' : review.decision === 'reject' ? 'rejected' : 'restricted'
+				if (vendor.applicationState !== 'pending') throw new AccessDeniedError('The Vendor application is no longer eligible for this decision.')
+				const state = review.decision === 'approve' ? 'approved' : 'rejected'
 				await tx.vendor.update({
 					where: { id: vendorId },
 					data: { applicationState: state, applicationReviewedAt: new Date(), publishedAt: state === 'approved' ? new Date() : null },

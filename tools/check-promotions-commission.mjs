@@ -626,6 +626,11 @@ try {
 		await checkCaseOperations({ repository, identity, request, owner, vendor, location, product, secret })
 	}
 
+	if (process.env.TRUST_HTTP_CHECK === '1') {
+		const { checkTrustEnforcement } = await import('./check-trust-enforcement.mjs')
+		await checkTrustEnforcement({ repository, identity, request, owner, vendor, product, finance })
+	}
+
 	cli('revoke')
 	assert.equal(
 		(

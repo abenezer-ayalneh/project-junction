@@ -1,0 +1,99 @@
+{
+	"date": "2026-10-14",
+	"chunk": "P05-C03",
+	"status": "complete_locally",
+	"implementationBranch": "codex/p05-c03-trust-appeals",
+	"integrationBaseline": "local main 89b968e3c8685ea4bdd50b2de0f1c3146275762e",
+	"checks": {
+		"postgresqlRegression": {
+			"status": "passed",
+			"command": "pnpm nx run platform-core:test-integration",
+			"exitCode": 0,
+			"passedCases": 420,
+			"isolatedSuites": 27,
+			"log": "regression-final.log",
+			"includes": [
+				"twenty-two Trust scenarios; final focused verification covers all twenty-four",
+				"complete built signed-cookie Trust/commerce/Support/Finance HTTP and actual-worker checks",
+				"local controlled Google/MFA probes",
+				"53-migration compatibility/populated upgrade/restore"
+			],
+			"note": "After the broad run, the final focused run adds voluntary-unpublication and checked-standard-reduction proof and verifies the final per-decision publication snapshot. No unrelated commerce behavior changed; all final Trust, shared compensation, HTTP and five-project checks pass."
+		},
+		"focusedTrust": {
+			"status": "passed",
+			"command": "FOUNDATION_TEST_NAME='Phase 05 restricted suspension and appeal' FOUNDATION_TEST_FILE=libs/platform-core/src/lib/trust-enforcement.integration.ts pnpm nx run platform-core:test-integration",
+			"exitCode": 0,
+			"cases": 24,
+			"log": "focused-final.log",
+			"includes": [
+				"signed-cookie private history and scoped grants",
+				"distinct high-risk and independent appeal checks",
+				"audited local Trust CLI grant/revoke",
+				"distinct standard-restriction post-action review"
+			]
+		},
+		"workspace": {
+			"status": "passed",
+			"command": "pnpm nx run-many -t lint,typecheck,test,build --projects=contracts,platform-core,api,worker,web --parallel=3",
+			"exitCode": 0,
+			"unitTests": 134,
+			"workerTestsSkipped": 1,
+			"log": "workspace-final.log"
+		},
+		"builds": {
+			"status": "passed",
+			"projects": ["api", "worker", "web"],
+			"logs": ["workspace-final.log", "focused-final.log", "regression-final.log", "web-build.log"]
+		},
+		"database": {
+			"status": "passed",
+			"migrations": 53,
+			"currentState": "local-database-state.json",
+			"logs": ["compatibility-final.log", "upgrade-final.log", "restore-final.log", "local-migration.log"],
+			"restore": "Populated Trust records/evidence compare exactly and restored immutability/complete-version constraints reject mutation.",
+			"upgrade": "Historical restricted Vendor remains restricted and unpublished without invented Trust records."
+		},
+		"audits": ["docs-check.log", "contracts-check.log", "openapi-snapshot.log", "format-final.log", "git diff --check"]
+	},
+	"scope": [
+		"Prospective Vendor warning/restricted/suspended state with explicit policy/evidence and scoped Trust authority",
+		"Actual recent MFA, checked high-risk enforcement, original live maker grant/session, fixed expiry/version/replay",
+		"Standard restriction pending distinct post-action review",
+		"Owner appeal and independent checked upheld/modified/reinstated outcomes",
+		"Paid obligations/receipt/allocations/ledger preserved while stale new commitments are denied",
+		"Mixed/goods/Booking captured success after restriction compensates once without creating new commitments",
+		"Append-only complete decision history, reconstruction guard and atomic audit/outbox"
+	],
+	"derivedControls": [
+		"Thirty-day appeal deadline after applied enforcement",
+		"Fifteen-minute checked proposal and MFA recency",
+		"Distinct checked approval for every suspension and every appeal outcome",
+		"Independent post-action review for standard restrictions",
+		"Lifting a standard restriction through a warning also requires distinct checked approval"
+	],
+	"boundaries": [
+		"All development/testing on user local machine; no staging/remote development or deployment",
+		"No operational Trust grants/history or commerce seeded into actual local schema; no live money/provider acceptance",
+		"C04 reviews, C05 inquiries, C06 outbound delivery and C10 aftercare UI remain subsequent chunks",
+		"Formal provider/accessibility/governing retention/target recovery/phase/public-release gates remain open"
+	],
+	"diagnostics": [
+		"Standalone test payloads were corrected to their strict contracts, and goods refund recovery explicitly invokes its existing reconciliation path.",
+		"One authoritative timestamp is shared by decision/event/deadline so exact SQL guards work with the real clock.",
+		"Post-action review was added to satisfy the existing medium-risk policy; final focus, full Trust suite, API HTTP and OpenAPI checks cover it.",
+		"Nine existing lint warnings, six existing API optional-dependency/source-map warnings and one existing skipped worker test remain.",
+		"Direct database scripts were rerun with the local .env loader after the first calls lacked DATABASE_URL.",
+		"Final review corrected the per-applied-restriction publication snapshot to preserve voluntary unpublication after a warning; final twenty-four-case focus and all five-project checks/builds pass."
+	],
+	"sourceChecksums": {
+		"libs/contracts/src/lib/trust.ts": "553224f2bd36b444174fbb09f6a8e4f7db15a8e42a9590c708b02281c8fd7002",
+		"libs/platform-core/src/lib/trust-enforcement.ts": "0691a1003edc5ea64b05bb7052957064da94af1dcf490bda085e4fd3c814abfc",
+		"libs/platform-core/src/lib/trust-enforcement.integration.ts": "1a78b71bf6b4674e764c4a97f2a14515b2765f69661454dd75a5ce570aebf436",
+		"libs/platform-core/src/lib/goods-checkout.ts": "edb3de07fb0c6d811224a4abfb8b7754222b45859b127177e0a3324f933093e5",
+		"prisma/migrations/20261014010000_trust_enforcement/migration.sql": "9d01a53d14f4fa94a4c180fb5ed8db5fca333bc71c84ce8a48f052ec5d99b12f",
+		"tools/check-trust-enforcement.mjs": "0b0f3ade665c5d726420e5da6d8f596c00849726a4a1a5d553b23bfc7ef10623",
+		"tools/check-restore-rehearsal.mjs": "e425e3186f4ca0d365abe9aa459efb9207bd7640346e1f30b870d03a2b246652"
+	},
+	"logFormat": "Terminal color escapes, carriage returns and trailing whitespace normalized; original results retained."
+}

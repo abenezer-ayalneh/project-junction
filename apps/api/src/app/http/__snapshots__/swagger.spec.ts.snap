@@ -31648,6 +31648,560 @@ exports[`OpenAPI v1 contract publishes a stable, persistence-free public contrac
         ],
         "type": "object",
       },
+      "TrustCommand": {
+        "oneOf": [
+          {
+            "additionalProperties": false,
+            "properties": {
+              "action": {
+                "enum": [
+                  "enforce",
+                ],
+                "type": "string",
+              },
+              "evidence": {
+                "items": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "category": {
+                      "enum": [
+                        "customer_statement",
+                        "vendor_statement",
+                        "fulfillment",
+                        "policy",
+                        "communication",
+                      ],
+                      "type": "string",
+                    },
+                    "statement": {
+                      "maxLength": 4000,
+                      "minLength": 10,
+                      "type": "string",
+                    },
+                  },
+                  "required": [
+                    "category",
+                    "statement",
+                  ],
+                  "type": "object",
+                },
+                "maxItems": 20,
+                "minItems": 1,
+                "type": "array",
+              },
+              "expectedVersion": {
+                "maximum": 9007199254740991,
+                "minimum": 0,
+                "type": "integer",
+              },
+              "reason": {
+                "maxLength": 4000,
+                "minLength": 10,
+                "type": "string",
+              },
+              "risk": {
+                "enum": [
+                  "standard",
+                  "high",
+                ],
+                "type": "string",
+              },
+              "state": {
+                "enum": [
+                  "warning",
+                  "restricted",
+                  "suspended",
+                ],
+                "type": "string",
+              },
+            },
+            "required": [
+              "action",
+              "expectedVersion",
+              "state",
+              "risk",
+              "reason",
+              "evidence",
+            ],
+            "type": "object",
+          },
+          {
+            "additionalProperties": false,
+            "properties": {
+              "action": {
+                "enum": [
+                  "post_review",
+                ],
+                "type": "string",
+              },
+              "evidence": {
+                "items": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "category": {
+                      "enum": [
+                        "customer_statement",
+                        "vendor_statement",
+                        "fulfillment",
+                        "policy",
+                        "communication",
+                      ],
+                      "type": "string",
+                    },
+                    "statement": {
+                      "maxLength": 4000,
+                      "minLength": 10,
+                      "type": "string",
+                    },
+                  },
+                  "required": [
+                    "category",
+                    "statement",
+                  ],
+                  "type": "object",
+                },
+                "maxItems": 20,
+                "minItems": 1,
+                "type": "array",
+              },
+              "expectedVersion": {
+                "maximum": 9007199254740991,
+                "minimum": 0,
+                "type": "integer",
+              },
+              "reason": {
+                "maxLength": 4000,
+                "minLength": 10,
+                "type": "string",
+              },
+            },
+            "required": [
+              "action",
+              "expectedVersion",
+              "reason",
+              "evidence",
+            ],
+            "type": "object",
+          },
+          {
+            "additionalProperties": false,
+            "properties": {
+              "action": {
+                "enum": [
+                  "appeal",
+                ],
+                "type": "string",
+              },
+              "evidence": {
+                "items": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "category": {
+                      "enum": [
+                        "customer_statement",
+                        "vendor_statement",
+                        "fulfillment",
+                        "policy",
+                        "communication",
+                      ],
+                      "type": "string",
+                    },
+                    "statement": {
+                      "maxLength": 4000,
+                      "minLength": 10,
+                      "type": "string",
+                    },
+                  },
+                  "required": [
+                    "category",
+                    "statement",
+                  ],
+                  "type": "object",
+                },
+                "maxItems": 20,
+                "minItems": 1,
+                "type": "array",
+              },
+              "expectedVersion": {
+                "maximum": 9007199254740991,
+                "minimum": 0,
+                "type": "integer",
+              },
+              "reason": {
+                "maxLength": 4000,
+                "minLength": 10,
+                "type": "string",
+              },
+            },
+            "required": [
+              "action",
+              "expectedVersion",
+              "reason",
+              "evidence",
+            ],
+            "type": "object",
+          },
+          {
+            "additionalProperties": false,
+            "properties": {
+              "action": {
+                "enum": [
+                  "resolve_appeal",
+                ],
+                "type": "string",
+              },
+              "evidence": {
+                "items": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "category": {
+                      "enum": [
+                        "customer_statement",
+                        "vendor_statement",
+                        "fulfillment",
+                        "policy",
+                        "communication",
+                      ],
+                      "type": "string",
+                    },
+                    "statement": {
+                      "maxLength": 4000,
+                      "minLength": 10,
+                      "type": "string",
+                    },
+                  },
+                  "required": [
+                    "category",
+                    "statement",
+                  ],
+                  "type": "object",
+                },
+                "maxItems": 20,
+                "minItems": 1,
+                "type": "array",
+              },
+              "expectedVersion": {
+                "maximum": 9007199254740991,
+                "minimum": 0,
+                "type": "integer",
+              },
+              "outcome": {
+                "enum": [
+                  "upheld",
+                  "modified",
+                  "reinstated",
+                ],
+                "type": "string",
+              },
+              "reason": {
+                "maxLength": 4000,
+                "minLength": 10,
+                "type": "string",
+              },
+              "state": {
+                "enum": [
+                  "warning",
+                  "restricted",
+                ],
+                "type": "string",
+              },
+            },
+            "required": [
+              "action",
+              "expectedVersion",
+              "outcome",
+              "reason",
+              "evidence",
+            ],
+            "type": "object",
+          },
+          {
+            "additionalProperties": false,
+            "properties": {
+              "action": {
+                "enum": [
+                  "check",
+                ],
+                "type": "string",
+              },
+              "decision": {
+                "enum": [
+                  "approve",
+                  "reject",
+                ],
+                "type": "string",
+              },
+              "expectedVersion": {
+                "maximum": 9007199254740991,
+                "minimum": 0,
+                "type": "integer",
+              },
+              "proposalId": {
+                "format": "uuid",
+                "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+                "type": "string",
+              },
+              "reason": {
+                "maxLength": 4000,
+                "minLength": 10,
+                "type": "string",
+              },
+            },
+            "required": [
+              "action",
+              "expectedVersion",
+              "proposalId",
+              "decision",
+              "reason",
+            ],
+            "type": "object",
+          },
+        ],
+      },
+      "TrustRead": {
+        "additionalProperties": false,
+        "properties": {
+          "appealDeadline": {
+            "format": "date-time",
+            "nullable": true,
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$",
+            "type": "string",
+          },
+          "appealState": {
+            "enum": [
+              "none",
+              "open",
+              "closed",
+            ],
+            "type": "string",
+          },
+          "events": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "action": {
+                  "enum": [
+                    "enforcement",
+                    "proposal",
+                    "approval",
+                    "rejection",
+                    "appeal",
+                    "post_review",
+                  ],
+                  "type": "string",
+                },
+                "actorRole": {
+                  "enum": [
+                    "trust",
+                    "vendor",
+                  ],
+                  "type": "string",
+                },
+                "id": {
+                  "format": "uuid",
+                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+                  "type": "string",
+                },
+                "occurredAt": {
+                  "format": "date-time",
+                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$",
+                  "type": "string",
+                },
+                "payload": {},
+                "policyId": {
+                  "enum": [
+                    "POL-TRUST-001",
+                  ],
+                  "type": "string",
+                },
+                "version": {
+                  "exclusiveMinimum": true,
+                  "maximum": 9007199254740991,
+                  "minimum": 0,
+                  "type": "integer",
+                },
+              },
+              "required": [
+                "policyId",
+                "id",
+                "version",
+                "action",
+                "actorRole",
+                "payload",
+                "occurredAt",
+              ],
+              "type": "object",
+            },
+            "type": "array",
+          },
+          "postActionReviewRequired": {
+            "type": "boolean",
+          },
+          "risk": {
+            "enum": [
+              "standard",
+              "high",
+            ],
+            "nullable": true,
+            "type": "string",
+          },
+          "state": {
+            "enum": [
+              "warning",
+              "restricted",
+              "suspended",
+              "reinstated",
+            ],
+            "nullable": true,
+            "type": "string",
+          },
+          "vendorId": {
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+            "type": "string",
+          },
+          "version": {
+            "maximum": 9007199254740991,
+            "minimum": 0,
+            "type": "integer",
+          },
+        },
+        "required": [
+          "vendorId",
+          "version",
+          "state",
+          "risk",
+          "appealState",
+          "appealDeadline",
+          "postActionReviewRequired",
+          "events",
+        ],
+        "type": "object",
+      },
+      "TrustResult": {
+        "additionalProperties": false,
+        "properties": {
+          "appealDeadline": {
+            "format": "date-time",
+            "nullable": true,
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$",
+            "type": "string",
+          },
+          "appealState": {
+            "enum": [
+              "none",
+              "open",
+              "closed",
+            ],
+            "type": "string",
+          },
+          "events": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "action": {
+                  "enum": [
+                    "enforcement",
+                    "proposal",
+                    "approval",
+                    "rejection",
+                    "appeal",
+                    "post_review",
+                  ],
+                  "type": "string",
+                },
+                "actorRole": {
+                  "enum": [
+                    "trust",
+                    "vendor",
+                  ],
+                  "type": "string",
+                },
+                "id": {
+                  "format": "uuid",
+                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+                  "type": "string",
+                },
+                "occurredAt": {
+                  "format": "date-time",
+                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$",
+                  "type": "string",
+                },
+                "payload": {},
+                "policyId": {
+                  "enum": [
+                    "POL-TRUST-001",
+                  ],
+                  "type": "string",
+                },
+                "version": {
+                  "exclusiveMinimum": true,
+                  "maximum": 9007199254740991,
+                  "minimum": 0,
+                  "type": "integer",
+                },
+              },
+              "required": [
+                "policyId",
+                "id",
+                "version",
+                "action",
+                "actorRole",
+                "payload",
+                "occurredAt",
+              ],
+              "type": "object",
+            },
+            "type": "array",
+          },
+          "postActionReviewRequired": {
+            "type": "boolean",
+          },
+          "replayed": {
+            "type": "boolean",
+          },
+          "risk": {
+            "enum": [
+              "standard",
+              "high",
+            ],
+            "nullable": true,
+            "type": "string",
+          },
+          "state": {
+            "enum": [
+              "warning",
+              "restricted",
+              "suspended",
+              "reinstated",
+            ],
+            "nullable": true,
+            "type": "string",
+          },
+          "vendorId": {
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+            "type": "string",
+          },
+          "version": {
+            "maximum": 9007199254740991,
+            "minimum": 0,
+            "type": "integer",
+          },
+        },
+        "required": [
+          "vendorId",
+          "version",
+          "state",
+          "risk",
+          "appealState",
+          "appealDeadline",
+          "postActionReviewRequired",
+          "events",
+          "replayed",
+        ],
+        "type": "object",
+      },
       "VendorApplicationCommand": {
         "additionalProperties": false,
         "properties": {
@@ -37454,6 +38008,96 @@ exports[`OpenAPI v1 contract publishes a stable, persistence-free public contrac
           },
         },
         "summary": "Read a structured public storefront with only published offerings and basic locations.",
+        "tags": [
+          "foundation",
+        ],
+      },
+    },
+    "/v1/trust/vendors/{vendorId}": {
+      "get": {
+        "operationId": "AppController_readTrust",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "vendorId",
+            "required": true,
+            "schema": {
+              "type": "string",
+            },
+          },
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TrustRead",
+                },
+              },
+            },
+            "description": "",
+          },
+        },
+        "security": [
+          {
+            "junction-auth-cookie": [],
+          },
+        ],
+        "summary": "Read private Vendor enforcement and appeal history under current authority.",
+        "tags": [
+          "foundation",
+        ],
+      },
+    },
+    "/v1/trust/vendors/{vendorId}/commands": {
+      "post": {
+        "operationId": "AppController_trustCommand",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "vendorId",
+            "required": true,
+            "schema": {
+              "type": "string",
+            },
+          },
+          {
+            "in": "header",
+            "name": "idempotency-key",
+            "required": true,
+            "schema": {
+              "type": "string",
+            },
+          },
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TrustCommand",
+              },
+            },
+          },
+          "required": true,
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TrustResult",
+                },
+              },
+            },
+            "description": "",
+          },
+        },
+        "security": [
+          {
+            "junction-auth-cookie": [],
+          },
+        ],
+        "summary": "Record scoped enforcement, appeal or distinct checked approval.",
         "tags": [
           "foundation",
         ],

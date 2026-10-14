@@ -114,7 +114,7 @@ export class BookingMeetings {
 			staffId = z.string().uuid().parse(idInput),
 			command = StaffMeetConnectionCommandSchema.parse(input)
 		return this.deps.db.$transaction(async (tx) => {
-			const context = await this.deps.derive(tx, sessionId)
+			const context = await this.deps.derive(tx, sessionId, { allowRestrictedVendor: true })
 			if (!context.activeVendorId) throw new AccessDeniedError()
 			const staff = await tx.staff.findFirst({ where: { id: staffId, vendorId: context.activeVendorId ?? '', userId: context.actor.userId } })
 			if (!staff) throw new AccessDeniedError('Only the linked Staff account can manage its meeting connection.')

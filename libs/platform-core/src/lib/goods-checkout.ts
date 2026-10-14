@@ -660,7 +660,12 @@ export class GoodsCheckout {
 			}
 			const succeededAt = result.succeededAt
 			if (!succeededAt) throw new GoodsCheckoutConflictError('Provider success is missing its authoritative time.')
-			if (hold.state !== 'awaiting_payment' || succeededAt < payment.createdAt || succeededAt >= hold.expiresAt) {
+			const vendors = [...new Set(hold.lines.map((line) => line.vendorId))]
+			const commitmentsAllowed =
+				(await tx.vendor.count({
+					where: { id: { in: vendors }, applicationState: 'approved', publishedAt: { not: null }, workspace: { kind: 'real' } },
+				})) === vendors.length
+			if (!commitmentsAllowed || hold.state !== 'awaiting_payment' || succeededAt < payment.createdAt || succeededAt >= hold.expiresAt) {
 				await this.releaseInTransaction(tx, hold.id, 'expired', null, null)
 				await tx.goodsHold.update({ where: { id: hold.id }, data: { state: 'compensating' } })
 				await tx.goodsPaymentAttempt.update({ where: { id: payment.id }, data: { state: 'refund_pending' } })

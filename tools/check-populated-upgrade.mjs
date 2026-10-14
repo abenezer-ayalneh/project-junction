@@ -70,6 +70,7 @@ const migrations = [
 	'prisma/migrations/20261013070000_finance_simulation/migration.sql',
 	'prisma/migrations/20261013190000_scoped_support_cases/migration.sql',
 	'prisma/migrations/20261013200000_case_resolution_operations/migration.sql',
+	'prisma/migrations/20261014010000_trust_enforcement/migration.sql',
 ]
 
 try {
@@ -107,6 +108,8 @@ try {
 	const inventoryListing = randomUUID()
 	const inventoryMovement = randomUUID()
 	for (const migration of migrations.slice(1)) {
+		if (migration.endsWith('20261014010000_trust_enforcement/migration.sql'))
+			await client.query("UPDATE vendors SET application_state='restricted', published_at=NULL WHERE id=$1", [ids.vendor])
 		if (migration.endsWith('20261012000000_inventory_transfers/migration.sql')) {
 			await client.query(
 				'INSERT INTO listings (id, vendor_id, kind, category, title, description, price_cents, updated_at) VALUES ($1, $2, $3, $4, $5, $6, 1000, now())',
@@ -154,6 +157,11 @@ try {
 		{ workspaceId: null, providerReference: null, reconciliationState: 'reconciled', reconciledAt: null, payload: { legacy: true } },
 	])
 	assert.deepEqual((await client.query('SELECT to_regclass($1) AS value', [`${schema}.demo_personas`])).rows, [{ value: null }])
+
+	assert.deepEqual((await client.query('SELECT application_state,published_at FROM vendors WHERE id=$1', [ids.vendor])).rows, [
+		{ application_state: 'restricted', published_at: null },
+	])
+	assert.equal((await client.query('SELECT count(*)::int AS count FROM trust_records')).rows[0].count, 0)
 
 	const result = spawnSync('pnpm', ['exec', 'prisma', 'migrate', 'diff', '--exit-code', '--from-config-datasource', '--to-schema', 'prisma/schema.prisma'], {
 		env: { ...process.env, DATABASE_URL: databaseUrl.toString() },

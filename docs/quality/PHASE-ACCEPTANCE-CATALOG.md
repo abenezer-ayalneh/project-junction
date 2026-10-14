@@ -153,3 +153,7 @@ P04-C01–C10 are complete locally. TST-P04-001–004 and every Phase 04 require
 ## Local Phase 05 C01 partial TST-P05-001 evidence — 2026-10-13
 
 The C01 case slice tests owned-component intake, required private evidence, original policy, participant/Support scope, fresh MFA, replay/current recovery, stale/concurrent updates and immutable atomic history. It does not accept the full TST-P05-001 financial mediation/dual-control scenario: return/dispute decisions and approved financial actions remain subsequent chunks. Formal Phase 05 acceptance is unchanged.
+
+## Local P05-C03 coverage — 2026-10-14
+
+The restricted-suspension portion of `TST-P05-003` and enforcement/dual-control portion of `TST-P05-001` have local PostgreSQL and built signed-cookie API evidence: current scoped Trust grants/MFA, distinct enforcement and independent appeal approval, immutable histories/atomic audit, live reservation/commitment races, private Owner notice, paid obligation preservation and late-payment compensation. The remaining review/private-inquiry/notification portions of TST-P05-003 stay with C04–C06; this does not close the composite acceptance or formal phase/public-release gates. See [C03 evidence](./PHASE-05-LOCAL-ACCEPTANCE-EVIDENCE.md).

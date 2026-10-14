@@ -787,6 +787,25 @@ suite('Phase 00 and Phase 01 real PostgreSQL', () => {
 		expect((await repository.browsePublicVendors({ limit: 100 })).items.some((item) => item.id === vendor.id)).toBe(true)
 		await expect(
 			repository.reviewVendorApplication(reviewerSession.id, randomUUID(), vendor.id, { decision: 'restrict', note: 'suspension check' }),
+		).rejects.toThrow(AccessDeniedError)
+		await repository.db.trustGrant.create({
+			data: {
+				userId: (await repository.db.session.findUniqueOrThrow({ where: { id: reviewerSession.id } })).userId,
+				workspaceId,
+				vendorWorkspaceIds: [workspaceId],
+				expiresAt: new Date(Date.now() + 3600000),
+			},
+		})
+		await repository.db.session.update({ where: { id: reviewerSession.id }, data: { mfaVerifiedAt: new Date(), recentAuthAt: new Date() } })
+		await expect(
+			repository.trustCommand(reviewerSession.id, randomUUID(), vendor.id, {
+				action: 'enforce',
+				expectedVersion: 0,
+				state: 'restricted',
+				risk: 'standard',
+				reason: 'Evidence based restriction',
+				evidence: [{ category: 'policy', statement: 'Controlled publication suspension proof.' }],
+			}),
 		).resolves.toMatchObject({ state: 'restricted' })
 		expect((await repository.db.vendor.findUniqueOrThrow({ where: { id: vendor.id } })).publishedAt).toBeNull()
 		expect((await repository.browsePublicVendors({ limit: 100 })).items.some((item) => item.id === vendor.id)).toBe(false)

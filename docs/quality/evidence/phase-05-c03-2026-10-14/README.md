@@ -1,0 +1,5 @@
+# P05-C03 local evidence — 2026-10-14
+
+[Requirement audit](./acceptance-audit.md) and [verification record](./verification.json) describe the local restricted suspension/appeal slice. Full local PostgreSQL verification passes 420 cases across 27 isolated suites; final focus passes all twenty-four Trust cases and signed-cookie HTTP/CLI checks. Five-project lint/typecheck/unit checks (134 tests), API/worker/web builds and 53-migration compatibility/populated upgrade/restore pass. The restore additionally compares populated private Trust history and verifies restored mutation guards. The actual local database has zero Trust records/events/active grants and matches the final migration checksum.
+
+Logs retain only local fixture/runtime verification. Every development/check occurred on the user's machine. Notification delivery, reviews/inquiries and aftercare UI remain their later chunks; formal provider/accessibility/retention/target recovery/phase/public-release gates remain open. Temporary verification identities, grants and commerce were isolated and removed; nothing was deployed.

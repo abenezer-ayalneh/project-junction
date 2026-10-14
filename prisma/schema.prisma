@@ -8,6 +8,8 @@ datasource db {
 }
 
 model User {
+ trustGrants TrustGrant[]
+ trustEvents TrustEvent[]
  caseEconomicOperations CaseOperation[] @relation("CaseEconomicActor")
  supportGrants SupportGrant[] @relation("SupportOperator")
  supportCases SupportCase[] @relation("CaseCustomer")
@@ -37,6 +39,7 @@ model User {
 }
 
 model Workspace {
+ trustGrants TrustGrant[]
  supportGrants SupportGrant[] @relation("SupportGrantWorkspace")
  customerCases SupportCase[] @relation("CaseCustomerWorkspace")
  vendorCases SupportCase[] @relation("CaseVendorWorkspace")
@@ -89,6 +92,7 @@ model Session {
 }
 
 model Vendor {
+ trustRecord TrustRecord?
  supportCases SupportCase[]
   bookingHolds BookingHold[]
   goodsOrders           GoodsVendorOrder[]
@@ -1640,4 +1644,44 @@ model LegacyGoodsUnitRefund {
  @@unique([refundId,lineId,kind,unitIndex])
  @@index([lineId,kind,unitIndex])
  @@map("legacy_goods_unit_refunds")
+}
+
+model TrustGrant {
+ id String @id @default(dbgenerated("uuidv7()")) @db.Uuid
+ userId String @map("user_id") @db.Uuid
+ workspaceId String @map("workspace_id") @db.Uuid
+ vendorWorkspaceIds String[] @map("vendor_workspace_ids") @db.Uuid
+ expiresAt DateTime @map("expires_at") @db.Timestamptz(6)
+ revokedAt DateTime? @map("revoked_at") @db.Timestamptz(6)
+ user User @relation(fields:[userId],references:[id],onDelete:NoAction,onUpdate:NoAction)
+ workspace Workspace @relation(fields:[workspaceId],references:[id],onDelete:NoAction,onUpdate:NoAction)
+ @@unique([userId,workspaceId])
+ @@map("trust_grants")
+}
+model TrustRecord {
+ vendorId String @id @map("vendor_id") @db.Uuid
+ state String?
+ risk String?
+ version Int @default(0)
+ appealState String @default("none") @map("appeal_state")
+ appealDeadline DateTime? @map("appeal_deadline") @db.Timestamptz(6)
+ originalPublishedAt DateTime? @map("original_published_at") @db.Timestamptz(6)
+ vendor Vendor @relation(fields:[vendorId],references:[id],onDelete:NoAction,onUpdate:NoAction)
+ events TrustEvent[]
+ @@map("trust_records")
+}
+model TrustEvent {
+ policyId String @default("POL-TRUST-001") @map("policy_id")
+ id String @id @default(dbgenerated("uuidv7()")) @db.Uuid
+ vendorId String @map("vendor_id") @db.Uuid
+ version Int
+ action String
+ actorId String @map("actor_id") @db.Uuid
+ actorRole String @map("actor_role")
+ payload Json
+ occurredAt DateTime @map("occurred_at") @db.Timestamptz(6)
+ record TrustRecord @relation(fields:[vendorId],references:[vendorId],onDelete:NoAction,onUpdate:NoAction)
+ actor User @relation(fields:[actorId],references:[id],onDelete:NoAction,onUpdate:NoAction)
+ @@unique([vendorId,version])
+ @@map("trust_events")
 }
