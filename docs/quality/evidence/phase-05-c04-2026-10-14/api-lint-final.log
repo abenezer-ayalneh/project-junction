@@ -1,0 +1,19 @@
+
+> nx run api:lint
+
+> eslint .
+
+(node:94331) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:94331) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+
+ NX   Successfully ran target lint for project api
+
+
+  Run duration:      10.8s
+  Cache:             0/1 hit (0%)
+  Critical path:     10.7s (1 task)
+  Recoverable time:  <1ms

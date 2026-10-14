@@ -614,7 +614,7 @@ export const MediaReviewQueueSchema = z.object({
 	items: z.array(
 		z.object({
 			id: z.string().uuid(),
-			kind: z.enum(['short_video', 'listing_image']),
+			kind: z.enum(['short_video', 'listing_image', 'review_image']),
 			listingId: z.string().uuid(),
 			listingTitle: z.string(),
 			vendorName: z.string().nullable(),
@@ -657,7 +657,7 @@ export const MediaReviewResultSchema = z.object({
 
 export const MediaPreviewSchema = z.object({
 	mediaId: z.string().uuid(),
-	kind: z.enum(['short_video', 'listing_image']),
+	kind: z.enum(['short_video', 'listing_image', 'review_image']),
 	videoUrl: z.string().url().nullable(),
 	posterUrl: z.string().url().nullable(),
 	imageUrl: z.string().url().nullable(),

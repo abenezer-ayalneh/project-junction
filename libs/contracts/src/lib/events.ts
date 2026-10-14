@@ -6,6 +6,7 @@ export const DomainEventSchema = z.object({
 		'FoundationCommandAccepted',
 		'SupportCaseRecorded',
 		'TrustDecisionRecorded',
+		'ReviewRecorded',
 		'MixedComponentRefundCompleted',
 		'MixedPurchaseCommitted',
 		'MixedPaymentRequested',

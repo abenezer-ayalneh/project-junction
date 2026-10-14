@@ -8,6 +8,8 @@ datasource db {
 }
 
 model User {
+ reviews VerifiedReview[]
+ reviewEvents ReviewEvent[]
  trustGrants TrustGrant[]
  trustEvents TrustEvent[]
  caseEconomicOperations CaseOperation[] @relation("CaseEconomicActor")
@@ -39,6 +41,8 @@ model User {
 }
 
 model Workspace {
+ customerReviews VerifiedReview[] @relation("ReviewCustomerWorkspace")
+ vendorReviews VerifiedReview[] @relation("ReviewVendorWorkspace")
  trustGrants TrustGrant[]
  supportGrants SupportGrant[] @relation("SupportGrantWorkspace")
  customerCases SupportCase[] @relation("CaseCustomerWorkspace")
@@ -92,6 +96,7 @@ model Session {
 }
 
 model Vendor {
+ verifiedReviews VerifiedReview[]
  trustRecord TrustRecord?
  supportCases SupportCase[]
   bookingHolds BookingHold[]
@@ -172,6 +177,7 @@ model DiscoveryPreference {
 }
 
 model Listing {
+ verifiedReviews VerifiedReview[]
   bookingPolicy String @default("standard") @map("booking_policy")
   schedulingRules Json? @map("scheduling_rules")
   schedulingRulesVersion Int @default(0) @map("scheduling_rules_version")
@@ -1684,4 +1690,47 @@ model TrustEvent {
  actor User @relation(fields:[actorId],references:[id],onDelete:NoAction,onUpdate:NoAction)
  @@unique([vendorId,version])
  @@map("trust_events")
+}
+
+model VerifiedReview {
+ customer User @relation(fields:[customerId],references:[id],onDelete:NoAction,onUpdate:NoAction)
+ customerWorkspace Workspace @relation("ReviewCustomerWorkspace",fields:[customerWorkspaceId],references:[id],onDelete:NoAction,onUpdate:NoAction)
+ vendorWorkspace Workspace @relation("ReviewVendorWorkspace",fields:[vendorWorkspaceId],references:[id],onDelete:NoAction,onUpdate:NoAction)
+ vendor Vendor @relation(fields:[vendorId],references:[id],onDelete:NoAction,onUpdate:NoAction)
+ listing Listing @relation(fields:[listingId],references:[id],onDelete:NoAction,onUpdate:NoAction)
+ id String @id @default(dbgenerated("uuidv7()")) @db.Uuid
+ customerId String @map("customer_id") @db.Uuid
+ customerWorkspaceId String @map("customer_workspace_id") @db.Uuid
+ vendorId String @map("vendor_id") @db.Uuid
+ vendorWorkspaceId String @map("vendor_workspace_id") @db.Uuid
+ listingId String @map("listing_id") @db.Uuid
+ componentType String @map("component_type")
+ componentId String @unique @map("component_id") @db.Uuid
+ qualityRating Int @map("quality_rating")
+ vendorRating Int @map("vendor_rating")
+ text String
+ mediaIds String[] @map("media_ids") @db.Uuid
+ staffFeedback String? @map("staff_feedback")
+ state String @default("pending")
+ version Int @default(1)
+ appealState String @default("none") @map("appeal_state")
+ createdAt DateTime @map("created_at") @db.Timestamptz(6)
+ events ReviewEvent[]
+ @@index([listingId,state])
+ @@map("verified_reviews")
+}
+model ReviewEvent {
+ actor User @relation(fields:[actorId],references:[id],onDelete:NoAction,onUpdate:NoAction)
+ id String @id @default(dbgenerated("uuidv7()")) @db.Uuid
+ reviewId String @map("review_id") @db.Uuid
+ review VerifiedReview @relation(fields:[reviewId],references:[id],onDelete:NoAction,onUpdate:NoAction)
+ version Int
+ actorId String @map("actor_id") @db.Uuid
+ actorRole String @map("actor_role")
+ action String
+ reason String
+ decision String?
+ occurredAt DateTime @map("occurred_at") @db.Timestamptz(6)
+ @@unique([reviewId,version])
+ @@map("review_events")
 }

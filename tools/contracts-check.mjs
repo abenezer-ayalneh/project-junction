@@ -9,6 +9,7 @@ const contractFiles = [
 	'libs/contracts/src/lib/booking-holds.ts',
 	'libs/contracts/src/lib/support-cases.ts',
 	'libs/contracts/src/lib/trust.ts',
+	'libs/contracts/src/lib/reviews.ts',
 	'libs/contracts/src/lib/case-operations.ts',
 ]
 

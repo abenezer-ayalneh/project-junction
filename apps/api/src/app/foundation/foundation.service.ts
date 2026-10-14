@@ -438,6 +438,35 @@ export class FoundationService {
 	readVendorPayouts(sessionId: string | undefined) {
 		return this.durable.readVendorPayouts(sessionId)
 	}
+
+	listReviews(s: string | undefined) {
+		return this.durable.listReviews(s)
+	}
+	readReviewMediaQueue(s: string | undefined) {
+		return this.durable.readReviewMediaQueue(s)
+	}
+	readReview(s: string | undefined, id: string) {
+		return this.durable.readReview(s, id)
+	}
+	submitReview(s: string | undefined, k: string | undefined, input: unknown) {
+		return this.durable.submitReview(s, k, input)
+	}
+	reviewCommand(s: string | undefined, k: string | undefined, id: string, input: unknown) {
+		return this.durable.reviewCommand(s, k, id, input)
+	}
+	readPublicVendorReviews(id: string) {
+		return this.durable.readPublicVendorReviews(id)
+	}
+	readPublicReviews(id: string) {
+		return this.durable.readPublicReviews(id)
+	}
+
+	createReviewImageUploadIntent(s: string | undefined, k: string | undefined, target: unknown, input: unknown) {
+		return this.durable.createReviewImageUploadIntent(s, k, target, input)
+	}
+	completeReviewImageUpload(s: string | undefined, id: string, input: unknown) {
+		return this.durable.completeReviewImageUpload(s, id, input)
+	}
 	readTrust(s: string | undefined, id: string) {
 		return this.durable.readTrust(s, id)
 	}

@@ -43,7 +43,9 @@ async function fixtureCounts() {
 			(SELECT count(*)::int FROM "outbox_events") AS "outboxCount",
 			(SELECT count(*)::int FROM "audit_logs") AS "auditCount",
    (SELECT jsonb_agg(to_jsonb(r) ORDER BY r.vendor_id) FROM trust_records r) AS "trustRecords",
-   (SELECT jsonb_agg(to_jsonb(e) ORDER BY e.vendor_id,e.version) FROM trust_events e) AS "trustHistory"
+   (SELECT jsonb_agg(to_jsonb(e) ORDER BY e.vendor_id,e.version) FROM trust_events e) AS "trustHistory",
+ (SELECT jsonb_agg(to_jsonb(r) ORDER BY r.id) FROM verified_reviews r) AS "reviews",
+ (SELECT jsonb_agg(to_jsonb(e) ORDER BY e.review_id,e.version) FROM review_events e) AS "reviewHistory"
 	`)
 	return result.rows[0]
 }
@@ -113,6 +115,8 @@ try {
 		throw error
 	}
 
+	const { createReviewRestoreFixture } = await import('./review-restore-fixture.mjs')
+	await createReviewRestoreFixture(schemaUrl.toString(), ids)
 	if (process.env.MEDIA_RESTORE_REHEARSAL === '1') {
 		const { createMediaRestoreFixture } = await import('./media-restore-fixture.mjs')
 		mediaFixture = await createMediaRestoreFixture(pool, schemaUrl.toString(), ids)
@@ -153,6 +157,8 @@ try {
 		dumpPath,
 	])
 	assert.deepEqual(await fixtureCounts(), expected)
+	await assert.rejects(pool.query("UPDATE verified_reviews SET text='Forged restored review'"), /immutable/)
+	await assert.rejects(pool.query('DELETE FROM review_events'), /immutable/)
 	await assert.rejects(pool.query("UPDATE trust_events SET payload='{}'::jsonb WHERE vendor_id=$1", [ids.vendor]), /immutable/)
 	await assert.rejects(pool.query('UPDATE trust_records SET version=version+1 WHERE vendor_id=$1', [ids.vendor]), /complete/)
 	assert.deepEqual(await fixtureCounts(), expected)

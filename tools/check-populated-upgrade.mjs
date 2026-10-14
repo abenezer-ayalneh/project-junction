@@ -71,6 +71,7 @@ const migrations = [
 	'prisma/migrations/20261013190000_scoped_support_cases/migration.sql',
 	'prisma/migrations/20261013200000_case_resolution_operations/migration.sql',
 	'prisma/migrations/20261014010000_trust_enforcement/migration.sql',
+	'prisma/migrations/20261014020000_verified_reviews/migration.sql',
 ]
 
 try {

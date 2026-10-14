@@ -957,6 +957,68 @@ export class AppController {
 		return this.foundation.releaseMixedHold(sessionId, key, id)
 	}
 
+	@Get('vendors/:vendorId/reviews')
+	@Header('Cache-Control', 'no-store')
+	@ApiOkResponse({ schema: OpenApiSchemaRefs.reviewPublicList })
+	readPublicVendorReviews(@Param('vendorId') id: string) {
+		return this.foundation.readPublicVendorReviews(id)
+	}
+	@Get('listings/:listingId/reviews')
+	@Header('Cache-Control', 'no-store')
+	@ApiOperation({ summary: 'Read eligible moderated offering reviews and reputation.' })
+	@ApiOkResponse({ schema: OpenApiSchemaRefs.reviewPublicList })
+	readPublicReviews(@Param('listingId') id: string) {
+		return this.foundation.readPublicReviews(id)
+	}
+	@Get('reviews')
+	@Header('Cache-Control', 'private, no-store')
+	listReviews(@AuthenticatedSession() s: string | undefined) {
+		return this.foundation.listReviews(s)
+	}
+	@Get('trust/review-media')
+	@Header('Cache-Control', 'private, no-store')
+	readReviewMediaQueue(@AuthenticatedSession() s: string | undefined) {
+		return this.foundation.readReviewMediaQueue(s)
+	}
+	@Get('reviews/:reviewId')
+	@Header('Cache-Control', 'private, no-store')
+	@ApiOkResponse({ schema: OpenApiSchemaRefs.reviewRead })
+	readReview(@AuthenticatedSession() s: string | undefined, @Param('reviewId') id: string) {
+		return this.foundation.readReview(s, id)
+	}
+	@Post('reviews')
+	@Header('Cache-Control', 'private, no-store')
+	@ApiBody({ schema: OpenApiSchemaRefs.reviewSubmit })
+	@ApiCreatedResponse({ schema: OpenApiSchemaRefs.reviewResult })
+	submitReview(@AuthenticatedSession() s: string | undefined, @Headers('idempotency-key') k: string | undefined, @Body() input: unknown) {
+		return this.foundation.submitReview(s, k, input)
+	}
+	@Post('reviews/:reviewId/commands')
+	@Header('Cache-Control', 'private, no-store')
+	@ApiBody({ schema: OpenApiSchemaRefs.reviewCommand })
+	@ApiCreatedResponse({ schema: OpenApiSchemaRefs.reviewResult })
+	reviewCommand(
+		@AuthenticatedSession() s: string | undefined,
+		@Headers('idempotency-key') k: string | undefined,
+		@Param('reviewId') id: string,
+		@Body() input: unknown,
+	) {
+		return this.foundation.reviewCommand(s, k, id, input)
+	}
+	@Post('reviews/image-upload-intents')
+	@Header('Cache-Control', 'private, no-store')
+	createReviewImageUploadIntent(
+		@AuthenticatedSession() s: string | undefined,
+		@Headers('idempotency-key') k: string | undefined,
+		@Body() input: { target?: unknown; image?: unknown },
+	) {
+		return this.foundation.createReviewImageUploadIntent(s, k, input.target, input.image)
+	}
+	@Post('reviews/media/:mediaId/complete')
+	@Header('Cache-Control', 'private, no-store')
+	completeReviewImageUpload(@AuthenticatedSession() s: string | undefined, @Param('mediaId') id: string, @Body() input: unknown) {
+		return this.foundation.completeReviewImageUpload(s, id, input)
+	}
 	@Get('trust/vendors/:vendorId')
 	@Header('Cache-Control', 'no-store')
 	@ApiSecurity('junction-auth-cookie')

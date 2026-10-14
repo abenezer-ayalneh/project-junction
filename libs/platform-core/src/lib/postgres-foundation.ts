@@ -109,6 +109,7 @@ import { ServiceScheduling } from './service-scheduling.js'
 import { FinanceSettlement } from './settlement.js'
 import { ScopedSupportCases } from './support-cases.js'
 import { TrustEnforcement } from './trust-enforcement.js'
+import { VerifiedReviews } from './verified-reviews.js'
 import { MediaRejectedError, VideoProcessor } from './video-processor.js'
 
 type Transaction = Prisma.TransactionClient
@@ -170,6 +171,7 @@ export class PostgresFoundation {
 	private readonly checkoutFinance: CheckoutFinanceConfiguration
 	private readonly caseOperations: CaseOperations
 	private readonly cases: ScopedSupportCases
+	private readonly reviews: VerifiedReviews
 	private readonly trust: TrustEnforcement
 	private readonly settlement: FinanceSettlement
 	private readonly earnings: ComponentEarnings
@@ -343,6 +345,7 @@ export class PostgresFoundation {
 			now: goodsClock,
 			mixedRefunds: this.mixedRefunds,
 		}
+		this.reviews = new VerifiedReviews(caseDeps)
 		this.trust = new TrustEnforcement(caseDeps)
 		const caseReservations = new CaseReservations(this.mixedRefunds, goodsClock)
 		this.cases = new ScopedSupportCases(caseDeps, async (tx, row) => {
@@ -550,6 +553,29 @@ export class PostgresFoundation {
 	readVendorPayouts(sessionId: string | undefined) {
 		return this.settlement.vendorRead(sessionId)
 	}
+
+	listReviews(s: string | undefined) {
+		return this.reviews.list(s)
+	}
+	readReviewMediaQueue(s: string | undefined) {
+		return this.reviews.mediaQueue(s)
+	}
+	readReview(s: string | undefined, id: string) {
+		return this.reviews.read(s, id)
+	}
+	submitReview(s: string | undefined, k: string | undefined, input: unknown) {
+		return this.reviews.submit(s, k, input)
+	}
+	reviewCommand(s: string | undefined, k: string | undefined, id: string, input: unknown) {
+		return this.reviews.command(s, k, id, input)
+	}
+	readPublicVendorReviews(id: string) {
+		return this.reviews.publicList(id, 'vendor')
+	}
+	readPublicReviews(id: string) {
+		return this.reviews.publicList(id)
+	}
+
 	async readTrust(s: string | undefined, id: string) {
 		return this.trust.read(s, id)
 	}
@@ -1375,7 +1401,13 @@ export class PostgresFoundation {
 				listings: {
 					where: { state: 'published' },
 					orderBy: { publishedAt: 'desc' },
-					include: { variants: true, media: { where: { state: 'ready', scanVerdict: 'clean' }, orderBy: { moderatedAt: 'desc' } } },
+					include: {
+						variants: true,
+						media: {
+							where: { kind: { in: ['listing_image', 'short_video'] }, state: 'ready', scanVerdict: 'clean' },
+							orderBy: { moderatedAt: 'desc' },
+						},
+					},
 				},
 			},
 		})
@@ -1455,7 +1487,7 @@ export class PostgresFoundation {
 			},
 			include: {
 				variants: true,
-				media: { where: { state: 'ready', scanVerdict: 'clean' }, orderBy: { moderatedAt: 'desc' } },
+				media: { where: { kind: { in: ['listing_image', 'short_video'] }, state: 'ready', scanVerdict: 'clean' }, orderBy: { moderatedAt: 'desc' } },
 				vendor: { include: { locations: true } },
 			},
 		})
@@ -1486,7 +1518,13 @@ export class PostgresFoundation {
 					locations: { orderBy: { id: 'asc' } },
 					listings: {
 						orderBy: { id: 'asc' },
-						include: { variants: true, media: { where: { state: 'ready', scanVerdict: 'clean' }, orderBy: { moderatedAt: 'desc' } } },
+						include: {
+							variants: true,
+							media: {
+								where: { kind: { in: ['listing_image', 'short_video'] }, state: 'ready', scanVerdict: 'clean' },
+								orderBy: { moderatedAt: 'desc' },
+							},
+						},
 					},
 				},
 			})
@@ -2177,6 +2215,8 @@ export class PostgresFoundation {
 			const vendor = await this.vendorForWrite(tx, context)
 			const record = await tx.mediaAsset.findFirst({ where: { id: mediaId, kind: 'listing_image', listing: { vendorId: vendor.id } } })
 			if (!record || record.uploadSha256 !== command.sha256 || !record.contentType) throw new AccessDeniedError()
+			if (record.kind === 'review_image' && (context.activeVendorId || !record.uploadKey?.startsWith(`quarantine/uploads/${context.workspaceId}/`)))
+				throw new AccessDeniedError()
 			if (record.state === 'quarantined' && record.sealedKey) return record
 			if (
 				record.state !== 'pending_upload' ||
@@ -2213,6 +2253,103 @@ export class PostgresFoundation {
 		})
 	}
 
+	async createReviewImageUploadIntent(sessionId: string | undefined, keyInput: string | undefined, target: unknown, input: unknown) {
+		const key = IdempotencyKeySchema.parse(keyInput)
+		const command = ImageUploadIntentCommandSchema.parse(input)
+		const store = this.requireMediaStore()
+		const result = await this.db.$transaction(async (tx) => {
+			const context = await this.derive(tx, sessionId, { allowRestrictedVendor: true })
+			const listingId = await this.reviews.authorizeMedia(tx, context, target)
+			return this.replayOrCreate(tx, context, key, 'POST /v1/reviews/image-upload-intents', { target, listingId, command }, async () => {
+				const mediaId = randomUUID()
+				const uploadKey = `quarantine/uploads/${context.workspaceId}/${mediaId}`
+				const expiresAt = new Date(Date.now() + Phase01ImageLimits.uploadIntentSeconds * 1000)
+				await tx.mediaAsset.create({
+					data: {
+						id: mediaId,
+						listingId,
+						uploaderId: this.actorId(context),
+						kind: 'review_image',
+						state: 'pending_upload',
+						contentType: command.contentType,
+						uploadKey,
+						uploadSha256: command.sha256,
+						uploadBytes: command.bytes,
+						uploadExpiresAt: expiresAt,
+						description: command.alt,
+						quarantineReason: 'image upload pending',
+					},
+				})
+				return { mediaId, uploadKey, expiresAt: expiresAt.toISOString() }
+			})
+		})
+		const expiresIn = Math.floor((Date.parse(result.outcome.expiresAt) - Date.now()) / 1000)
+		if (expiresIn < 1) throw new AccessDeniedError('The upload intent expired; request a new intent.')
+		const current = await this.db.mediaAsset.findUnique({ where: { id: result.outcome.mediaId }, select: { state: true, uploadExpiresAt: true } })
+		if (current?.state !== 'pending_upload' || !current.uploadExpiresAt || current.uploadExpiresAt <= new Date())
+			throw new AccessDeniedError('The upload intent is no longer pending.')
+		const grant = await store.createUploadGrant(result.outcome.uploadKey, command.bytes, expiresIn, command.contentType)
+		return ImageUploadIntentSchema.parse({
+			...grant,
+			mediaId: result.outcome.mediaId,
+			state: 'pending_upload',
+			expiresAt: result.outcome.expiresAt,
+			replayed: result.replayed,
+		})
+	}
+
+	async completeReviewImageUpload(sessionId: string | undefined, mediaId: string, input: unknown) {
+		this.requireResourceId(mediaId)
+		const command = MediaUploadCompleteCommandSchema.parse(input)
+		const store = this.requireMediaStore()
+		const media = await this.db.$transaction(async (tx) => {
+			const context = await this.derive(tx, sessionId, { allowRestrictedVendor: true })
+			const record = await tx.mediaAsset.findFirst({
+				where: { id: mediaId, kind: 'review_image', uploaderId: this.actorId(context), listing: { vendor: { workspace: { kind: 'real' } } } },
+			})
+			if (!record || record.uploadSha256 !== command.sha256 || !record.contentType) throw new AccessDeniedError()
+			if (record.kind === 'review_image' && (context.activeVendorId || !record.uploadKey?.startsWith(`quarantine/uploads/${context.workspaceId}/`)))
+				throw new AccessDeniedError()
+			if (record.state === 'quarantined' && record.sealedKey) return record
+			if (
+				record.state !== 'pending_upload' ||
+				!record.uploadKey ||
+				!record.uploadBytes ||
+				!record.uploadExpiresAt ||
+				record.uploadExpiresAt <= new Date()
+			)
+				throw new AccessDeniedError('The upload intent expired or was already rejected.')
+			return record
+		})
+		if (media.state === 'quarantined' && media.sealedKey) return MediaAssetSchema.parse({ id: media.id, state: media.state })
+		if (!media.uploadKey || !media.uploadBytes || !media.uploadSha256 || !media.contentType) throw new AccessDeniedError()
+		const sealedKey = `quarantine/sealed/${media.listingId}/${media.id}`
+		await store.sealUpload(media.uploadKey, sealedKey, media.uploadBytes, media.uploadSha256, media.contentType)
+		return this.db.$transaction(async (tx) => {
+			const context = await this.derive(tx, sessionId, { allowRestrictedVendor: true })
+			if (
+				context.activeVendorId ||
+				context.actor.userId !== media.uploaderId ||
+				!media.uploadKey?.startsWith(`quarantine/uploads/${context.workspaceId}/`)
+			)
+				throw new AccessDeniedError()
+			const updated = await tx.mediaAsset.updateMany({
+				where: { id: media.id, kind: 'review_image', state: 'pending_upload', uploadSha256: command.sha256 },
+				data: { state: 'quarantined', sealedKey, uploadedAt: new Date(), quarantineReason: 'safe image processing required' },
+			})
+			if (updated.count === 0) {
+				const existing = await tx.mediaAsset.findUniqueOrThrow({ where: { id: media.id } })
+				if (existing.state !== 'quarantined' || existing.sealedKey !== sealedKey) throw new AccessDeniedError()
+				return MediaAssetSchema.parse({ id: existing.id, state: existing.state })
+			}
+			await this.enqueue(
+				tx,
+				this.catalogEvent(context, 'MediaQuarantined', media.id, 1, null, { listingId: media.listingId, mediaId: media.id, state: 'quarantined' }),
+			)
+			return MediaAssetSchema.parse({ id: media.id, state: 'quarantined' })
+		})
+	}
+
 	async processQuarantinedMedia(mediaId: string) {
 		this.requireResourceId(mediaId)
 		const media = await this.db.mediaAsset.findUnique({ where: { id: mediaId }, include: { listing: { include: { vendor: true } } } })
@@ -2220,7 +2357,7 @@ export class PostgresFoundation {
 		const store = this.requireMediaStore()
 		if (!this.videoProcessor) throw new Error('Video scanning and processing are not configured.')
 		try {
-			const isImage = media.kind === 'listing_image'
+			const isImage = media.kind === 'listing_image' || media.kind === 'review_image'
 			if (media.kind !== 'short_video' && !isImage) throw new MediaRejectedError('Unsupported media type.')
 			const imageContentType = media.contentType === 'image/jpeg' || media.contentType === 'image/png' ? media.contentType : undefined
 			if (isImage && !imageContentType) throw new MediaRejectedError('Image content type is invalid.')
@@ -2302,7 +2439,11 @@ export class PostgresFoundation {
 		return this.db.$transaction(async (tx) => {
 			const context = await this.derive(tx, sessionId)
 			if (!context.capabilities.includes('platform:vendor:review')) throw new AccessDeniedError()
-			const where = { state: 'needs_moderation', listing: { vendor: { workspaceId: context.workspaceId } } }
+			const where = {
+				kind: { in: ['listing_image', 'short_video'] },
+				state: 'needs_moderation',
+				listing: { vendor: { workspaceId: context.workspaceId } },
+			}
 			if (query.cursor && !(await tx.mediaAsset.findFirst({ where: { ...where, id: query.cursor }, select: { id: true } }))) throw new AccessDeniedError()
 			const records = await tx.mediaAsset.findMany({
 				where,
@@ -2336,11 +2477,17 @@ export class PostgresFoundation {
 		this.requireResourceId(mediaId)
 		const media = await this.db.$transaction(async (tx) => {
 			const context = await this.derive(tx, sessionId)
-			if (!context.capabilities.includes('platform:vendor:review')) throw new AccessDeniedError()
+
 			const record = await tx.mediaAsset.findFirst({
-				where: { id: mediaId, state: 'needs_moderation', listing: { vendor: { workspaceId: context.workspaceId } } },
+				where: { id: mediaId, state: 'needs_moderation', listing: { vendor: { workspace: { kind: 'real' } } } },
 			})
 			if (!record || !record.renditionKey || !record.posterKey) throw new AccessDeniedError()
+			if (record.kind === 'review_image') await this.reviews.authorizeMediaReview(tx, context, record.listingId)
+			else if (
+				!context.capabilities.includes('platform:vendor:review') ||
+				!(await tx.listing.findFirst({ where: { id: record.listingId, vendor: { workspaceId: context.workspaceId } } }))
+			)
+				throw new AccessDeniedError()
 			return record
 		})
 		const store = this.requireMediaStore()
@@ -2350,7 +2497,7 @@ export class PostgresFoundation {
 			store.createReadGrant(media.renditionKey, expiresIn),
 			store.createReadGrant(media.posterKey, expiresIn),
 		])
-		const isImage = media.kind === 'listing_image'
+		const isImage = media.kind === 'listing_image' || media.kind === 'review_image'
 		return MediaPreviewSchema.parse({
 			mediaId,
 			kind: media.kind,
@@ -2370,10 +2517,16 @@ export class PostgresFoundation {
 		const command = MediaReviewCommandSchema.parse(input)
 		return this.db.$transaction(async (tx) => {
 			const context = await this.derive(tx, sessionId)
-			if (!context.capabilities.includes('platform:vendor:review')) throw new AccessDeniedError()
+
 			if (context.actor.kind === 'user') assertRequiredMfa(context)
-			const media = await tx.mediaAsset.findFirst({ where: { id: mediaId, listing: { vendor: { workspaceId: context.workspaceId } } } })
+			const media = await tx.mediaAsset.findFirst({ where: { id: mediaId, listing: { vendor: { workspace: { kind: 'real' } } } } })
 			if (!media) throw new AccessDeniedError()
+			if (media.kind === 'review_image') await this.reviews.authorizeMediaReview(tx, context, media.listingId)
+			else if (
+				!context.capabilities.includes('platform:vendor:review') ||
+				!(await tx.listing.findFirst({ where: { id: media.listingId, vendor: { workspaceId: context.workspaceId } } }))
+			)
+				throw new AccessDeniedError()
 			const result = await this.replayOrCreate(tx, context, key, 'POST /v1/platform/media/:mediaId/review', { mediaId, command }, async () => {
 				const updated = await tx.mediaAsset.updateMany({
 					where: {
@@ -2420,7 +2573,7 @@ export class PostgresFoundation {
 		const media = await this.db.mediaAsset.findFirst({
 			where: {
 				id: mediaId,
-				kind: kind === 'image' ? 'listing_image' : 'short_video',
+				kind: kind === 'image' ? { in: ['listing_image', 'review_image'] } : 'short_video',
 				state: 'ready',
 				scanVerdict: 'clean',
 				listing: {
@@ -2428,8 +2581,13 @@ export class PostgresFoundation {
 					vendor: { applicationState: 'approved', publishedAt: { not: null }, workspace: { kind: this.publicWorkspaceKind } },
 				},
 			},
-			select: { renditionKey: true, posterKey: true, captionText: true },
+			select: { id: true, kind: true, listingId: true, renditionKey: true, posterKey: true, captionText: true },
 		})
+		if (
+			media?.kind === 'review_image' &&
+			!(await this.db.verifiedReview.findFirst({ where: { listingId: media.listingId, state: 'published', mediaIds: { has: media.id } } }))
+		)
+			throw new AccessDeniedError()
 		if (!media) throw new AccessDeniedError()
 		if (kind === 'captions') {
 			if (!media.captionText) throw new AccessDeniedError()
@@ -2643,7 +2801,10 @@ export class PostgresFoundation {
 					listing: {
 						include: {
 							variants: true,
-							media: { where: { state: 'ready', scanVerdict: 'clean' }, orderBy: { moderatedAt: 'desc' } },
+							media: {
+								where: { kind: { in: ['listing_image', 'short_video'] }, state: 'ready', scanVerdict: 'clean' },
+								orderBy: { moderatedAt: 'desc' },
+							},
 							vendor: { select: { id: true, publicSlug: true, displayName: true } },
 						},
 					},
