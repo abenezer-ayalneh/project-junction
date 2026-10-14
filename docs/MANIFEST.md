@@ -172,6 +172,7 @@ This is the authoritative inventory. `Owner` means normative owner, not a person
 | `docs/quality/PERFORMANCE-RELIABILITY-AND-SLO.md`                | S/NE/NV     | performance/SLO target                     | quality    | deployment                         |
 | `docs/quality/DEPLOYMENT-AND-RECOVERY-TESTING.md`                | S/NE/NV     | recovery proof                             | quality    | runbooks                           |
 | `docs/quality/EVIDENCE-INDEX.md`                                 | Baseline    | evidence schema/index                      | quality    | all `EVD-*`                        |
+| `docs/quality/PHASE-00-05-REMAINING-FORMAL-EXIT-EVIDENCE.md`     | Plan        | remaining formal exit validation tracker   | quality    | Phase 00–05 evidence/gates         |
 | `docs/quality/PHASE-02-LOCAL-ACCEPTANCE-EVIDENCE.md`             | Evidence    | Phase 02 local coverage and open gates     | quality    | Phase 02 chunks/scenarios          |
 | `docs/quality/PHASE-05-LOCAL-ACCEPTANCE-EVIDENCE.md`             | Evidence    | Phase 05 local case/operations/Trust proof | quality    | Phase 05 chunks/scenarios          |
 | `docs/quality/PHASE-03-LOCAL-ACCEPTANCE-EVIDENCE.md`             | Evidence    | Phase 03 local C01 definition proof        | quality    | Phase 03 chunk/qualification scope |

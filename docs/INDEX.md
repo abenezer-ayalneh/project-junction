@@ -6,6 +6,7 @@
 - **Design the marketplace:** [Marketplace UI/UX specification](./product/MARKETPLACE-UI-UX-SPECIFICATION.md) for shopping layouts and interactions, and [UX design system](./product/UX-DESIGN-SYSTEM-AND-RESPONSIVENESS.md) for component appearance.
 - **Understand future delivery:** [multiphase requirements](./requirements/MULTIPHASE-REQUIREMENTS.md) and [release gates](./requirements/PHASE-AND-RELEASE-GATES.md).
 - **Continue phase implementation:** [single-chunk workflow](./requirements/MULTIPHASE-REQUIREMENTS.md#single-chunk-workflow), [active chunk](./STATUS.md#active-implementation-chunk), and the implementation tables in Phase 02–06.
+- **Validate remaining Phase 00–05 formal exits:** [ordered evidence tracker](./quality/PHASE-00-05-REMAINING-FORMAL-EXIT-EVIDENCE.md), with per-task status, pass criteria, dependencies and local/staging boundaries. Complete one task per request; first task is `FE-001`.
 - **Find a decision:** [Decision register](./governance/DECISION-REGISTER.md) and [traceability matrix](./governance/TRACEABILITY-MATRIX.md).
 - **Understand business rules:** the [policy catalog](./domain/POLICY-CATALOG-AND-SNAPSHOTS.md), [invariants](./domain/CROSS-CONTEXT-INVARIANTS.md), and [state-machine index](./state-machines/STATE-MACHINE-INDEX.md).
 - **Review retention governance:** the [governing retention policy draft](./data/GOVERNING-RETENTION-POLICY.md) for proposed schedules, holds, backup limits and adoption gates; jurisdiction and owner approval remain pending.
