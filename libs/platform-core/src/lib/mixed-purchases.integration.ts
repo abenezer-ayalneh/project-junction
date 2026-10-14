@@ -253,6 +253,27 @@ suite('Phase 04 mixed Purchase split PostgreSQL', () => {
 	async function cash(id: string) {
 		return repository.db.ledgerTransaction.findMany({ where: { sourceId: id }, include: { postings: true }, orderBy: { createdAt: 'asc' } })
 	}
+
+	test('Phase 05 aftercare current ownership, independent cancellation and cutoff eligibility', async () => {
+		const f = await checkout(true)
+		await receive(await event(f.payment.paymentId))
+		const paid = await repository.readMixedPayment(f.c.session.id, f.payment.paymentId)
+		const p = await repository.readMixedPurchase(f.c.session.id, paid.purchaseId!)
+		const a = await repository.readPurchaseAftercare(f.c.session.id, p.purchaseId)
+		expect(a.orders[0].lines[0]).toMatchObject({ quantity: 1, returnQuantity: 0, canReview: false, reviewId: null })
+		expect(a.bookings[0]).toMatchObject({ canCancel: true, canAmend: false, canJoin: false, canReview: false, staffName: 'Named Staff' })
+		const stranger = await customer()
+		await expect(repository.readPurchaseAftercare(stranger.session.id, p.purchaseId)).rejects.toBeInstanceOf(AccessDeniedError)
+		await expect(repository.readPurchaseAftercare(f.v.owner.session.id, p.purchaseId)).rejects.toBeInstanceOf(AccessDeniedError)
+		const result = await repository.cancelBooking(f.c.session.id, randomUUID(), p.bookings[0].bookingId, {
+			expectedVersion: 1,
+			reason: 'Customer cancels only this Booking',
+		})
+		expect(result.refundCents).toBe(a.bookings[0].cancellationRefundCents)
+		const changed = await repository.readPurchaseAftercare(f.c.session.id, p.purchaseId)
+		expect(changed.bookings[0]).toMatchObject({ canCancel: false, canAmend: false, canJoin: false, canReview: false })
+		expect(changed.orders).toEqual(a.orders)
+	})
 	test('verified payment creates one mixed Purchase, independent Orders/Bookings and balanced scoped postings', async () => {
 		const c = await customer(),
 			a = await vendor(),
@@ -479,6 +500,7 @@ suite('Phase 04 mixed Purchase split PostgreSQL', () => {
 		await receive(await event(p.paymentId))
 		const paid = await repository.readMixedPayment(c.session.id, p.paymentId),
 			purchase = await repository.readMixedPurchase(c.session.id, paid.purchaseId!)
+		expect((await repository.readPurchaseAftercare(c.session.id, purchase.purchaseId)).bookings[0].canAmend).toBe(true)
 		const b = purchase.bookings[0]
 		const base = {
 			listingId: v.service.id,
@@ -600,6 +622,8 @@ suite('Phase 04 mixed Purchase split PostgreSQL', () => {
 		await repository.collectGoodsPickup(f.v.owner.session.id, randomUUID(), fulfillment.fulfillmentId, {
 			proof: { method: 'code', code: ready.collectionProof!.code },
 		})
+		const eligible = await repository.readPurchaseAftercare(f.c.session.id, purchase.purchaseId)
+		expect(eligible.orders[0].lines[0]).toMatchObject({ canReview: true, returnQuantity: 1 })
 		const submitted = await repository.submitGoodsReturn(f.c.session.id, randomUUID(), order.orderId, {
 			lineId: order.lines[0].lineId,
 			quantity: 1,
@@ -634,6 +658,9 @@ suite('Phase 04 mixed Purchase split PostgreSQL', () => {
 		expect(completed.state).toBe('completed')
 		const read = await repository.readMixedPurchase(f.c.session.id, purchase.purchaseId)
 		expect(read.bookings[0].state).toBe('completed')
+		const finalAftercare = await repository.readPurchaseAftercare(f.c.session.id, purchase.purchaseId)
+		expect(finalAftercare.bookings[0]).toMatchObject({ canReview: true, canCancel: false, canAmend: false })
+		expect(finalAftercare.orders[0].lines[0].returnQuantity).toBe(0)
 		expect(read.receipt.snapshot).toEqual(f.q.snapshot)
 		expect(read.refundedMinorUnits).toBe(order.lines[0].funding.customerMinorUnits)
 	})
@@ -662,6 +689,9 @@ suite('Phase 04 mixed Purchase split PostgreSQL', () => {
 		await repository.reconcileBookingMeetings()
 		const b = purchase.bookings.find((b) => b.snapshot.start === bookings[0].selection.start)!
 		now = new Date(b.snapshot.start)
+		const joinedEligibility = await repository.readPurchaseAftercare(c.session.id, purchase.purchaseId)
+		expect(joinedEligibility.bookings.find((x) => x.bookingId === b.bookingId)?.canJoin).toBe(true)
+		expect(joinedEligibility.bookings.filter((x) => x.canJoin)).toHaveLength(1)
 		await repository.joinBooking(c.session.id, randomUUID(), b.bookingId, { expectedVersion: 1 })
 		await repository.confirmBookingAttendance(v.owner.session.id, randomUUID(), b.bookingId, { expectedVersion: 1, method: 'online', confirmed: true })
 		const read = await repository.readMixedPurchase(c.session.id, purchase.purchaseId)

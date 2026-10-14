@@ -1,0 +1,24 @@
+{
+	"date": "2026-10-14",
+	"local": true,
+	"chunk": "P05-C10",
+	"requirements": ["REQ-P05-UX-001", "TST-P05-005"],
+	"checks": {
+		"fiveProjectLintTypecheckUnit": "final-checks.log",
+		"passingUnitTests": 146,
+		"existingSkippedWorkerTests": 1,
+		"componentPostgresCases": 4,
+		"componentEvidence": "component-integration.log",
+		"claimPostgresCases": 1,
+		"claimEvidence": "claim-integration.log",
+		"reviewPostgresCases": 11,
+		"builtHttpAndServedBrowser": "served-browser.log",
+		"browser": ["browser/eligible.json", "browser/published.json"],
+		"builds": ["final-build.log", "web-build.log"],
+		"contracts": "contracts-check.log"
+	},
+	"migrations": 59,
+	"newMigrations": 0,
+	"formalGatesClosed": false,
+	"scope": "local development and disposable fixtures only"
+}

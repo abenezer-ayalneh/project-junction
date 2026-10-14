@@ -4,7 +4,7 @@ import { randomUUID } from 'node:crypto'
 import { LocalMixedPaymentAdapter } from '../libs/platform-core/dist/lib/local-mixed-payment.js'
 import { PostgresFoundation } from '../libs/platform-core/dist/lib/postgres-foundation.js'
 
-export async function checkVerifiedReviews({ repository, identity, request, owner, vendor, location, product, secret }) {
+export async function checkVerifiedReviews({ repository, identity, request, owner, vendor, location, product, secret, origin }) {
 	const buyer = await identity(),
 		stranger = await identity(),
 		operator = await identity(),
@@ -47,6 +47,11 @@ export async function checkVerifiedReviews({ repository, identity, request, owne
 			purchase = await repo.readMixedPurchase(buyer.session.id, paid.purchaseId),
 			line = purchase.orders[0].lines[0]
 
+		const initial = await request(buyer, `/customer/purchases/${purchase.purchaseId}/aftercare`)
+		assert.equal(initial.status, 200)
+		assert.match(initial.cacheControl, /no-store/)
+		assert.equal(initial.body.orders[0].lines[0].canReview, false)
+		assert.equal((await request(stranger, `/customer/purchases/${purchase.purchaseId}/aftercare`)).status, 403)
 		const input = {
 			target: { type: 'goods_line', lineId: line.lineId },
 			qualityRating: 4,
@@ -62,6 +67,10 @@ export async function checkVerifiedReviews({ repository, identity, request, owne
 			proof: { method: 'code', code: ready.collectionProof.code },
 		})
 		assert.equal((await request(stranger, '/reviews', 'POST', input)).status, 403)
+		if (process.env.AFTERCARE_BROWSER_CHECK === '1') {
+			const { checkPurchaseAftercareBrowser } = await import('./check-purchase-aftercare-browser.mjs')
+			await checkPurchaseAftercareBrowser({ origin, buyer, stranger, purchase, product, vendor, published: false })
+		}
 		const key = randomUUID(),
 			created = await request(buyer, '/reviews', 'POST', input, key)
 		assert.equal(created.status, 201, JSON.stringify(created.body))
@@ -78,6 +87,9 @@ export async function checkVerifiedReviews({ repository, identity, request, owne
 				expiresAt: new Date(Date.now() + 3600000),
 			},
 		})
+		const currentAftercare = await request(buyer, `/customer/purchases/${purchase.purchaseId}/aftercare`)
+		assert.equal(currentAftercare.body.orders[0].lines[0].canReview, false)
+		assert.equal(currentAftercare.body.orders[0].lines[0].reviewId, id)
 		const command = { action: 'moderate', expectedVersion: 1, decision: 'publish', reason: 'Review follows the completed-component policy.' }
 		assert.equal((await request(operator, `/reviews/${id}/commands`, 'POST', command)).status, 403)
 		await repository.db.session.update({ where: { id: operator.session.id }, data: { mfaVerifiedAt: new Date(), recentAuthAt: new Date() } })
@@ -88,6 +100,10 @@ export async function checkVerifiedReviews({ repository, identity, request, owne
 		assert.equal(pub.body.reputation.count, 1)
 		assert.equal(pub.body.reviews[0].verified, true)
 		assert.equal('staffFeedback' in pub.body.reviews[0], false)
+		if (process.env.AFTERCARE_BROWSER_CHECK === '1') {
+			const { checkPurchaseAftercareBrowser } = await import('./check-purchase-aftercare-browser.mjs')
+			await checkPurchaseAftercareBrowser({ origin, buyer, stranger, purchase, product, vendor, published: true })
+		}
 		assert.ok((await request(operator, '/reviews')).body.reviews.some((r) => r.id === id))
 		await repository.db.trustGrant.update({ where: { id: grant.id }, data: { revokedAt: new Date() } })
 		assert.equal((await request(operator, `/reviews/${id}`)).status, 403)

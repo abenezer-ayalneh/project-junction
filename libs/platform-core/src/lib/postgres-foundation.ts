@@ -393,6 +393,7 @@ export class PostgresFoundation {
 				lockWorkspace: (tx, id) => this.workspaceLock(tx, id),
 				replay: (tx, ctx, k, m, r, c) => this.replayOrCreate(tx, ctx, k, m, r, c),
 				now: goodsClock,
+				mixedRefunds: this.mixedRefunds,
 			},
 			new PromotionBudget(goodsClock, pricing),
 		)
@@ -1093,6 +1094,9 @@ export class PostgresFoundation {
 	}
 	resolveVendorCoupon(sessionId: string | undefined, input: unknown) {
 		return this.checkoutFinance.resolveCoupon(sessionId, input)
+	}
+	readPurchaseAftercare(sessionId: string | undefined, id: string) {
+		return this.mixedPurchases.aftercare(sessionId, id)
 	}
 	readMixedPurchase(sessionId: string | undefined, id: string) {
 		return this.mixedPurchases.read(sessionId, id)

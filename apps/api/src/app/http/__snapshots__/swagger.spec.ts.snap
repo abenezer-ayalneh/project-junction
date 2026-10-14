@@ -31658,6 +31658,193 @@ exports[`OpenAPI v1 contract publishes a stable, persistence-free public contrac
         ],
         "type": "object",
       },
+      "PurchaseAftercare": {
+        "additionalProperties": false,
+        "properties": {
+          "bookings": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "bookingId": {
+                  "format": "uuid",
+                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+                  "type": "string",
+                },
+                "canAmend": {
+                  "type": "boolean",
+                },
+                "canCancel": {
+                  "type": "boolean",
+                },
+                "canJoin": {
+                  "type": "boolean",
+                },
+                "canReview": {
+                  "type": "boolean",
+                },
+                "cancellationRefundCents": {
+                  "maximum": 9007199254740991,
+                  "minimum": 0,
+                  "type": "integer",
+                },
+                "meetingState": {
+                  "nullable": true,
+                  "type": "string",
+                },
+                "reviewId": {
+                  "format": "uuid",
+                  "nullable": true,
+                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+                  "type": "string",
+                },
+                "staffName": {
+                  "type": "string",
+                },
+              },
+              "required": [
+                "bookingId",
+                "canCancel",
+                "canAmend",
+                "canJoin",
+                "canReview",
+                "reviewId",
+                "meetingState",
+                "staffName",
+                "cancellationRefundCents",
+              ],
+              "type": "object",
+            },
+            "type": "array",
+          },
+          "orders": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "lines": {
+                  "items": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "canReview": {
+                        "type": "boolean",
+                      },
+                      "changeOfMindUntil": {
+                        "format": "date-time",
+                        "nullable": true,
+                        "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$",
+                        "type": "string",
+                      },
+                      "faultUntil": {
+                        "format": "date-time",
+                        "nullable": true,
+                        "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$",
+                        "type": "string",
+                      },
+                      "lineId": {
+                        "format": "uuid",
+                        "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+                        "type": "string",
+                      },
+                      "listingId": {
+                        "format": "uuid",
+                        "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+                        "type": "string",
+                      },
+                      "quantity": {
+                        "maximum": 9007199254740991,
+                        "minimum": 0,
+                        "type": "integer",
+                      },
+                      "returnQuantity": {
+                        "maximum": 9007199254740991,
+                        "minimum": 0,
+                        "type": "integer",
+                      },
+                      "returns": {
+                        "items": {
+                          "additionalProperties": false,
+                          "properties": {
+                            "returnId": {
+                              "format": "uuid",
+                              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+                              "type": "string",
+                            },
+                            "state": {
+                              "type": "string",
+                            },
+                          },
+                          "required": [
+                            "returnId",
+                            "state",
+                          ],
+                          "type": "object",
+                        },
+                        "type": "array",
+                      },
+                      "reviewId": {
+                        "format": "uuid",
+                        "nullable": true,
+                        "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+                        "type": "string",
+                      },
+                      "title": {
+                        "type": "string",
+                      },
+                    },
+                    "required": [
+                      "lineId",
+                      "listingId",
+                      "title",
+                      "quantity",
+                      "returnQuantity",
+                      "changeOfMindUntil",
+                      "faultUntil",
+                      "reviewId",
+                      "canReview",
+                      "returns",
+                    ],
+                    "type": "object",
+                  },
+                  "type": "array",
+                },
+                "method": {
+                  "enum": [
+                    "pickup",
+                    "delivery",
+                  ],
+                  "type": "string",
+                },
+                "orderId": {
+                  "format": "uuid",
+                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+                  "type": "string",
+                },
+                "state": {
+                  "type": "string",
+                },
+              },
+              "required": [
+                "orderId",
+                "method",
+                "state",
+                "lines",
+              ],
+              "type": "object",
+            },
+            "type": "array",
+          },
+          "purchaseId": {
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+            "type": "string",
+          },
+        },
+        "required": [
+          "purchaseId",
+          "orders",
+          "bookings",
+        ],
+        "type": "object",
+      },
       "ReviewCommand": {
         "oneOf": [
           {
@@ -38648,6 +38835,42 @@ exports[`OpenAPI v1 contract publishes a stable, persistence-free public contrac
           },
         ],
         "summary": "Read an owned mixed Purchase, its component states and non-tax receipt.",
+        "tags": [
+          "foundation",
+        ],
+      },
+    },
+    "/v1/customer/purchases/{purchaseId}/aftercare": {
+      "get": {
+        "operationId": "AppController_readPurchaseAftercare",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "purchaseId",
+            "required": true,
+            "schema": {
+              "type": "string",
+            },
+          },
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PurchaseAftercare",
+                },
+              },
+            },
+            "description": "",
+          },
+        },
+        "security": [
+          {
+            "junction-auth-cookie": [],
+          },
+        ],
+        "summary": "Read current owned Purchase component aftercare eligibility.",
         "tags": [
           "foundation",
         ],

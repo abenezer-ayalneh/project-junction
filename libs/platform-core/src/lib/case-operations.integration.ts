@@ -341,11 +341,13 @@ suite('Phase 05 return and dispute operations PostgreSQL', () => {
 	}
 	test('no-refund releases only exact goods value; unrelated Booking and original policy survive', async () => {
 		const f = await fixture()
+		expect((await repository.readPurchaseAftercare(f.c.session.id, f.purchase.purchaseId)).orders[0].lines[0].returnQuantity).toBe(1)
 		const before = await repository.readVendorEarnings(f.v.owner.session.id)
 		const lot = before.lots.find((l) => l.goodsOrderLineId === f.line.id)!
 		expect(lot.amounts.frozen).toBe(1000)
 		const completed = await decide(f, { kind: 'no_refund' })
 		expect(completed.case.state).toBe('closed')
+		expect((await repository.readPurchaseAftercare(f.c.session.id, f.purchase.purchaseId)).orders[0].lines[0].returnQuantity).toBe(2)
 		expect(completed.refund).toBeNull()
 		expect((await repository.readVendorEarnings(f.v.owner.session.id)).lots.find((l) => l.allocationId === lot.allocationId)!.amounts.frozen).toBe(0)
 		expect((await repository.readMixedPurchase(f.c.session.id, f.purchase.purchaseId)).bookings[0].state).toBe('confirmed')

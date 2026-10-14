@@ -1,6 +1,6 @@
 'use client'
 
-import { type PublicListingDetail, PublicServiceDefinitionSchema, ServiceSlotsResultSchema } from 'contracts'
+import { type BookingHoldCommand, type PublicListingDetail, PublicServiceDefinitionSchema, ServiceSlotsResultSchema } from 'contracts'
 import Link from 'next/link'
 import { useEffect, useRef, useState } from 'react'
 
@@ -17,7 +17,15 @@ import {
 	type ServiceSlots,
 } from '@/lib/appointment-intents'
 
-export function ServiceSelection({ listing, editId }: { listing: PublicListingDetail; editId?: string }) {
+export function ServiceSelection({
+	listing,
+	editId,
+	amendment,
+}: {
+	listing: PublicListingDetail
+	editId?: string
+	amendment?: { originalPrice: number; confirm: (selection: BookingHoldCommand) => Promise<void> }
+}) {
 	const [editing, setEditing] = useState<string | undefined>()
 	const [definition, setDefinition] = useState<ServiceDefinition | null>(null)
 	const [optionId, setOptionId] = useState('')
@@ -228,6 +236,21 @@ export function ServiceSelection({ listing, editId }: { listing: PublicListingDe
 				setMessage('That time is no longer available. Select another time or change the date and refresh.')
 				return
 			}
+			if (amendment) {
+				await amendment.confirm({
+					listingId: listing.id,
+					optionId,
+					addonIds,
+					mode,
+					locationId: mode === 'online' ? null : locationId,
+					staffId: staffId || null,
+					start,
+					expectedConfigurationVersion: result.configurationVersion,
+					expectedRulesVersion: result.rulesVersion,
+				})
+				setMessage('Booking amended. Refresh the Purchase for the current schedule.')
+				return
+			}
 			saveAppointmentIntent(
 				listing,
 				definition,
@@ -410,10 +433,14 @@ export function ServiceSelection({ listing, editId }: { listing: PublicListingDe
 					<Button type="button" variant="outline" disabled={busy || !online} onClick={() => void refresh()}>
 						{busy ? 'Checking…' : 'Refresh times'}
 					</Button>
-					<p className="text-sm text-muted-foreground">Cancellation and amendment terms will be shown before payment.</p>
-					<p className="text-sm text-muted-foreground">Adding an intent does not reserve time or confirm a Booking.</p>
+					<p className="text-sm text-muted-foreground">
+						{amendment
+							? `Original policy and amendment allowance apply. Sandbox price adjustment: ETB ${((price ?? 0) - amendment.originalPrice) / 100}. A higher price is charged; a lower price is refunded using original funding.`
+							: 'Cancellation and amendment terms will be shown before payment.'}
+					</p>
+					{!amendment && <p className="text-sm text-muted-foreground">Adding an intent does not reserve time or confirm a Booking.</p>}
 					<Button type="submit" disabled={busy || !online || !slots || !start}>
-						{editing ? 'Update appointment in Cart' : 'Add appointment to Cart'}
+						{amendment ? 'Confirm Booking amendment' : editing ? 'Update appointment in Cart' : 'Add appointment to Cart'}
 					</Button>
 				</>
 			) : null}

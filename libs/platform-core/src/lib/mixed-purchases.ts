@@ -10,6 +10,7 @@ import {
 	MixedInvoiceResultSchema,
 	MixedPurchaseReadSchema,
 	MixedQuoteSnapshotSchema,
+	PurchaseAftercareSchema,
 } from 'contracts'
 import { z } from 'zod'
 
@@ -418,6 +419,141 @@ export class MixedPurchases {
 					documentUrl: i.documentUrl,
 					createdAt: i.createdAt.toISOString(),
 				})),
+			})
+		})
+	}
+
+	async aftercare(sessionId: string | undefined, idInput: string) {
+		const id = z.string().uuid().parse(idInput)
+		return this.deps.db.$transaction(async (tx) => {
+			await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtextextended('junction:goods-checkout',0))`
+			const c = await this.deps.derive(tx, sessionId, { allowRestrictedVendor: true })
+			if (c.activeVendorId) throw new AccessDeniedError()
+			const p = await tx.mixedPurchase.findFirst({
+				where: { id, customerId: c.actor.userId, workspaceId: c.workspaceId },
+				include: {
+					goods: {
+						include: {
+							orders: {
+								include: {
+									fulfillment: { include: { handoff: true, delivery: { include: { handoff: true } } } },
+									lines: { include: { cancellationLines: true, returns: true } },
+								},
+							},
+						},
+					},
+					bookings: {
+						include: {
+							attendance: true,
+							meeting: true,
+							allocation: { include: { staff: true } },
+							mixedFunding: { include: { additionalCaptures: true } },
+						},
+					},
+				},
+			})
+			if (!p) throw new AccessDeniedError()
+			const now = this.deps.now(),
+				reviews = await tx.verifiedReview.findMany({ where: { customerId: c.actor.userId, customerWorkspaceId: c.workspaceId } })
+			const review = (type: string, componentId: string) => reviews.find((r) => r.componentType === type && r.componentId === componentId)?.id ?? null
+			const products = await tx.listing.findMany({
+				where: { id: { in: (p.goods?.orders ?? []).flatMap((o) => o.lines.map((l) => (l.snapshot as { listingId: string }).listingId)) } },
+			})
+
+			const claims = await tx.caseReservation.findMany({
+				where: { case: { customerId: c.actor.userId, customerWorkspaceId: c.workspaceId, state: { notIn: ['closed', 'refund_pending'] } } },
+				include: { case: true },
+			})
+			const user = await tx.user.findUniqueOrThrow({ where: { id: c.actor.userId } })
+			return PurchaseAftercareSchema.parse({
+				purchaseId: id,
+				orders: (p.goods?.orders ?? []).map((o) => {
+					const f = o.fulfillment,
+						handoff = f?.handoff ?? f?.delivery?.handoff
+					const quantities = z
+						.array(z.object({ lineId: z.string(), quantity: z.number() }))
+						.safeParse(f?.delivery?.quantitySnapshot ?? f?.quantitySnapshot)
+					return {
+						orderId: o.id,
+						method: f?.method,
+						state: f?.delivery?.state ?? f?.state,
+						lines: o.lines.map((l) => {
+							const snap = GoodsQuoteSnapshotSchema.shape.groups.element.shape.lines.element.parse(l.snapshot)
+							const quantity = snap.quantity - l.cancellationLines.reduce((sum, x) => sum + x.quantity, 0)
+							const reserved = l.returns
+								.filter((r) => !['declined', 'resolved_no_refund', 'refund_pending'].includes(r.state))
+								.reduce((sum, r) => sum + r.quantity, 0)
+							const caseReserved = claims.reduce((sum, r) => {
+								const target = z
+									.object({ type: z.literal('goods_line'), lineId: z.string().uuid(), quantity: z.number().int().positive() })
+									.safeParse(r.case.target)
+								const alreadyCounted =
+									r.case.returnId &&
+									l.returns.some(
+										(ret) => ret.id === r.case.returnId && !['declined', 'resolved_no_refund', 'refund_pending'].includes(ret.state),
+									)
+								return sum + (target.success && target.data.lineId === l.id && !alreadyCounted ? target.data.quantity : 0)
+							}, 0)
+							const until = (days: number) => (handoff ? new Date(handoff.handedOffAt.getTime() + days * 86400000) : null)
+							const change = until(snap.policy.changeOfMindDays),
+								fault = until(snap.policy.faultProtectionDays)
+							const completed =
+								!!f?.handoffAt &&
+								(f.state === 'collected' || f.delivery?.state === 'delivered') &&
+								quantities.success &&
+								quantities.data.some((q) => q.lineId === l.id)
+							const reviewId = review('goods_line', l.id)
+							return {
+								lineId: l.id,
+								listingId: snap.listingId,
+								title: products.find((p) => p.id === snap.listingId)?.title ?? 'Purchased Product',
+								quantity: snap.quantity,
+								returnQuantity:
+									handoff && now >= handoff.handedOffAt && fault && now < fault ? Math.max(0, quantity - reserved - caseReserved) : 0,
+								changeOfMindUntil: change?.toISOString() ?? null,
+								faultUntil: fault?.toISOString() ?? null,
+								canReview: completed && !reviewId,
+								reviewId,
+								returns: l.returns.map((r) => ({ returnId: r.id, state: r.state })),
+							}
+						}),
+					}
+				}),
+				bookings: await Promise.all(
+					p.bookings.map(async (b) => {
+						const snap = BookingSnapshotSchema.parse(b.currentSnapshot ?? b.snapshot),
+							original = BookingSnapshotSchema.parse(b.snapshot)
+						const remaining = new Date(snap.start).getTime() - now.getTime()
+						const fraction =
+							remaining >= original.policy.fullRefundHours * 3600000 ? 1 : remaining >= original.policy.partialRefundHours * 3600000 ? 0.5 : 0
+						const values = await this.deps.mixedRefunds?.remainingBookingValues(tx, b.id, Math.floor(snap.priceCents * fraction), snap.priceCents)
+						const refund = values?.reduce((sum, v) => sum + v.customer, 0) ?? Math.floor(snap.priceCents * fraction)
+						const reviewId = review('booking', b.id)
+						return {
+							bookingId: b.id,
+							canCancel: ['confirmed', 'attendance_pending'].includes(b.state),
+							canAmend:
+								b.state === 'confirmed' &&
+								b.customerAmendments < original.policy.amendmentLimit &&
+								new Date(original.start).getTime() - now.getTime() > original.policy.partialRefundHours * 3600000,
+							canJoin:
+								['confirmed', 'attendance_pending'].includes(b.state) &&
+								snap.mode === 'online' &&
+								!!user.verifiedAt &&
+								user.adultVerificationState === 'verified' &&
+								now.getTime() >= new Date(snap.start).getTime() - 900000 &&
+								now.getTime() <= new Date(snap.end).getTime() + 900000 &&
+								b.meeting?.state === 'ready' &&
+								!!b.meeting.uri &&
+								b.meeting.bookingVersion === b.version,
+							canReview: b.state === 'completed' && !!b.attendance?.completedAt && !reviewId,
+							reviewId,
+							staffName: b.allocation.staff.publicConsentAt ? (b.allocation.staff.displayName ?? 'Assigned Staff') : 'Vendor-assigned Staff',
+							meetingState: b.meeting?.state ?? null,
+							cancellationRefundCents: refund,
+						}
+					}),
+				),
 			})
 		})
 	}

@@ -433,6 +433,9 @@ export class FoundationService {
 	resolveVendorCoupon(sessionId: string | undefined, input: unknown) {
 		return this.durable.resolveVendorCoupon(sessionId, input)
 	}
+	readPurchaseAftercare(sessionId: string | undefined, id: string) {
+		return this.durable.readPurchaseAftercare(sessionId, id)
+	}
 	readMixedPurchase(sessionId: string | undefined, id: string) {
 		return this.durable.readMixedPurchase(sessionId, id)
 	}

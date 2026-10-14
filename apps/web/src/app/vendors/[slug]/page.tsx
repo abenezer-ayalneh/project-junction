@@ -5,6 +5,7 @@ import { notFound } from 'next/navigation'
 import { ListingCard } from '@/components/listing-card'
 import { MarketplaceFooter } from '@/components/marketplace-footer'
 import { MarketplaceHeader } from '@/components/marketplace-header'
+import { PublicReputation } from '@/components/public-reputation'
 import { VendorFollowButton } from '@/components/vendor-follow-button'
 import { getPublicStorefront } from '@/lib/marketplace'
 
@@ -135,6 +136,9 @@ export default async function VendorStorefront({ params }: { params: Promise<{ s
 							)}
 						</section>
 					</div>
+				</div>
+				<div className="mx-auto max-w-3xl px-5 pb-12">
+					<PublicReputation type="vendors" id={storefront.id} />
 				</div>
 			</main>
 			<MarketplaceFooter />

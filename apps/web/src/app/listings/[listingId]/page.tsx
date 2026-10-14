@@ -6,6 +6,7 @@ import { ListingMedia } from '@/components/listing-media'
 import { MarketplaceFooter } from '@/components/marketplace-footer'
 import { MarketplaceHeader } from '@/components/marketplace-header'
 import { ProductSelection } from '@/components/product-selection'
+import { PublicReputation } from '@/components/public-reputation'
 import { ServiceSelection } from '@/components/service-selection'
 import { Badge } from '@/components/ui/badge'
 import { formatListingPrice, getPublicListing } from '@/lib/marketplace'
@@ -152,11 +153,8 @@ export default async function ListingDetail({ params, searchParams }: { params: 
 						</h2>
 						<p className="mt-4 whitespace-pre-wrap leading-7 text-muted-foreground">{listing.description}</p>
 					</section>
-					<section className="mt-10 max-w-3xl border-t pt-8" aria-labelledby="reviews-title">
-						<h2 className="text-xl font-semibold tracking-tight" id="reviews-title">
-							Reviews
-						</h2>
-						<p className="mt-3 text-sm text-muted-foreground">No reviews yet. Public review evidence is introduced in a later phase.</p>
+					<section className="mt-10 max-w-3xl border-t pt-8">
+						<PublicReputation type="listings" id={listing.id} />
 					</section>
 				</div>
 			</main>

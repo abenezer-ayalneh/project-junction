@@ -1,0 +1,14 @@
+{
+	"browser": "Microsoft Edge",
+	"widths": [1440, 390],
+	"served": true,
+	"signedCookieActualApi": true,
+	"componentSupport": true,
+	"reviewEligibility": true,
+	"offlineRecovery": true,
+	"crossOwnerRecovery": true,
+	"publishedReputation": false,
+	"lostResponseReplay": true,
+	"invalidActionRecovery": true,
+	"personalizationOptInAndWithdrawal": false
+}

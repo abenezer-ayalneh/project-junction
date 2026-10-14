@@ -1056,6 +1056,14 @@ export class AppController {
 		return this.foundation.resolveVendorCoupon(sessionId, body)
 	}
 
+	@Get('customer/purchases/:purchaseId/aftercare')
+	@Header('Cache-Control', 'private, no-store')
+	@ApiOperation({ summary: 'Read current owned Purchase component aftercare eligibility.' })
+	@ApiOkResponse({ schema: OpenApiSchemaRefs.purchaseAftercare })
+	@ApiSecurity('junction-auth-cookie')
+	readPurchaseAftercare(@AuthenticatedSession() sessionId: string | undefined, @Param('purchaseId') id: string) {
+		return this.foundation.readPurchaseAftercare(sessionId, id)
+	}
 	@Get('customer/purchases/:purchaseId')
 	@Header('Cache-Control', 'no-store')
 	@ApiOperation({ summary: 'Read an owned mixed Purchase, its component states and non-tax receipt.' })

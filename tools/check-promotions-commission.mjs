@@ -59,6 +59,7 @@ try {
 			publishedAt: new Date(),
 			publicSlug: randomUUID(),
 			displayName: 'Promotion HTTP Vendor',
+			description: 'Disposable local Vendor storefront fixture.',
 		},
 	})
 	const calendar = {
@@ -640,7 +641,7 @@ try {
 	}
 	if (process.env.REVIEW_HTTP_CHECK === '1') {
 		const { checkVerifiedReviews } = await import('./check-verified-reviews.mjs')
-		await checkVerifiedReviews({ repository, identity, request, owner, vendor, location, product, secret })
+		await checkVerifiedReviews({ repository, identity, request, owner, vendor, location, product, secret, origin })
 	}
 	if (process.env.ANALYTICS_HTTP_CHECK === '1') {
 		const { checkAnalytics } = await import('./check-personalization-analytics.mjs')
