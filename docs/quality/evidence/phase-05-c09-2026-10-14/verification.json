@@ -1,0 +1,90 @@
+{
+	"date": "2026-10-14",
+	"chunk": "P05-C09",
+	"status": "complete_locally",
+	"implementationBranch": "codex/p05-c09-finance-operations",
+	"baseline": "local main bb4018eb1",
+	"developmentAndTesting": "user local machine only",
+	"checks": {
+		"postgresql": {
+			"status": "passed",
+			"cases": 488,
+			"isolatedSuites": 33,
+			"financeCases": 21,
+			"logs": ["complete-regression.log", "remaining-regression.log"],
+			"coverage": {
+				"libs/platform-core/src/lib/booking-amendments.integration.ts": 10,
+				"libs/platform-core/src/lib/booking-attendance.integration.ts": 12,
+				"libs/platform-core/src/lib/booking-cancellations.integration.ts": 13,
+				"libs/platform-core/src/lib/booking-changes.integration.ts": 10,
+				"libs/platform-core/src/lib/booking-holds.integration.ts": 18,
+				"libs/platform-core/src/lib/booking-meetings.integration.ts": 12,
+				"libs/platform-core/src/lib/bookings.integration.ts": 9,
+				"libs/platform-core/src/lib/case-operations.integration.ts": 22,
+				"libs/platform-core/src/lib/data-rights.integration.ts": 14,
+				"libs/platform-core/src/lib/earnings.integration.ts": 19,
+				"libs/platform-core/src/lib/engagement-content.integration.ts": 14,
+				"libs/platform-core/src/lib/goods-checkout.integration.ts": 51,
+				"libs/platform-core/src/lib/ledger.integration.ts": 10,
+				"libs/platform-core/src/lib/media-backup-lifecycle.integration.ts": 8,
+				"libs/platform-core/src/lib/media-retention.integration.ts": 2,
+				"libs/platform-core/src/lib/media-store.integration.ts": 1,
+				"libs/platform-core/src/lib/media-workflow.integration.ts": 1,
+				"libs/platform-core/src/lib/mixed-cart.integration.ts": 20,
+				"libs/platform-core/src/lib/mixed-holds.integration.ts": 18,
+				"libs/platform-core/src/lib/mixed-payments.integration.ts": 26,
+				"libs/platform-core/src/lib/mixed-purchases.integration.ts": 20,
+				"libs/platform-core/src/lib/notifications.integration.ts": 8,
+				"libs/platform-core/src/lib/personalization-analytics.integration.ts": 9,
+				"libs/platform-core/src/lib/postgres-foundation.integration.ts": 43,
+				"libs/platform-core/src/lib/promotions.integration.ts": 21,
+				"libs/platform-core/src/lib/saved-engagement.integration.ts": 4,
+				"libs/platform-core/src/lib/service-definitions.integration.ts": 11,
+				"libs/platform-core/src/lib/service-scheduling.integration.ts": 13,
+				"libs/platform-core/src/lib/settlement.integration.ts": 21,
+				"libs/platform-core/src/lib/support-cases.integration.ts": 11,
+				"libs/platform-core/src/lib/trust-enforcement.integration.ts": 24,
+				"libs/platform-core/src/lib/verified-reviews.integration.ts": 11,
+				"libs/platform-core/src/lib/video-processor.integration.ts": 2
+			},
+			"note": "Twenty initial suites passed. Existing mixed-Purchase fixture hit the default five-second wall-clock timeout; its twenty cases and all remaining suites passed after adopting the neighboring suites thirty-second fixture allowance. Production assertions/deadlines are unchanged."
+		},
+		"workspace": {
+			"status": "passed",
+			"unitTests": 142,
+			"workerSkipped": 1,
+			"logs": ["final-checks.log", "final-lint.log", "final-typecheck.log"]
+		},
+		"build": {
+			"status": "passed",
+			"log": "release-build.log",
+			"projects": ["contracts", "platform-core", "api", "worker", "web"]
+		},
+		"httpWorkerAndRecovery": {
+			"status": "passed",
+			"log": "final-http-recovery.log",
+			"scope": "complete built signed-cookie HTTP/actual local worker; final migration compatibility/populated upgrade/populated checked Finance history restore"
+		},
+		"localDatabase": {
+			"status": "passed",
+			"migrations": 59,
+			"checksumMatches": true,
+			"state": "local-state.json",
+			"log": "local-migration.log"
+		},
+		"staticAudits": {
+			"status": "passed",
+			"logs": ["docs-check.log", "contracts-check.log"]
+		}
+	},
+	"gates": [
+		"live provider/bank reconciliation",
+		"commercial risk threshold adoption",
+		"governing retention",
+		"independent accessibility/security review",
+		"target object/clean-host recovery",
+		"formal phase/public release"
+	],
+	"integrationTarget": "local main",
+	"nextChunk": "P05-C10"
+}

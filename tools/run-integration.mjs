@@ -22,7 +22,7 @@ const env = {
 }
 const httpOnly = process.env.FOUNDATION_HTTP_ONLY === '1'
 const focusedTestName = process.env.FOUNDATION_TEST_NAME
-if (httpOnly && (focusedTestName || process.env.FOUNDATION_TEST_FILE || process.env.FOUNDATION_AUTH_PROBE))
+if (httpOnly && (focusedTestName || process.env.FOUNDATION_TEST_FILE || process.env.FOUNDATION_TEST_FILES || process.env.FOUNDATION_AUTH_PROBE))
 	throw new Error('HTTP-only regression requires the complete unfocused HTTP matrix.')
 const authProbe = process.env.FOUNDATION_AUTH_PROBE
 if (authProbe && (authProbe !== 'google-linking' || focusedTestName)) throw new Error('Use FOUNDATION_AUTH_PROBE=google-linking without FOUNDATION_TEST_NAME.')
@@ -62,9 +62,11 @@ try {
 			// Public discovery, media ownership and commerce suites intentionally
 			// retain domain fixtures. Isolate files so test order cannot alter pages
 			// or make a temporary object store appear incomplete.
+			const selectedFiles = process.env.FOUNDATION_TEST_FILES?.split(',').map((file) => file.trim())
 			const files = globSync('libs/platform-core/src/**/*.integration.ts')
 				.sort()
 				.filter((file) => !process.env.FOUNDATION_TEST_FILE || file === process.env.FOUNDATION_TEST_FILE)
+				.filter((file) => !selectedFiles || selectedFiles.includes(file))
 			if (!files.length) throw new Error('No integration suites found.')
 			for (const file of files) {
 				await cleanSchema()

@@ -70,3 +70,7 @@ All development and verification are local. [C06 evidence](../quality/PHASE-04-L
 ## Local Phase 05 C08 rights evidence — 2026-10-14
 
 Rights state changes use private append-only `rights_events` plus minimal `privacy.*` audit, committed with the request/source transaction. They are not broadcast domain/realtime messages and do not contain export data, credentials or copied private content. Requested, ready, blocked, retry, cancel, expired, completed-fixture and processing-failed outcomes preserve sequential versions; Trust hold placement/release has an independent audited operator/reason. No normal-worker deletion completion is emitted under the unadopted policy. [Local control map](../data/LOCAL-DATA-RIGHTS-WORKFLOW.md).
+
+### Phase 05 C09 investigation and checked closure
+
+`FinanceRecordCreated` also covers immutable exception investigations, completed-refund post-action reviews, final denials and expiring resolution proposals. Source references, actor/risk/evidence and approval ancestry stay in private Finance history; the outbox retains opaque scoped references. An approved exception closure commits atomically with its checker decision and any named fee reversal. Resolved exceptions remain recorded and recurring automatic findings create a new generation. Payout eligibility uses current unresolved source correlations, preserving original commerce/earning/ledger/transfer history.

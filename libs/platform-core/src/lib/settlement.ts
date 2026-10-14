@@ -36,7 +36,17 @@ export class FinanceSettlement {
 		const existing = await tx.financeRecord.findUnique({ where: { workspaceId_operationKey: { workspaceId, operationKey } } })
 		if (existing) return existing
 		const r = await tx.financeRecord.create({
-			data: { workspaceId, kind, operationKey, actorId, payload: goodsJson(payload), sourceId, createdAt: this.deps.now() },
+			data: {
+				workspaceId,
+				kind,
+				operationKey,
+				actorId,
+				payload: goodsJson(payload),
+				sourceId,
+				createdAt: kind.endsWith('_proposal')
+					? new Date(new Date((payload as { expiresAt: string }).expiresAt).getTime() - 15 * 60000)
+					: this.deps.now(),
+			},
 		})
 		await goodsAudit(tx, workspaceId, actorId, 'finance.' + kind, { recordId: r.id, sourceId })
 		await goodsEmit(tx, () => this.deps.now(), workspaceId, 'FinanceRecordCreated', r.id, 1, operationKey, {
@@ -106,18 +116,90 @@ export class FinanceSettlement {
 				const result = await this.deps.replay(tx, c, key, 'POST /v1/platform/finance/operations', command, async () => {
 					const w = command.workspaceId,
 						actor = c.actor.userId
+					const propose = (kind: string, payload: unknown, sourceId: string | null = null) =>
+						this.record(
+							tx,
+							w,
+							kind,
+							kind + ':' + key,
+							actor,
+							{
+								...(payload as object),
+								riskTier: 'high',
+								sessionId: c.session.id,
+								expiresAt: new Date(this.deps.now().getTime() + 15 * 60000).toISOString(),
+							},
+							sourceId,
+						)
 					let r: FinanceRecord
-					if (command.action === 'reconcile') r = await this.reconcile(tx, w, actor, key)
+					if (command.action === 'review_refund') {
+						const cancellation = await tx.goodsOrderCancellation.findFirst({
+							where: { id: command.cancellationId, order: { vendorWorkspaceId: w } },
+							include: { refund: { include: { funding: true } } },
+						})
+						if (!cancellation || cancellation.actorId === actor) throw new AccessDeniedError('A different scoped Finance actor must review.')
+						if (cancellation.refund.state !== 'succeeded' || !cancellation.refund.providerReference)
+							throw new GoodsCheckoutConflictError('Refund confirmation is still pending.')
+						const old = await tx.financeRecord.findFirst({ where: { workspaceId: w, kind: 'refund_review', sourceId: cancellation.id } })
+						if (old && (old.payload as { outcome: string }).outcome !== command.outcome)
+							throw new GoodsCheckoutConflictError('Refund already reviewed.')
+						if (command.outcome === 'escalate') {
+							for (const funding of cancellation.refund.funding)
+								await this.record(
+									tx,
+									w,
+									'exception',
+									'refund-review:' + cancellation.id + ':' + funding.id,
+									actor,
+									{ code: 'refund_post_action_review', evidence: command.evidence, cancellationId: cancellation.id },
+									funding.id,
+								)
+						}
+						r =
+							old ??
+							(await this.record(
+								tx,
+								w,
+								'refund_review',
+								'refund-review:' + cancellation.id,
+								actor,
+								{ ...command, riskTier: 'medium', refundId: cancellation.refund.id, providerReference: cancellation.refund.providerReference },
+								cancellation.id,
+							))
+					} else if (command.action === 'reconcile') r = await this.reconcile(tx, w, actor, key)
 					else if (command.action === 'open_exception') {
 						const source = await tx.ledgerTransaction.findFirst({ where: { id: command.sourceId, workspaceId: w } })
 						if (!source) throw new AccessDeniedError()
 						r = await this.record(tx, w, 'exception', 'manual-exception:' + key, actor, command, command.sourceId)
+					} else if (command.action === 'investigate_exception' || command.action === 'propose_resolution') {
+						const exception = await tx.financeRecord.findFirst({ where: { id: command.exceptionId, workspaceId: w, kind: 'exception' } })
+						if (!exception) throw new AccessDeniedError()
+						if (await tx.financeRecord.findFirst({ where: { workspaceId: w, kind: 'exception_resolution', sourceId: exception.id } }))
+							throw new GoodsCheckoutConflictError('Exception is already resolved.')
+						if (command.action === 'investigate_exception')
+							r = await this.record(
+								tx,
+								w,
+								'exception_investigation',
+								'investigation:' + key,
+								actor,
+								{ ...command, riskTier: 'low' },
+								exception.id,
+							)
+						else {
+							const investigation = await tx.financeRecord.findFirst({
+								where: { id: command.investigationId, workspaceId: w, kind: 'exception_investigation', sourceId: exception.id },
+							})
+							if (!investigation) throw new AccessDeniedError()
+							await this.assertResolvedSource(tx, w, exception, actor, key)
+							r = await propose('resolution_proposal', command, exception.id)
+						}
 					} else if (command.action === 'propose_policy') {
 						if (!(await tx.vendor.findFirst({ where: { workspaceId: w } })))
 							throw new GoodsCheckoutConflictError('A payout policy requires a seller workspace.')
-						r = await this.record(tx, w, 'policy_proposal', 'policy:' + key, actor, command)
+						r = await propose('policy_proposal', command)
 					} else if (command.action === 'propose_fee') {
-						r = await this.record(tx, w, 'fee_proposal', 'fee:' + key, actor, command)
+						r = await propose('fee_proposal', command)
 					} else if (command.action === 'propose_correction') {
 						const exception = await tx.financeRecord.findFirst({ where: { id: command.exceptionId, workspaceId: w, kind: 'exception' } })
 						const original = await tx.ledgerTransaction.findFirst({ where: { id: command.transactionId, workspaceId: w, reversalOf: null } })
@@ -125,17 +207,53 @@ export class FinanceSettlement {
 						// Reversing authoritative commerce entries must go through their owning context.
 						if (!original.economicEventId.startsWith('finance-fee:'))
 							throw new GoodsCheckoutConflictError('Use the source commerce compensation workflow for this transaction.')
-						r = await this.record(tx, w, 'correction_proposal', 'correction:' + key, actor, command, exception.id)
-					} else if (command.action === 'approve') {
+						r = await propose('correction_proposal', command, exception.id)
+					} else if (command.action === 'approve' || command.action === 'deny') {
 						const p = await tx.financeRecord.findFirst({
-							where: { id: command.proposalId, workspaceId: w, kind: { in: ['policy_proposal', 'fee_proposal', 'correction_proposal'] } },
+							where: {
+								id: command.proposalId,
+								workspaceId: w,
+								kind: { in: ['policy_proposal', 'fee_proposal', 'correction_proposal', 'resolution_proposal'] },
+							},
 						})
 						if (!p || p.actorId === actor) throw new AccessDeniedError('A different scoped Finance actor must approve.')
+						const decision = await tx.financeRecord.findFirst({ where: { workspaceId: w, sourceId: p.id, kind: { in: ['approval', 'denial'] } } })
+						if (decision) {
+							if (decision.kind !== (command.action === 'approve' ? 'approval' : 'denial'))
+								throw new GoodsCheckoutConflictError('Proposal already has a decision.')
+							return { sandbox: true as const, records: [view(decision)] }
+						}
+						const provenance = p.payload as { sessionId?: string; expiresAt?: string }
+						if (!provenance.expiresAt || !provenance.sessionId || new Date(provenance.expiresAt) <= this.deps.now())
+							throw new GoodsCheckoutConflictError('Proposal expired.')
+						if (await tx.vendorMembership.findFirst({ where: { userId: p.actorId ?? '', revokedAt: null } }))
+							throw new AccessDeniedError('Proposal authority has Vendor affiliation.')
 						const originalActor = await tx.platformFinanceGrant.findFirst({
 							where: { userId: p.actorId ?? '', revokedAt: null, expiresAt: { gt: new Date() }, settlementWorkspaceIds: { has: w } },
 						})
 						if (!originalActor || (await tx.vendorMembership.findFirst({ where: { userId: p.actorId ?? '', revokedAt: null } })))
 							throw new AccessDeniedError('Proposal authority expired, was revoked or has Vendor affiliation.')
+						if (provenance.sessionId) {
+							const maker = await this.authority(tx, provenance.sessionId, w, true)
+							if (maker.actor.userId !== p.actorId) throw new AccessDeniedError()
+						}
+						if (command.action === 'deny') {
+							r = await this.record(tx, w, 'denial', 'deny:' + p.id, actor, { reason: command.reason, riskTier: 'high' }, p.id)
+							return { sandbox: true as const, records: [view(r)] }
+						}
+						if (p.kind === 'resolution_proposal') {
+							const exception = await tx.financeRecord.findFirstOrThrow({ where: { id: p.sourceId ?? '', workspaceId: w, kind: 'exception' } })
+							await this.assertResolvedSource(tx, w, exception, actor, key)
+							await this.record(
+								tx,
+								w,
+								'exception_resolution',
+								'resolution:' + exception.id,
+								actor,
+								{ proposalId: p.id, reason: command.reason, riskTier: 'high' },
+								exception.id,
+							)
+						}
 						if (p.kind === 'fee_proposal') {
 							const data = p.payload as { feeKind: 'processor' | 'dispute'; amountMinorUnits: number; reason: string; reference: string }
 							await new ImmutableLedger().post(tx, {
@@ -234,6 +352,19 @@ export class FinanceSettlement {
 			},
 			{ timeout: 60000 },
 		)
+	}
+	private async assertResolvedSource(tx: Tx, w: string, exception: FinanceRecord, actor: string, key: string) {
+		if (!exception.operationKey.startsWith('exception:') && !exception.operationKey.startsWith('refund-review:'))
+			throw new GoodsCheckoutConflictError('Manual financial discrepancies require the source correction workflow.')
+		if (exception.operationKey.startsWith('refund-review:')) {
+			const funding = await tx.mixedRefundFunding.findFirst({
+				where: { id: exception.sourceId ?? '', allocation: { vendorWorkspaceId: w }, ledgerId: { not: null }, providerReference: { not: null } },
+			})
+			if (!funding) throw new GoodsCheckoutConflictError('Verified refund funding is required before closure.')
+		}
+		const reconciliation = await this.reconcile(tx, w, actor, 'closure:' + key)
+		const findings = (reconciliation.payload as { findings: { sourceId: string; code: string }[] }).findings
+		if (findings.some((f) => f.sourceId === exception.sourceId)) throw new GoodsCheckoutConflictError('The authoritative mismatch remains unresolved.')
 	}
 	private async reconcile(tx: Tx, w: string, actor: string | null, key: string) {
 		const findings: { sourceId: string; code: string }[] = []
@@ -349,7 +480,16 @@ export class FinanceSettlement {
 					findings.push({ sourceId: t.id, code: 'transfer_ledger_mismatch' })
 			}
 		}
-		for (const f of findings) await this.record(tx, w, 'exception', 'exception:' + stableHash(f), actor, f, f.sourceId)
+		for (const f of findings) {
+			const exceptions = await tx.financeRecord.findMany({
+				where: { workspaceId: w, kind: 'exception', sourceId: f.sourceId },
+				orderBy: [{ createdAt: 'desc' }, { id: 'desc' }],
+			})
+			const previous = exceptions.find((e) => (e.payload as { code: string }).code === f.code)
+			const resolution = previous && (await tx.financeRecord.findFirst({ where: { kind: 'exception_resolution', sourceId: previous.id } }))
+			const generation = resolution ? ':' + resolution.id : previous ? previous.operationKey.slice(('exception:' + stableHash(f)).length) : ''
+			await this.record(tx, w, 'exception', 'exception:' + stableHash(f) + generation, actor, f, f.sourceId)
+		}
 		return this.record(tx, w, 'reconciliation', 'reconcile:' + key, actor, {
 			findings,
 			checkedPayments: payments.length,
@@ -402,7 +542,8 @@ export class FinanceSettlement {
 			const value = a.earningRevisions[0].snapshot as { available: number; gross: number; refunded: number; refundPending: number; frozen: number }
 			const remaining = BigInt(value.gross) - BigInt(value.refunded) - BigInt(value.refundPending) - BigInt(value.frozen) - used
 			if (remaining < 0n) group.debt -= remaining
-			const amount = BigInt(value.available) - used
+			const hold = await tx.$queryRaw<{ amount: bigint }[]>`SELECT finance_exception_hold(${a.id}::uuid) AS amount`
+			const amount = BigInt(value.available) - used - hold[0].amount
 			if (amount > 0n) group.lots.push({ allocationId: a.id, amount: Number(amount) })
 		}
 		const minimum = (policy.payload as { minimumMinorUnits: number }).minimumMinorUnits

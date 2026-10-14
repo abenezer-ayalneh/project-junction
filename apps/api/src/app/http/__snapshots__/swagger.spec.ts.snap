@@ -4965,6 +4965,181 @@ exports[`OpenAPI v1 contract publishes a stable, persistence-free public contrac
             "properties": {
               "action": {
                 "enum": [
+                  "review_refund",
+                ],
+                "type": "string",
+              },
+              "cancellationId": {
+                "format": "uuid",
+                "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+                "type": "string",
+              },
+              "evidence": {
+                "maxLength": 2000,
+                "minLength": 1,
+                "type": "string",
+              },
+              "outcome": {
+                "enum": [
+                  "confirmed",
+                  "escalate",
+                ],
+                "type": "string",
+              },
+              "reason": {
+                "maxLength": 500,
+                "minLength": 1,
+                "type": "string",
+              },
+              "workspaceId": {
+                "format": "uuid",
+                "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+                "type": "string",
+              },
+            },
+            "required": [
+              "action",
+              "workspaceId",
+              "cancellationId",
+              "outcome",
+              "reason",
+              "evidence",
+            ],
+            "type": "object",
+          },
+          {
+            "additionalProperties": false,
+            "properties": {
+              "action": {
+                "enum": [
+                  "investigate_exception",
+                ],
+                "type": "string",
+              },
+              "classification": {
+                "enum": [
+                  "timing",
+                  "duplicate",
+                  "missing_confirmation",
+                  "policy_state",
+                  "financial_discrepancy",
+                ],
+                "type": "string",
+              },
+              "evidence": {
+                "maxLength": 2000,
+                "minLength": 1,
+                "type": "string",
+              },
+              "exceptionId": {
+                "format": "uuid",
+                "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+                "type": "string",
+              },
+              "reason": {
+                "maxLength": 500,
+                "minLength": 1,
+                "type": "string",
+              },
+              "workspaceId": {
+                "format": "uuid",
+                "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+                "type": "string",
+              },
+            },
+            "required": [
+              "action",
+              "workspaceId",
+              "exceptionId",
+              "classification",
+              "reason",
+              "evidence",
+            ],
+            "type": "object",
+          },
+          {
+            "additionalProperties": false,
+            "properties": {
+              "action": {
+                "enum": [
+                  "propose_resolution",
+                ],
+                "type": "string",
+              },
+              "evidence": {
+                "maxLength": 2000,
+                "minLength": 1,
+                "type": "string",
+              },
+              "exceptionId": {
+                "format": "uuid",
+                "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+                "type": "string",
+              },
+              "investigationId": {
+                "format": "uuid",
+                "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+                "type": "string",
+              },
+              "reason": {
+                "maxLength": 500,
+                "minLength": 1,
+                "type": "string",
+              },
+              "workspaceId": {
+                "format": "uuid",
+                "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+                "type": "string",
+              },
+            },
+            "required": [
+              "action",
+              "workspaceId",
+              "exceptionId",
+              "investigationId",
+              "reason",
+              "evidence",
+            ],
+            "type": "object",
+          },
+          {
+            "additionalProperties": false,
+            "properties": {
+              "action": {
+                "enum": [
+                  "deny",
+                ],
+                "type": "string",
+              },
+              "proposalId": {
+                "format": "uuid",
+                "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+                "type": "string",
+              },
+              "reason": {
+                "maxLength": 500,
+                "minLength": 1,
+                "type": "string",
+              },
+              "workspaceId": {
+                "format": "uuid",
+                "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+                "type": "string",
+              },
+            },
+            "required": [
+              "action",
+              "workspaceId",
+              "proposalId",
+              "reason",
+            ],
+            "type": "object",
+          },
+          {
+            "additionalProperties": false,
+            "properties": {
+              "action": {
+                "enum": [
                   "open_exception",
                 ],
                 "type": "string",

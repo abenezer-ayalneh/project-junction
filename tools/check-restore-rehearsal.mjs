@@ -37,6 +37,9 @@ function composePort() {
 async function fixtureCounts() {
 	const result = await pool.query(`
 		SELECT
+ (SELECT jsonb_agg(to_jsonb(f) ORDER BY f.id) FROM finance_records f) AS "financeHistory",
+ (SELECT jsonb_agg(to_jsonb(t) ORDER BY t.id) FROM ledger_transactions t) AS "ledgerHistory",
+ (SELECT jsonb_agg(to_jsonb(p) ORDER BY p.id) FROM ledger_postings p) AS "ledgerPostings",
 			(SELECT count(*)::int FROM "workspaces") AS "workspaceCount",
 			(SELECT count(*)::int FROM "sessions") AS "sessionCount",
 			(SELECT count(*)::int FROM "provider_inbox_events") AS "inboxCount",
@@ -170,6 +173,33 @@ try {
 		const { createMediaRestoreFixture } = await import('./media-restore-fixture.mjs')
 		mediaFixture = await createMediaRestoreFixture(pool, schemaUrl.toString(), ids)
 	}
+	const financeUser = randomUUID(),
+		proposalId = randomUUID(),
+		exceptionId = randomUUID()
+	await pool.query('INSERT INTO users(id,email) VALUES($1,$2)', [financeUser, `${financeUser}@example.invalid`])
+	await pool.query(
+		`INSERT INTO finance_records(id,workspace_id,kind,operation_key,actor_id,payload,created_at)
+  VALUES($1::uuid,$2::uuid,'policy_proposal',($1::uuid)::text,$3::uuid,jsonb_build_object('minimumMinorUnits',1,'riskTier','high','sessionId',$4::text,'expiresAt',now()+interval '15 minutes'),now())`,
+		[proposalId, ids.workspace, ids.user, ids.session],
+	)
+	await pool.query(
+		`INSERT INTO finance_records(workspace_id,kind,operation_key,source_id,actor_id,payload,created_at)
+  VALUES($1::uuid,'denial','deny:'||($2::uuid)::text,$2::uuid,$3::uuid,'{"reason":"Preserved checked denial"}',now())`,
+		[ids.workspace, proposalId, financeUser],
+	)
+	await pool.query(
+		`INSERT INTO finance_records(id,workspace_id,kind,operation_key,actor_id,payload,created_at)
+  VALUES($1::uuid,$2::uuid,'exception',($1::uuid)::text,$3::uuid,'{"code":"restore_investigation"}',now())`,
+		[exceptionId, ids.workspace, ids.user],
+	)
+	await pool.query(
+		`INSERT INTO finance_records(workspace_id,kind,operation_key,source_id,actor_id,payload,created_at)
+  VALUES($1::uuid,'exception_investigation','investigation:'||($2::uuid)::text,$2::uuid,$3::uuid,'{"classification":"financial_discrepancy","evidence":"Retain original findings"}',now())`,
+		[ids.workspace, exceptionId, financeUser],
+	)
+
+	const { createFinanceRestoreFixture } = await import('./finance-restore-fixture.mjs')
+	await createFinanceRestoreFixture(schemaUrl.toString(), ids.workspace)
 	const expected = await fixtureCounts()
 	run('docker', [
 		'compose',
@@ -206,6 +236,8 @@ try {
 		dumpPath,
 	])
 	assert.deepEqual(await fixtureCounts(), expected)
+	await assert.rejects(pool.query("UPDATE finance_records SET payload='{}'::jsonb"), /immutable/)
+	await assert.rejects(pool.query('DELETE FROM ledger_postings'), /immutable/)
 	await assert.rejects(pool.query('DELETE FROM rights_events'), /immutable/)
 	await assert.rejects(pool.query('UPDATE users SET closed_at=NULL WHERE closed_at IS NOT NULL'), /cannot be restored/)
 	await assert.rejects(pool.query('DELETE FROM privacy_holds'), /retained/)

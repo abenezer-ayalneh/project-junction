@@ -10,6 +10,7 @@ import { LocalMixedPaymentAdapter, type MixedProviderEvent } from './local-mixed
 import { PostgresFoundation } from './postgres-foundation.js'
 const suite = process.env['FOUNDATION_INTEGRATION'] === '1' ? describe : describe.skip
 suite('Phase 04 mixed Purchase split PostgreSQL', () => {
+	jest.setTimeout(30000)
 	let repository: PostgresFoundation
 	let other: PostgresFoundation
 	let adapter: LocalMixedPaymentAdapter

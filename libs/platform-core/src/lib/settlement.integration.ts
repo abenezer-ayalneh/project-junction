@@ -683,4 +683,150 @@ suite('Phase 04 reconciliation and payouts PostgreSQL', () => {
 		await expect(command(b, w, { action: 'approve', proposalId: p.records[0].id })).rejects.toThrow('Vendor affiliation')
 		expect(await repository.db.ledgerTransaction.count({ where: { sourceId: p.records[0].id } })).toBe(0)
 	})
+	test('P05-C09 investigation cannot close unknown funds; checked closure preserves and deduplicates history', async () => {
+		const f = await ready(),
+			w = f.v.owner.workspace.id,
+			{ a, b } = await policy(f)
+		await command(a, w, { action: 'run_weekly' })
+		const t = await transfer(w)
+		await command(a, w, { action: 'reconcile' })
+		const e = await repository.db.financeRecord.findFirstOrThrow({ where: { workspaceId: w, kind: 'exception', sourceId: t.id } })
+		const key = randomUUID()
+		const input = {
+			action: 'investigate_exception',
+			exceptionId: e.id,
+			classification: 'missing_confirmation',
+			evidence: 'Transfer has no terminal provider observation.',
+		}
+		const i = await command(a, w, input, key)
+		expect(await command(a, w, input, key)).toEqual(i)
+		await expect(command(f.c, w, input)).rejects.toThrow(AccessDeniedError)
+		const resolution = {
+			action: 'propose_resolution',
+			exceptionId: e.id,
+			investigationId: i.records[0].id,
+			evidence: 'Verified failed transfer is retained.',
+		}
+		await expect(command(a, w, resolution)).rejects.toThrow('unresolved')
+		await command(a, w, { action: 'simulate_result', transferId: t.id, outcome: 'failed' })
+		const p = await command(a, w, resolution)
+		await expect(command(a, w, { action: 'approve', proposalId: p.records[0].id })).rejects.toThrow('different')
+		await command(b, w, { action: 'approve', proposalId: p.records[0].id })
+		await command(b, w, { action: 'approve', proposalId: p.records[0].id })
+		expect(await repository.db.financeRecord.count({ where: { sourceId: e.id, kind: 'exception_resolution' } })).toBe(1)
+		expect(await repository.db.financeRecord.findUnique({ where: { id: e.id } })).toEqual(e)
+		await expect(repository.db.financeRecord.update({ where: { id: i.records[0].id }, data: { payload: {} } })).rejects.toThrow()
+	})
+	test('P05-C09 denial is final, exact proposal expiry and revoked maker sessions deny new approval', async () => {
+		const f = await paid(),
+			w = f.v.owner.workspace.id,
+			a = await finance(w),
+			b = await finance(w)
+		const p = await command(a, w, { action: 'propose_policy', minimumMinorUnits: 1 })
+		await command(b, w, { action: 'deny', proposalId: p.records[0].id })
+		await expect(command(b, w, { action: 'approve', proposalId: p.records[0].id })).rejects.toThrow('decision')
+		const expired = await command(a, w, { action: 'propose_policy', minimumMinorUnits: 1 })
+		now = new Date(now.getTime() + 15 * 60000)
+		await fresh(a)
+		await fresh(b)
+		await expect(command(b, w, { action: 'approve', proposalId: expired.records[0].id })).rejects.toThrow('expired')
+		const revoked = await command(a, w, { action: 'propose_policy', minimumMinorUnits: 1 })
+		await repository.db.session.update({ where: { id: a.session.id }, data: { revokedAt: now } })
+		await expect(command(b, w, { action: 'approve', proposalId: revoked.records[0].id })).rejects.toThrow(AccessDeniedError)
+	})
+	test('P05-C09 a scoped ledger exception holds only its allocation from weekly payout', async () => {
+		const f = await ready(),
+			w = f.v.owner.workspace.id,
+			{ a } = await policy(f)
+		const allocation = await repository.db.mixedCommerceAllocation.findFirstOrThrow({ where: { vendorWorkspaceId: w, kind: 'goods' } })
+		const ledger = await repository.db.ledgerTransaction.findFirstOrThrow({ where: { workspaceId: w, economicEventId: 'mixed-sale:' + allocation.id } })
+		await command(a, w, { action: 'open_exception', sourceId: ledger.id, code: 'financial_discrepancy', evidence: 'Scoped original sale investigation.' })
+		const batch = await command(a, w, { action: 'run_weekly' })
+		const vendors = batch.records[0].payload['vendors'] as { lots: { allocationId: string }[] }[]
+		expect(vendors.flatMap((v) => v.lots).some((l) => l.allocationId === allocation.id)).toBe(false)
+		expect(vendors.flatMap((v) => v.lots).length).toBeGreaterThan(0)
+		expect(await repository.db.ledgerTransaction.findUnique({ where: { id: ledger.id } })).toEqual(ledger)
+	})
+	test('P05-C09 raw closure without an exact checked proposal fails atomically', async () => {
+		const f = await paid(),
+			w = f.c.workspace.id,
+			a = await finance(w)
+		const ledger = await repository.db.ledgerTransaction.findFirstOrThrow({ where: { workspaceId: w } })
+		const e = await command(a, w, { action: 'open_exception', sourceId: ledger.id, code: 'needs_review', evidence: 'Immutable original source.' })
+		await expect(
+			repository.db.financeRecord.create({
+				data: {
+					workspaceId: w,
+					kind: 'exception_resolution',
+					sourceId: e.records[0].id,
+					actorId: a.user.id,
+					operationKey: 'forged:' + randomUUID(),
+					payload: { proposalId: randomUUID() },
+					createdAt: now,
+				},
+			}),
+		).rejects.toThrow()
+		expect(await repository.db.financeRecord.count({ where: { sourceId: e.records[0].id, kind: 'exception_resolution' } })).toBe(0)
+	})
+	test('P05-C09 medium refund review requires verified completion and preserves original cancellation', async () => {
+		const f = await paid(),
+			w = f.v.owner.workspace.id,
+			a = await finance(w)
+		const cancelled = await repository.cancelGoodsOrder(f.v.owner.session.id, randomUUID(), f.order.orderId, {
+			note: 'Post-action review fixture',
+			lines: [{ lineId: f.order.lines[0].lineId, quantity: 1, stockDisposition: 'restock' }],
+		})
+		const cancellation = await repository.db.goodsOrderCancellation.findFirstOrThrow({ where: { orderId: f.order.orderId } })
+		const input = {
+			action: 'review_refund',
+			cancellationId: cancellation.id,
+			outcome: 'confirmed',
+			evidence: 'Verified original units, source refund and funding.',
+		}
+		await expect(command(a, w, input)).rejects.toThrow('pending')
+		await repository.reconcileGoodsRefunds()
+		await repository.reconcileMixedComponentRefunds()
+		const review = await command(a, w, input)
+		expect(review.records[0].payload['riskTier']).toBe('medium')
+		expect((await command(a, w, input)).records[0].id).toBe(review.records[0].id)
+		await expect(command(a, w, { ...input, outcome: 'escalate' })).rejects.toThrow('reviewed')
+		expect(await repository.db.goodsOrderCancellation.findUnique({ where: { id: cancellation.id } })).toEqual(cancellation)
+		expect(cancelled.reviewRequired).toBe(true)
+	})
+	test('P05-C09 refund escalation holds only original disputed value and checked source closure releases it', async () => {
+		const f = await paid(3),
+			w = f.v.owner.workspace.id,
+			{ a, b } = await policy(f)
+		await repository.cancelGoodsOrder(f.v.owner.session.id, randomUUID(), f.order.orderId, {
+			note: 'Partial original refund fixture',
+			lines: [{ lineId: f.order.lines[0].lineId, quantity: 1, stockDisposition: 'restock' }],
+		})
+		await repository.reconcileMixedComponentRefunds()
+		const cancellation = await repository.db.goodsOrderCancellation.findFirstOrThrow({ where: { orderId: f.order.orderId } })
+		await command(a, w, {
+			action: 'review_refund',
+			cancellationId: cancellation.id,
+			outcome: 'escalate',
+			evidence: 'Investigate only the original refunded unit.',
+		})
+		const funding = await repository.db.mixedRefundFunding.findFirstOrThrow({ where: { goodsRefundId: cancellation.refundId } })
+		const held = await repository.db.$queryRaw<{ amount: bigint }[]>`SELECT finance_exception_hold(${funding.allocationId}::uuid) AS amount`
+		expect(held[0].amount).toBe(1000n)
+		const exception = await repository.db.financeRecord.findFirstOrThrow({ where: { workspaceId: w, kind: 'exception', sourceId: funding.id } })
+		const investigation = await command(a, w, {
+			action: 'investigate_exception',
+			exceptionId: exception.id,
+			classification: 'duplicate',
+			evidence: 'Verified original funding and provider reference agree.',
+		})
+		const p = await command(a, w, {
+			action: 'propose_resolution',
+			exceptionId: exception.id,
+			investigationId: investigation.records[0].id,
+			evidence: 'Original refund postings and current source reconciliation agree.',
+		})
+		await command(b, w, { action: 'approve', proposalId: p.records[0].id })
+		const released = await repository.db.$queryRaw<{ amount: bigint }[]>`SELECT finance_exception_hold(${funding.allocationId}::uuid) AS amount`
+		expect(released[0].amount).toBe(0n)
+	})
 })

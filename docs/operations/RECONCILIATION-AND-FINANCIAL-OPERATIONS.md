@@ -17,3 +17,7 @@ At a future cadence, Finance compares provider payment/transfer/payout records, 
 | provider outage          | queue/retry safely, announce impact, do not fabricate success                    |
 
 See `POL-FIN-*`, [ledger model](../data/MONEY-AND-DOUBLE-ENTRY-LEDGER.md), and `RUN-007`.
+
+## P05-C09 local implementation
+
+The local simulation now supports immutable exception investigation, reviewed source rechecks, checked closure/denial, fixed proposal expiry and original live maker authority, independent completed-refund review and exact affected next-payout holds. Finance cannot edit history or invent provider success. Financial proposals conservatively use the high tier; ordinary automatic weekly policy-compliant allocation remains automatic. See [implemented commands and controls](LOCAL-FINANCE-OPERATIONS.md). Governing commercial thresholds and external provider/target recovery/formal release acceptance remain open.
