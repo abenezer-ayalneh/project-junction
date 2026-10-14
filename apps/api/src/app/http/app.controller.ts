@@ -11,7 +11,7 @@ import {
 	ApiSecurity,
 	ApiTags,
 } from '@nestjs/swagger'
-import { GoodsFulfillmentCommandSchema } from 'contracts'
+import { EngagementMutationSchema, GoodsFulfillmentCommandSchema, VendorFollowMutationSchema } from 'contracts'
 
 import { FoundationService } from '../foundation/foundation.service'
 import { RealtimeGateway } from '../realtime/realtime.gateway'
@@ -214,7 +214,136 @@ export class AppController {
 		return this.foundation.recommendPublicListings(sessionId)
 	}
 
+	@Get('vendors/:vendorId/updates')
+	@Header('Cache-Control', 'no-store')
+	@ApiOkResponse({ schema: OpenApiSchemaRefs.vendorUpdateList })
+	listPublicVendorUpdates(@Param('vendorId') id: string) {
+		return this.foundation.listPublicVendorUpdates(id)
+	}
+	@Get('customer/followed-updates')
+	@Header('Cache-Control', 'private, no-store')
+	@ApiOkResponse({ schema: OpenApiSchemaRefs.vendorUpdateList })
+	listFollowedVendorUpdates(@AuthenticatedSession() s: string | undefined) {
+		return this.foundation.listFollowedVendorUpdates(s)
+	}
+	@Get('vendors/:vendorId/updates/private')
+	@Header('Cache-Control', 'private, no-store')
+	listPrivateVendorUpdates(@AuthenticatedSession() s: string | undefined, @Param('vendorId') id: string) {
+		return this.foundation.listPrivateVendorUpdates(s, id)
+	}
+	@Post('vendors/:vendorId/updates')
+	@Header('Cache-Control', 'private, no-store')
+	@ApiBody({ schema: OpenApiSchemaRefs.vendorUpdateSubmit })
+	@ApiCreatedResponse({ schema: OpenApiSchemaRefs.vendorUpdateResult })
+	submitVendorUpdate(
+		@AuthenticatedSession() s: string | undefined,
+		@Headers('idempotency-key') k: string | undefined,
+		@Param('vendorId') id: string,
+		@Body() input: unknown,
+	) {
+		return this.foundation.submitVendorUpdate(s, k, id, input)
+	}
+	@Get('vendor-updates/:updateId')
+	@Header('Cache-Control', 'private, no-store')
+	@ApiOkResponse({ schema: OpenApiSchemaRefs.vendorUpdateRead })
+	readVendorUpdate(@AuthenticatedSession() s: string | undefined, @Param('updateId') id: string) {
+		return this.foundation.readVendorUpdate(s, id)
+	}
+	@Post('vendor-updates/:updateId/commands')
+	@Header('Cache-Control', 'private, no-store')
+	@ApiBody({ schema: OpenApiSchemaRefs.contentDecision })
+	@ApiCreatedResponse({ schema: OpenApiSchemaRefs.vendorUpdateCommandResult })
+	vendorUpdateCommand(
+		@AuthenticatedSession() s: string | undefined,
+		@Headers('idempotency-key') k: string | undefined,
+		@Param('updateId') id: string,
+		@Body() input: unknown,
+	) {
+		return this.foundation.vendorUpdateCommand(s, k, id, input)
+	}
+	@Post('listings/:listingId/inquiries')
+	@Header('Cache-Control', 'private, no-store')
+	@ApiBody({ schema: OpenApiSchemaRefs.inquiryOpen })
+	@ApiCreatedResponse({ schema: OpenApiSchemaRefs.inquiryResult })
+	openInquiry(
+		@AuthenticatedSession() s: string | undefined,
+		@Headers('idempotency-key') k: string | undefined,
+		@Param('listingId') id: string,
+		@Body() input: unknown,
+	) {
+		return this.foundation.openInquiry(s, k, id, input)
+	}
+	@Get('listings/:listingId/inquiries')
+	@Header('Cache-Control', 'private, no-store')
+	@ApiOkResponse({ schema: OpenApiSchemaRefs.inquiryList })
+	listOfferingInquiries(@AuthenticatedSession() s: string | undefined, @Param('listingId') id: string) {
+		return this.foundation.listOfferingInquiries(s, id)
+	}
+	@Get('inquiries/:inquiryId')
+	@Header('Cache-Control', 'private, no-store')
+	@ApiOkResponse({ schema: OpenApiSchemaRefs.inquiryRead })
+	readInquiry(@AuthenticatedSession() s: string | undefined, @Param('inquiryId') id: string) {
+		return this.foundation.readInquiry(s, id)
+	}
+	@Post('inquiries/:inquiryId/commands')
+	@Header('Cache-Control', 'private, no-store')
+	@ApiBody({ schema: OpenApiSchemaRefs.inquiryCommand })
+	@ApiCreatedResponse({ schema: OpenApiSchemaRefs.inquiryResult })
+	inquiryCommand(
+		@AuthenticatedSession() s: string | undefined,
+		@Headers('idempotency-key') k: string | undefined,
+		@Param('inquiryId') id: string,
+		@Body() input: unknown,
+	) {
+		return this.foundation.inquiryCommand(s, k, id, input)
+	}
+	@Post('inquiries/:inquiryId/image-upload-intents')
+	@ApiBody({ schema: OpenApiSchemaRefs.imageUploadIntentCommand })
+	@Header('Cache-Control', 'private, no-store')
+	createInquiryImageUploadIntent(
+		@AuthenticatedSession() s: string | undefined,
+		@Headers('idempotency-key') k: string | undefined,
+		@Param('inquiryId') id: string,
+		@Body() input: unknown,
+	) {
+		return this.foundation.createInquiryImageUploadIntent(s, k, id, input)
+	}
+	@Post('inquiries/media/:mediaId/complete')
+	@Header('Cache-Control', 'private, no-store')
+	completeInquiryImageUpload(@AuthenticatedSession() s: string | undefined, @Param('mediaId') id: string, @Body() input: unknown) {
+		return this.foundation.completeInquiryImageUpload(s, id, input)
+	}
+	@Get('inquiries/media/:mediaId/image')
+	async readInquiryImage(@AuthenticatedSession() s: string | undefined, @Param('mediaId') id: string, @Res() response: MediaResponse) {
+		const { body, contentType } = await this.foundation.readInquiryImage(s, id)
+		response.setHeader('Content-Type', contentType).setHeader('Cache-Control', 'private, no-store').setHeader('Content-Length', body.length).end(body)
+	}
+	@Get('trust/listings/:listingId/inquiry-media')
+	@Header('Cache-Control', 'private, no-store')
+	readInquiryMediaQueue(@AuthenticatedSession() s: string | undefined, @Param('listingId') id: string) {
+		return this.foundation.readInquiryMediaQueue(s, id)
+	}
+	@Get('customer/saved-searches')
+	@Header('Cache-Control', 'private, no-store')
+	@ApiOkResponse({ schema: OpenApiSchemaRefs.savedSearchList })
+	listSavedSearches(@AuthenticatedSession() s: string | undefined) {
+		return this.foundation.listSavedSearches(s)
+	}
+	@Post('customer/saved-searches')
+	@Header('Cache-Control', 'private, no-store')
+	@ApiBody({ schema: OpenApiSchemaRefs.savedSearchCommand })
+	@ApiCreatedResponse({ schema: OpenApiSchemaRefs.savedSearchResult })
+	createSavedSearch(@AuthenticatedSession() s: string | undefined, @Headers('idempotency-key') k: string | undefined, @Body() input: unknown) {
+		return this.foundation.createSavedSearch(s, k, input)
+	}
+	@Post('customer/saved-searches/:searchId/remove')
+	@Header('Cache-Control', 'private, no-store')
+	@ApiCreatedResponse({ schema: OpenApiSchemaRefs.savedSearchResult })
+	removeSavedSearch(@AuthenticatedSession() s: string | undefined, @Headers('idempotency-key') k: string | undefined, @Param('searchId') id: string) {
+		return this.foundation.removeSavedSearch(s, k, id)
+	}
 	@Get('customer/discovery')
+	@Header('Cache-Control', 'private, no-store')
 	@ApiOperation({ summary: 'Read the current Customer saved listings, followed Vendors, and personalization preference.' })
 	@ApiSecurity('junction-auth-cookie')
 	@ApiOkResponse({ schema: OpenApiSchemaRefs.customerDiscoveryState })
@@ -232,15 +361,15 @@ export class AppController {
 	@Post('listings/:listingId/save')
 	@ApiOperation({ summary: 'Save or remove a published listing for the current Customer.' })
 	@ApiSecurity('junction-auth-cookie')
-	saveListing(@AuthenticatedSession() sessionId: string | undefined, @Param('listingId') listingId: string, @Body() body: { saved?: unknown }) {
-		return this.foundation.saveListing(sessionId, listingId, body.saved === true)
+	saveListing(@AuthenticatedSession() sessionId: string | undefined, @Param('listingId') listingId: string, @Body() body: unknown) {
+		return this.foundation.saveListing(sessionId, listingId, EngagementMutationSchema.strict().parse(body).saved)
 	}
 
 	@Post('vendors/:vendorId/follow')
 	@ApiOperation({ summary: 'Follow or unfollow an approved Vendor for the current Customer.' })
 	@ApiSecurity('junction-auth-cookie')
-	followVendor(@AuthenticatedSession() sessionId: string | undefined, @Param('vendorId') vendorId: string, @Body() body: { following?: unknown }) {
-		return this.foundation.followVendor(sessionId, vendorId, body.following === true)
+	followVendor(@AuthenticatedSession() sessionId: string | undefined, @Param('vendorId') vendorId: string, @Body() body: unknown) {
+		return this.foundation.followVendor(sessionId, vendorId, VendorFollowMutationSchema.strict().parse(body).following)
 	}
 
 	@Post('customer/bookings/:bookingId/cancel')

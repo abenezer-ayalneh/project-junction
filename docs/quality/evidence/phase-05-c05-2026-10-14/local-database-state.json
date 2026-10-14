@@ -1,0 +1,11 @@
+{
+	"migrations": 55,
+	"updates": 0,
+	"update_events": 0,
+	"inquiries": 0,
+	"inquiry_events": 0,
+	"inquiry_images": 0,
+	"active_trust_grants": 0,
+	"migration_checksum": "dc5982a701e4b26f792d19a3670e37551cf7613788e9e90ca70d6124c0185256",
+	"source_checksum_matches": true
+}

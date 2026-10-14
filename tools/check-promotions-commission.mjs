@@ -626,6 +626,10 @@ try {
 		await checkCaseOperations({ repository, identity, request, owner, vendor, location, product, secret })
 	}
 
+	if (process.env.ENGAGEMENT_HTTP_CHECK === '1') {
+		const { checkEngagementContent } = await import('./check-engagement-content.mjs')
+		await checkEngagementContent({ repository, identity, request, owner, vendor, product, service })
+	}
 	if (process.env.REVIEW_HTTP_CHECK === '1') {
 		const { checkVerifiedReviews } = await import('./check-verified-reviews.mjs')
 		await checkVerifiedReviews({ repository, identity, request, owner, vendor, location, product, secret })

@@ -88,6 +88,7 @@ import { CheckoutFinanceConfiguration } from './checkout-finance-config.js'
 import { CheckoutPricing } from './checkout-pricing.js'
 import { DiditSandboxAdapter } from './didit.js'
 import { ComponentEarnings, refreshEarnings } from './earnings.js'
+import { engagementLock } from './engagement-authority.js'
 import { type ExternalEffectAdapter, UnconfiguredExternalEffectAdapter } from './external-effects.js'
 import { GoodsCancellation } from './goods-cancellation.js'
 import { GoodsCheckout } from './goods-checkout.js'
@@ -102,13 +103,16 @@ import { MixedCheckoutHolds } from './mixed-holds.js'
 import { MixedCheckoutPayments } from './mixed-payments.js'
 import { MixedPurchases } from './mixed-purchases.js'
 import { MixedComponentRefunds } from './mixed-refunds.js'
+import { OfferingInquiries } from './offering-inquiries.js'
 import { PromotionBudget } from './promotion-budget.js'
 import { applicationRuntimeMode } from './runtime.js'
+import { SavedEngagement } from './saved-engagement.js'
 import { ServiceDefinitions } from './service-definitions.js'
 import { ServiceScheduling } from './service-scheduling.js'
 import { FinanceSettlement } from './settlement.js'
 import { ScopedSupportCases } from './support-cases.js'
 import { TrustEnforcement } from './trust-enforcement.js'
+import { VendorUpdates } from './vendor-updates.js'
 import { VerifiedReviews } from './verified-reviews.js'
 import { MediaRejectedError, VideoProcessor } from './video-processor.js'
 
@@ -171,6 +175,9 @@ export class PostgresFoundation {
 	private readonly checkoutFinance: CheckoutFinanceConfiguration
 	private readonly caseOperations: CaseOperations
 	private readonly cases: ScopedSupportCases
+	private readonly vendorUpdates: VendorUpdates
+	private readonly inquiries: OfferingInquiries
+	private readonly engagement: SavedEngagement
 	private readonly reviews: VerifiedReviews
 	private readonly trust: TrustEnforcement
 	private readonly settlement: FinanceSettlement
@@ -345,6 +352,9 @@ export class PostgresFoundation {
 			now: goodsClock,
 			mixedRefunds: this.mixedRefunds,
 		}
+		this.vendorUpdates = new VendorUpdates(caseDeps)
+		this.inquiries = new OfferingInquiries(caseDeps)
+		this.engagement = new SavedEngagement(caseDeps)
 		this.reviews = new VerifiedReviews(caseDeps)
 		this.trust = new TrustEnforcement(caseDeps)
 		const caseReservations = new CaseReservations(this.mixedRefunds, goodsClock)
@@ -554,6 +564,52 @@ export class PostgresFoundation {
 		return this.settlement.vendorRead(sessionId)
 	}
 
+	submitVendorUpdate(s: string | undefined, k: string | undefined, id: string, input: unknown) {
+		return this.vendorUpdates.submit(s, k, id, input)
+	}
+	readVendorUpdate(s: string | undefined, id: string) {
+		return this.vendorUpdates.read(s, id)
+	}
+	listPrivateVendorUpdates(s: string | undefined, id: string) {
+		return this.vendorUpdates.privateList(s, id)
+	}
+	vendorUpdateCommand(s: string | undefined, k: string | undefined, id: string, input: unknown) {
+		return this.vendorUpdates.command(s, k, id, input)
+	}
+	listPublicVendorUpdates(id: string) {
+		return this.vendorUpdates.publicList(id)
+	}
+	listFollowedVendorUpdates(s: string | undefined) {
+		return this.vendorUpdates.followed(s)
+	}
+	openInquiry(s: string | undefined, k: string | undefined, id: string, input: unknown) {
+		return this.inquiries.open(s, k, id, input)
+	}
+	readInquiry(s: string | undefined, id: string) {
+		return this.inquiries.read(s, id)
+	}
+	listOfferingInquiries(s: string | undefined, id: string) {
+		return this.inquiries.list(s, id)
+	}
+	inquiryCommand(s: string | undefined, k: string | undefined, id: string, input: unknown) {
+		return this.inquiries.command(s, k, id, input)
+	}
+	readInquiryMediaQueue(s: string | undefined, id: string) {
+		return this.inquiries.mediaQueue(s, id)
+	}
+	async readInquiryImage(s: string | undefined, id: string) {
+		const m = await this.inquiries.mediaAccess(s, id)
+		return { body: await this.requireMediaStore().readPrivate(m.renditionKey, Phase01ImageLimits.maxUploadBytes, 'image/jpeg'), contentType: 'image/jpeg' }
+	}
+	listSavedSearches(s: string | undefined) {
+		return this.engagement.list(s)
+	}
+	createSavedSearch(s: string | undefined, k: string | undefined, input: unknown) {
+		return this.engagement.create(s, k, input)
+	}
+	removeSavedSearch(s: string | undefined, k: string | undefined, id: string) {
+		return this.engagement.remove(s, k, id)
+	}
 	listReviews(s: string | undefined) {
 		return this.reviews.list(s)
 	}
@@ -2350,6 +2406,106 @@ export class PostgresFoundation {
 		})
 	}
 
+	async createInquiryImageUploadIntent(sessionId: string | undefined, keyInput: string | undefined, inquiryId: string, input: unknown) {
+		const key = IdempotencyKeySchema.parse(keyInput)
+		const command = ImageUploadIntentCommandSchema.parse(input)
+		const store = this.requireMediaStore()
+		const result = await this.db.$transaction(async (tx) => {
+			await engagementLock(tx)
+			const context = await this.derive(tx, sessionId, { allowRestrictedVendor: true })
+			const inquiry = await this.inquiries.authorizeUpload(tx, context, inquiryId)
+			const listingId = inquiry.listingId
+			return this.replayOrCreate(tx, context, key, 'POST /v1/inquiries/:inquiryId/image-upload-intents', { inquiryId, listingId, command }, async () => {
+				const mediaId = randomUUID()
+				const uploadKey = `quarantine/uploads/${context.workspaceId}/${mediaId}`
+				const expiresAt = new Date(Date.now() + Phase01ImageLimits.uploadIntentSeconds * 1000)
+				await tx.mediaAsset.create({
+					data: {
+						id: mediaId,
+						listingId,
+						uploaderId: this.actorId(context),
+						kind: 'inquiry_image',
+						inquiryId,
+						state: 'pending_upload',
+						contentType: command.contentType,
+						uploadKey,
+						uploadSha256: command.sha256,
+						uploadBytes: command.bytes,
+						uploadExpiresAt: expiresAt,
+						description: command.alt,
+						quarantineReason: 'image upload pending',
+					},
+				})
+				return { mediaId, uploadKey, expiresAt: expiresAt.toISOString() }
+			})
+		})
+		const expiresIn = Math.floor((Date.parse(result.outcome.expiresAt) - Date.now()) / 1000)
+		if (expiresIn < 1) throw new AccessDeniedError('The upload intent expired; request a new intent.')
+		const current = await this.db.mediaAsset.findUnique({ where: { id: result.outcome.mediaId }, select: { state: true, uploadExpiresAt: true } })
+		if (current?.state !== 'pending_upload' || !current.uploadExpiresAt || current.uploadExpiresAt <= new Date())
+			throw new AccessDeniedError('The upload intent is no longer pending.')
+		const grant = await store.createUploadGrant(result.outcome.uploadKey, command.bytes, expiresIn, command.contentType)
+		return ImageUploadIntentSchema.parse({
+			...grant,
+			mediaId: result.outcome.mediaId,
+			state: 'pending_upload',
+			expiresAt: result.outcome.expiresAt,
+			replayed: result.replayed,
+		})
+	}
+
+	async completeInquiryImageUpload(sessionId: string | undefined, mediaId: string, input: unknown) {
+		this.requireResourceId(mediaId)
+		const command = MediaUploadCompleteCommandSchema.parse(input)
+		const store = this.requireMediaStore()
+		const media = await this.db.$transaction(async (tx) => {
+			await engagementLock(tx)
+			const context = await this.derive(tx, sessionId, { allowRestrictedVendor: true })
+			const record = await tx.mediaAsset.findFirst({
+				where: { id: mediaId, kind: 'inquiry_image', uploaderId: this.actorId(context), listing: { vendor: { workspace: { kind: 'real' } } } },
+			})
+			if (!record || record.uploadSha256 !== command.sha256 || !record.contentType || !record.inquiryId) throw new AccessDeniedError()
+			await this.inquiries.authorizeUpload(tx, context, record.inquiryId)
+			if (record.kind === 'inquiry_image' && !record.uploadKey?.startsWith(`quarantine/uploads/${context.workspaceId}/`)) throw new AccessDeniedError()
+			if (record.state === 'quarantined' && record.sealedKey) return record
+			if (
+				record.state !== 'pending_upload' ||
+				!record.uploadKey ||
+				!record.uploadBytes ||
+				!record.uploadExpiresAt ||
+				record.uploadExpiresAt <= new Date()
+			)
+				throw new AccessDeniedError('The upload intent expired or was already rejected.')
+			return record
+		})
+		if (media.state === 'quarantined' && media.sealedKey) return MediaAssetSchema.parse({ id: media.id, state: media.state })
+		if (!media.uploadKey || !media.uploadBytes || !media.uploadSha256 || !media.contentType) throw new AccessDeniedError()
+		const sealedKey = `quarantine/sealed/${media.listingId}/${media.id}`
+		await store.sealUpload(media.uploadKey, sealedKey, media.uploadBytes, media.uploadSha256, media.contentType)
+		return this.db.$transaction(async (tx) => {
+			await engagementLock(tx)
+			const context = await this.derive(tx, sessionId, { allowRestrictedVendor: true })
+			if (!media.inquiryId) throw new AccessDeniedError()
+			await this.inquiries.authorizeUpload(tx, context, media.inquiryId)
+			if (context.actor.userId !== media.uploaderId || !media.uploadKey?.startsWith(`quarantine/uploads/${context.workspaceId}/`))
+				throw new AccessDeniedError()
+			const updated = await tx.mediaAsset.updateMany({
+				where: { id: media.id, kind: 'inquiry_image', state: 'pending_upload', uploadSha256: command.sha256 },
+				data: { state: 'quarantined', sealedKey, uploadedAt: new Date(), quarantineReason: 'safe image processing required' },
+			})
+			if (updated.count === 0) {
+				const existing = await tx.mediaAsset.findUniqueOrThrow({ where: { id: media.id } })
+				if (existing.state !== 'quarantined' || existing.sealedKey !== sealedKey) throw new AccessDeniedError()
+				return MediaAssetSchema.parse({ id: existing.id, state: existing.state })
+			}
+			await this.enqueue(
+				tx,
+				this.catalogEvent(context, 'MediaQuarantined', media.id, 1, null, { listingId: media.listingId, mediaId: media.id, state: 'quarantined' }),
+			)
+			return MediaAssetSchema.parse({ id: media.id, state: 'quarantined' })
+		})
+	}
+
 	async processQuarantinedMedia(mediaId: string) {
 		this.requireResourceId(mediaId)
 		const media = await this.db.mediaAsset.findUnique({ where: { id: mediaId }, include: { listing: { include: { vendor: true } } } })
@@ -2357,7 +2513,7 @@ export class PostgresFoundation {
 		const store = this.requireMediaStore()
 		if (!this.videoProcessor) throw new Error('Video scanning and processing are not configured.')
 		try {
-			const isImage = media.kind === 'listing_image' || media.kind === 'review_image'
+			const isImage = ['listing_image', 'review_image', 'inquiry_image'].includes(media.kind)
 			if (media.kind !== 'short_video' && !isImage) throw new MediaRejectedError('Unsupported media type.')
 			const imageContentType = media.contentType === 'image/jpeg' || media.contentType === 'image/png' ? media.contentType : undefined
 			if (isImage && !imageContentType) throw new MediaRejectedError('Image content type is invalid.')
@@ -2482,7 +2638,8 @@ export class PostgresFoundation {
 				where: { id: mediaId, state: 'needs_moderation', listing: { vendor: { workspace: { kind: 'real' } } } },
 			})
 			if (!record || !record.renditionKey || !record.posterKey) throw new AccessDeniedError()
-			if (record.kind === 'review_image') await this.reviews.authorizeMediaReview(tx, context, record.listingId)
+			if (record.kind === 'inquiry_image' && record.inquiryId) await this.inquiries.authorizeMediaReview(tx, context, record.inquiryId)
+			else if (record.kind === 'review_image') await this.reviews.authorizeMediaReview(tx, context, record.listingId)
 			else if (
 				!context.capabilities.includes('platform:vendor:review') ||
 				!(await tx.listing.findFirst({ where: { id: record.listingId, vendor: { workspaceId: context.workspaceId } } }))
@@ -2497,7 +2654,7 @@ export class PostgresFoundation {
 			store.createReadGrant(media.renditionKey, expiresIn),
 			store.createReadGrant(media.posterKey, expiresIn),
 		])
-		const isImage = media.kind === 'listing_image' || media.kind === 'review_image'
+		const isImage = ['listing_image', 'review_image', 'inquiry_image'].includes(media.kind)
 		return MediaPreviewSchema.parse({
 			mediaId,
 			kind: media.kind,
@@ -2521,7 +2678,8 @@ export class PostgresFoundation {
 			if (context.actor.kind === 'user') assertRequiredMfa(context)
 			const media = await tx.mediaAsset.findFirst({ where: { id: mediaId, listing: { vendor: { workspace: { kind: 'real' } } } } })
 			if (!media) throw new AccessDeniedError()
-			if (media.kind === 'review_image') await this.reviews.authorizeMediaReview(tx, context, media.listingId)
+			if (media.kind === 'inquiry_image' && media.inquiryId) await this.inquiries.authorizeMediaReview(tx, context, media.inquiryId)
+			else if (media.kind === 'review_image') await this.reviews.authorizeMediaReview(tx, context, media.listingId)
 			else if (
 				!context.capabilities.includes('platform:vendor:review') ||
 				!(await tx.listing.findFirst({ where: { id: media.listingId, vendor: { workspaceId: context.workspaceId } } }))
@@ -2859,13 +3017,14 @@ export class PostgresFoundation {
 	async saveListing(sessionId: string | undefined, listingId: string, saved: boolean) {
 		this.requireResourceId(listingId)
 		return this.db.$transaction(async (tx) => {
+			await engagementLock(tx)
 			const context = await this.derive(tx, sessionId)
 			const userId = this.customerId(context)
 			const listing = await tx.listing.findFirst({
 				where: {
 					id: listingId,
-					state: 'published',
-					vendor: { workspaceId: context.workspaceId, applicationState: 'approved', publishedAt: { not: null } },
+					...(saved ? { state: 'published' } : {}),
+					vendor: { workspaceId: context.workspaceId, ...(saved ? { applicationState: 'approved', publishedAt: { not: null } } : {}) },
 				},
 			})
 			if (!listing) throw new AccessDeniedError()
@@ -2878,10 +3037,11 @@ export class PostgresFoundation {
 	async followVendor(sessionId: string | undefined, vendorId: string, following: boolean) {
 		this.requireResourceId(vendorId)
 		return this.db.$transaction(async (tx) => {
+			await engagementLock(tx)
 			const context = await this.derive(tx, sessionId)
 			const userId = this.customerId(context)
 			const vendor = await tx.vendor.findFirst({
-				where: { id: vendorId, workspaceId: context.workspaceId, applicationState: 'approved', publishedAt: { not: null } },
+				where: { id: vendorId, workspaceId: context.workspaceId, ...(following ? { applicationState: 'approved', publishedAt: { not: null } } : {}) },
 			})
 			if (!vendor) throw new AccessDeniedError()
 			if (following) await tx.vendorFollow.upsert({ where: { userId_vendorId: { userId, vendorId } }, create: { userId, vendorId }, update: {} })

@@ -439,6 +439,57 @@ export class FoundationService {
 		return this.durable.readVendorPayouts(sessionId)
 	}
 
+	submitVendorUpdate(s: string | undefined, k: string | undefined, id: string, input: unknown) {
+		return this.durable.submitVendorUpdate(s, k, id, input)
+	}
+	readVendorUpdate(s: string | undefined, id: string) {
+		return this.durable.readVendorUpdate(s, id)
+	}
+	listPrivateVendorUpdates(s: string | undefined, id: string) {
+		return this.durable.listPrivateVendorUpdates(s, id)
+	}
+	vendorUpdateCommand(s: string | undefined, k: string | undefined, id: string, input: unknown) {
+		return this.durable.vendorUpdateCommand(s, k, id, input)
+	}
+	listPublicVendorUpdates(id: string) {
+		return this.durable.listPublicVendorUpdates(id)
+	}
+	listFollowedVendorUpdates(s: string | undefined) {
+		return this.durable.listFollowedVendorUpdates(s)
+	}
+	openInquiry(s: string | undefined, k: string | undefined, id: string, input: unknown) {
+		return this.durable.openInquiry(s, k, id, input)
+	}
+	readInquiry(s: string | undefined, id: string) {
+		return this.durable.readInquiry(s, id)
+	}
+	listOfferingInquiries(s: string | undefined, id: string) {
+		return this.durable.listOfferingInquiries(s, id)
+	}
+	inquiryCommand(s: string | undefined, k: string | undefined, id: string, input: unknown) {
+		return this.durable.inquiryCommand(s, k, id, input)
+	}
+	readInquiryMediaQueue(s: string | undefined, id: string) {
+		return this.durable.readInquiryMediaQueue(s, id)
+	}
+	readInquiryImage(s: string | undefined, id: string) {
+		return this.durable.readInquiryImage(s, id)
+	}
+	createInquiryImageUploadIntent(s: string | undefined, k: string | undefined, id: string, input: unknown) {
+		return this.durable.createInquiryImageUploadIntent(s, k, id, input)
+	}
+	completeInquiryImageUpload(s: string | undefined, id: string, input: unknown) {
+		return this.durable.completeInquiryImageUpload(s, id, input)
+	}
+	listSavedSearches(s: string | undefined) {
+		return this.durable.listSavedSearches(s)
+	}
+	createSavedSearch(s: string | undefined, k: string | undefined, input: unknown) {
+		return this.durable.createSavedSearch(s, k, input)
+	}
+	removeSavedSearch(s: string | undefined, k: string | undefined, id: string) {
+		return this.durable.removeSavedSearch(s, k, id)
+	}
 	listReviews(s: string | undefined) {
 		return this.durable.listReviews(s)
 	}

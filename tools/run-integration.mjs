@@ -83,6 +83,8 @@ try {
 			))
 	)
 		run(['exec', 'node', 'tools/check-booking-holds.mjs'], { JUNCTION_RUNTIME_MODE: 'local' })
+	if (!authProbe && focusedTestName && /Phase 05 engagement content/i.test(focusedTestName))
+		run(['exec', 'node', 'tools/check-promotions-commission.mjs'], { JUNCTION_RUNTIME_MODE: 'local', ENGAGEMENT_HTTP_CHECK: '1' })
 	if (!authProbe && focusedTestName && /Phase 05 verified reviews/i.test(focusedTestName))
 		run(['exec', 'node', 'tools/check-promotions-commission.mjs'], { JUNCTION_RUNTIME_MODE: 'local', REVIEW_HTTP_CHECK: '1' })
 	if (!authProbe && focusedTestName && /Phase 05 restricted suspension and appeal/i.test(focusedTestName))
@@ -102,6 +104,7 @@ try {
 			JUNCTION_RUNTIME_MODE: 'local',
 			TRUST_HTTP_CHECK: !focusedTestName ? '1' : '0',
 			REVIEW_HTTP_CHECK: !focusedTestName ? '1' : '0',
+			ENGAGEMENT_HTTP_CHECK: !focusedTestName ? '1' : '0',
 			CASE_HTTP_CHECK: !focusedTestName ? '1' : '0',
 			CASE_OPERATIONS_HTTP_CHECK: !focusedTestName ? '1' : '0',
 			MIXED_HOLD_HTTP_CHECK: '1',

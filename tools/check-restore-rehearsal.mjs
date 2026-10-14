@@ -45,7 +45,13 @@ async function fixtureCounts() {
    (SELECT jsonb_agg(to_jsonb(r) ORDER BY r.vendor_id) FROM trust_records r) AS "trustRecords",
    (SELECT jsonb_agg(to_jsonb(e) ORDER BY e.vendor_id,e.version) FROM trust_events e) AS "trustHistory",
  (SELECT jsonb_agg(to_jsonb(r) ORDER BY r.id) FROM verified_reviews r) AS "reviews",
- (SELECT jsonb_agg(to_jsonb(e) ORDER BY e.review_id,e.version) FROM review_events e) AS "reviewHistory"
+ (SELECT jsonb_agg(to_jsonb(e) ORDER BY e.review_id,e.version) FROM review_events e) AS "reviewHistory",
+ (SELECT jsonb_agg(to_jsonb(r) ORDER BY r.id) FROM vendor_updates r) AS "vendorUpdates",
+ (SELECT jsonb_agg(to_jsonb(e) ORDER BY e.update_id,e.version) FROM vendor_update_events e) AS "updateHistory",
+ (SELECT jsonb_agg(to_jsonb(r) ORDER BY r.id) FROM offering_inquiries r) AS "inquiries",
+ (SELECT jsonb_agg(to_jsonb(e) ORDER BY e.inquiry_id,e.version) FROM inquiry_events e) AS "inquiryHistory",
+ (SELECT jsonb_agg(to_jsonb(r) ORDER BY r.id) FROM media_assets r WHERE kind='inquiry_image') AS "inquiryMedia",
+ (SELECT jsonb_agg(to_jsonb(r) ORDER BY r.id) FROM saved_searches r) AS "savedSearches"
 	`)
 	return result.rows[0]
 }
@@ -117,6 +123,8 @@ try {
 
 	const { createReviewRestoreFixture } = await import('./review-restore-fixture.mjs')
 	await createReviewRestoreFixture(schemaUrl.toString(), ids)
+	const { createEngagementRestoreFixture } = await import('./engagement-restore-fixture.mjs')
+	await createEngagementRestoreFixture(schemaUrl.toString(), ids)
 	if (process.env.MEDIA_RESTORE_REHEARSAL === '1') {
 		const { createMediaRestoreFixture } = await import('./media-restore-fixture.mjs')
 		mediaFixture = await createMediaRestoreFixture(pool, schemaUrl.toString(), ids)
@@ -157,6 +165,9 @@ try {
 		dumpPath,
 	])
 	assert.deepEqual(await fixtureCounts(), expected)
+	await assert.rejects(pool.query("UPDATE vendor_updates SET text='Forged restored Vendor update'"), /immutable/)
+	await assert.rejects(pool.query('DELETE FROM inquiry_events'), /immutable/)
+	await assert.rejects(pool.query('UPDATE offering_inquiries SET version=version+1'), /complete/)
 	await assert.rejects(pool.query("UPDATE verified_reviews SET text='Forged restored review'"), /immutable/)
 	await assert.rejects(pool.query('DELETE FROM review_events'), /immutable/)
 	await assert.rejects(pool.query("UPDATE trust_events SET payload='{}'::jsonb WHERE vendor_id=$1", [ids.vendor]), /immutable/)

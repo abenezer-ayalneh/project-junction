@@ -8,6 +8,10 @@ datasource db {
 }
 
 model User {
+ vendorUpdates VendorUpdate[]
+ vendorUpdateEvents VendorUpdateEvent[]
+ inquiries OfferingInquiry[]
+ inquiryEvents InquiryEvent[]
  reviews VerifiedReview[]
  reviewEvents ReviewEvent[]
  trustGrants TrustGrant[]
@@ -41,6 +45,7 @@ model User {
 }
 
 model Workspace {
+ inquiries OfferingInquiry[]
  customerReviews VerifiedReview[] @relation("ReviewCustomerWorkspace")
  vendorReviews VerifiedReview[] @relation("ReviewVendorWorkspace")
  trustGrants TrustGrant[]
@@ -96,6 +101,8 @@ model Session {
 }
 
 model Vendor {
+ updates VendorUpdate[]
+ inquiries OfferingInquiry[]
  verifiedReviews VerifiedReview[]
  trustRecord TrustRecord?
  supportCases SupportCase[]
@@ -153,6 +160,7 @@ model SavedListing {
 }
 
 model SavedSearch {
+ filters Json?
   id          String   @id @default(dbgenerated("uuidv7()")) @db.Uuid
   userId      String   @map("user_id") @db.Uuid
   workspaceId String   @map("workspace_id") @db.Uuid
@@ -177,6 +185,8 @@ model DiscoveryPreference {
 }
 
 model Listing {
+ vendorUpdates VendorUpdate[]
+ inquiries OfferingInquiry[]
  verifiedReviews VerifiedReview[]
   bookingPolicy String @default("standard") @map("booking_policy")
   schedulingRules Json? @map("scheduling_rules")
@@ -244,6 +254,8 @@ model ListingRevision {
 }
 
 model MediaAsset {
+ inquiryId String? @map("inquiry_id") @db.Uuid
+ inquiry OfferingInquiry? @relation(fields:[inquiryId],references:[id],onDelete:NoAction,onUpdate:NoAction)
   id                      String    @id @default(dbgenerated("uuidv7()")) @db.Uuid
   listingId               String    @map("listing_id") @db.Uuid
   uploaderId              String?   @map("uploader_id") @db.Uuid
@@ -1733,4 +1745,76 @@ model ReviewEvent {
  occurredAt DateTime @map("occurred_at") @db.Timestamptz(6)
  @@unique([reviewId,version])
  @@map("review_events")
+}
+
+model VendorUpdate {
+ id String @id @default(dbgenerated("uuidv7()")) @db.Uuid
+ vendorId String @map("vendor_id") @db.Uuid
+ vendor Vendor @relation(fields:[vendorId],references:[id],onDelete:NoAction,onUpdate:NoAction)
+ listingId String? @map("listing_id") @db.Uuid
+ listing Listing? @relation(fields:[listingId],references:[id],onDelete:NoAction,onUpdate:NoAction)
+ authorId String @map("author_id") @db.Uuid
+ author User @relation(fields:[authorId],references:[id],onDelete:NoAction,onUpdate:NoAction)
+ text String
+ state String @default("pending")
+ version Int @default(1)
+ appealState String @default("none") @map("appeal_state")
+ createdAt DateTime @map("created_at") @db.Timestamptz(6)
+ events VendorUpdateEvent[]
+ @@index([vendorId,state,createdAt])
+ @@map("vendor_updates")
+}
+model VendorUpdateEvent {
+ id String @id @default(dbgenerated("uuidv7()")) @db.Uuid
+ updateId String @map("update_id") @db.Uuid
+ update VendorUpdate @relation(fields:[updateId],references:[id],onDelete:NoAction,onUpdate:NoAction)
+ version Int
+ action String
+ actorId String @map("actor_id") @db.Uuid
+ actor User @relation(fields:[actorId],references:[id],onDelete:NoAction,onUpdate:NoAction)
+ actorRole String @map("actor_role")
+ reason String
+ decision String?
+ occurredAt DateTime @map("occurred_at") @db.Timestamptz(6)
+ @@unique([updateId,version])
+ @@map("vendor_update_events")
+}
+model OfferingInquiry {
+ id String @id @default(dbgenerated("uuidv7()")) @db.Uuid
+ listingId String @map("listing_id") @db.Uuid
+ listing Listing @relation(fields:[listingId],references:[id],onDelete:NoAction,onUpdate:NoAction)
+ vendorId String @map("vendor_id") @db.Uuid
+ vendor Vendor @relation(fields:[vendorId],references:[id],onDelete:NoAction,onUpdate:NoAction)
+ customerId String @map("customer_id") @db.Uuid
+ customer User @relation(fields:[customerId],references:[id],onDelete:NoAction,onUpdate:NoAction)
+ customerWorkspaceId String @map("customer_workspace_id") @db.Uuid
+ customerWorkspace Workspace @relation(fields:[customerWorkspaceId],references:[id],onDelete:NoAction,onUpdate:NoAction)
+ offeringSnapshot Json @map("offering_snapshot")
+ state String @default("open")
+ version Int @default(1)
+ appealState String @default("none") @map("appeal_state")
+ customerBlocked Boolean @default(false) @map("customer_blocked")
+ vendorBlocked Boolean @default(false) @map("vendor_blocked")
+ createdAt DateTime @map("created_at") @db.Timestamptz(6)
+ events InquiryEvent[]
+ media MediaAsset[]
+ @@unique([customerId,customerWorkspaceId,listingId])
+ @@map("offering_inquiries")
+}
+model InquiryEvent {
+ id String @id @default(dbgenerated("uuidv7()")) @db.Uuid
+ inquiryId String @map("inquiry_id") @db.Uuid
+ inquiry OfferingInquiry @relation(fields:[inquiryId],references:[id],onDelete:NoAction,onUpdate:NoAction)
+ version Int
+ action String
+ actorId String @map("actor_id") @db.Uuid
+ actor User @relation(fields:[actorId],references:[id],onDelete:NoAction,onUpdate:NoAction)
+ actorRole String @map("actor_role")
+ text String?
+ mediaIds String[] @map("media_ids") @db.Uuid
+ reason String?
+ outcome Json?
+ occurredAt DateTime @map("occurred_at") @db.Timestamptz(6)
+ @@unique([inquiryId,version])
+ @@map("inquiry_events")
 }

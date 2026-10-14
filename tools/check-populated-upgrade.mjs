@@ -72,6 +72,7 @@ const migrations = [
 	'prisma/migrations/20261013200000_case_resolution_operations/migration.sql',
 	'prisma/migrations/20261014010000_trust_enforcement/migration.sql',
 	'prisma/migrations/20261014020000_verified_reviews/migration.sql',
+	'prisma/migrations/20261014030000_scoped_engagement/migration.sql',
 ]
 
 try {
@@ -109,6 +110,11 @@ try {
 	const inventoryListing = randomUUID()
 	const inventoryMovement = randomUUID()
 	for (const migration of migrations.slice(1)) {
+		if (migration.endsWith('20261014030000_scoped_engagement/migration.sql'))
+			await client.query("INSERT INTO saved_searches(user_id,workspace_id,kind,query) VALUES($1,$2,'product','historical desk')", [
+				ids.user,
+				ids.workspace,
+			])
 		if (migration.endsWith('20261014010000_trust_enforcement/migration.sql'))
 			await client.query("UPDATE vendors SET application_state='restricted', published_at=NULL WHERE id=$1", [ids.vendor])
 		if (migration.endsWith('20261012000000_inventory_transfers/migration.sql')) {
@@ -164,6 +170,9 @@ try {
 	])
 	assert.equal((await client.query('SELECT count(*)::int AS count FROM trust_records')).rows[0].count, 0)
 
+	assert.deepEqual((await client.query('SELECT kind,query,filters FROM saved_searches WHERE user_id=$1', [ids.user])).rows, [
+		{ kind: 'product', query: 'historical desk', filters: null },
+	])
 	const result = spawnSync('pnpm', ['exec', 'prisma', 'migrate', 'diff', '--exit-code', '--from-config-datasource', '--to-schema', 'prisma/schema.prisma'], {
 		env: { ...process.env, DATABASE_URL: databaseUrl.toString() },
 		stdio: 'inherit',

@@ -360,8 +360,8 @@ export const PublicVendorPageSchema = z.object({
 
 export type PublicVendorPage = z.infer<typeof PublicVendorPageSchema>
 
-const ListingKindSchema = z.enum(['product', 'service'])
-const ListingCategorySchema = z.enum(['goods', 'home', 'fashion', 'beauty', 'appointment', 'education', 'repair'])
+export const ListingKindSchema = z.enum(['product', 'service'])
+export const ListingCategorySchema = z.enum(['goods', 'home', 'fashion', 'beauty', 'appointment', 'education', 'repair'])
 
 const ListingDraftObjectSchema = z.object({
 	kind: ListingKindSchema,
@@ -614,7 +614,7 @@ export const MediaReviewQueueSchema = z.object({
 	items: z.array(
 		z.object({
 			id: z.string().uuid(),
-			kind: z.enum(['short_video', 'listing_image', 'review_image']),
+			kind: z.enum(['short_video', 'listing_image', 'review_image', 'inquiry_image']),
 			listingId: z.string().uuid(),
 			listingTitle: z.string(),
 			vendorName: z.string().nullable(),
@@ -657,7 +657,7 @@ export const MediaReviewResultSchema = z.object({
 
 export const MediaPreviewSchema = z.object({
 	mediaId: z.string().uuid(),
-	kind: z.enum(['short_video', 'listing_image', 'review_image']),
+	kind: z.enum(['short_video', 'listing_image', 'review_image', 'inquiry_image']),
 	videoUrl: z.string().url().nullable(),
 	posterUrl: z.string().url().nullable(),
 	imageUrl: z.string().url().nullable(),

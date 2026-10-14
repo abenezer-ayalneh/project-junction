@@ -4712,6 +4712,140 @@ exports[`OpenAPI v1 contract publishes a stable, persistence-free public contrac
         ],
         "type": "object",
       },
+      "ContentDecision": {
+        "oneOf": [
+          {
+            "additionalProperties": false,
+            "properties": {
+              "action": {
+                "enum": [
+                  "moderate",
+                ],
+                "type": "string",
+              },
+              "decision": {
+                "enum": [
+                  "publish",
+                  "hide",
+                  "reject",
+                ],
+                "type": "string",
+              },
+              "expectedVersion": {
+                "exclusiveMinimum": true,
+                "maximum": 9007199254740991,
+                "minimum": 0,
+                "type": "integer",
+              },
+              "reason": {
+                "maxLength": 4000,
+                "minLength": 10,
+                "type": "string",
+              },
+            },
+            "required": [
+              "action",
+              "expectedVersion",
+              "decision",
+              "reason",
+            ],
+            "type": "object",
+          },
+          {
+            "additionalProperties": false,
+            "properties": {
+              "action": {
+                "enum": [
+                  "report",
+                ],
+                "type": "string",
+              },
+              "expectedVersion": {
+                "exclusiveMinimum": true,
+                "maximum": 9007199254740991,
+                "minimum": 0,
+                "type": "integer",
+              },
+              "reason": {
+                "maxLength": 4000,
+                "minLength": 10,
+                "type": "string",
+              },
+            },
+            "required": [
+              "action",
+              "expectedVersion",
+              "reason",
+            ],
+            "type": "object",
+          },
+          {
+            "additionalProperties": false,
+            "properties": {
+              "action": {
+                "enum": [
+                  "appeal",
+                ],
+                "type": "string",
+              },
+              "expectedVersion": {
+                "exclusiveMinimum": true,
+                "maximum": 9007199254740991,
+                "minimum": 0,
+                "type": "integer",
+              },
+              "reason": {
+                "maxLength": 4000,
+                "minLength": 10,
+                "type": "string",
+              },
+            },
+            "required": [
+              "action",
+              "expectedVersion",
+              "reason",
+            ],
+            "type": "object",
+          },
+          {
+            "additionalProperties": false,
+            "properties": {
+              "action": {
+                "enum": [
+                  "resolve_appeal",
+                ],
+                "type": "string",
+              },
+              "decision": {
+                "enum": [
+                  "publish",
+                  "hide",
+                  "reject",
+                ],
+                "type": "string",
+              },
+              "expectedVersion": {
+                "exclusiveMinimum": true,
+                "maximum": 9007199254740991,
+                "minimum": 0,
+                "type": "integer",
+              },
+              "reason": {
+                "maxLength": 4000,
+                "minLength": 10,
+                "type": "string",
+              },
+            },
+            "required": [
+              "action",
+              "expectedVersion",
+              "decision",
+              "reason",
+            ],
+            "type": "object",
+          },
+        ],
+      },
       "CouponResolveCommand": {
         "additionalProperties": false,
         "properties": {
@@ -12010,6 +12144,686 @@ exports[`OpenAPI v1 contract publishes a stable, persistence-free public contrac
         ],
         "type": "object",
       },
+      "InquiryCommand": {
+        "oneOf": [
+          {
+            "additionalProperties": false,
+            "properties": {
+              "action": {
+                "enum": [
+                  "message",
+                ],
+                "type": "string",
+              },
+              "expectedVersion": {
+                "exclusiveMinimum": true,
+                "maximum": 9007199254740991,
+                "minimum": 0,
+                "type": "integer",
+              },
+              "mediaIds": {
+                "default": [],
+                "items": {
+                  "format": "uuid",
+                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+                  "type": "string",
+                },
+                "maxItems": 5,
+                "type": "array",
+              },
+              "text": {
+                "maxLength": 4000,
+                "minLength": 10,
+                "type": "string",
+              },
+            },
+            "required": [
+              "action",
+              "expectedVersion",
+              "text",
+              "mediaIds",
+            ],
+            "type": "object",
+          },
+          {
+            "additionalProperties": false,
+            "properties": {
+              "action": {
+                "enum": [
+                  "block",
+                ],
+                "type": "string",
+              },
+              "blocked": {
+                "type": "boolean",
+              },
+              "expectedVersion": {
+                "exclusiveMinimum": true,
+                "maximum": 9007199254740991,
+                "minimum": 0,
+                "type": "integer",
+              },
+              "reason": {
+                "maxLength": 4000,
+                "minLength": 10,
+                "type": "string",
+              },
+            },
+            "required": [
+              "action",
+              "expectedVersion",
+              "blocked",
+              "reason",
+            ],
+            "type": "object",
+          },
+          {
+            "additionalProperties": false,
+            "properties": {
+              "action": {
+                "enum": [
+                  "report",
+                ],
+                "type": "string",
+              },
+              "expectedVersion": {
+                "exclusiveMinimum": true,
+                "maximum": 9007199254740991,
+                "minimum": 0,
+                "type": "integer",
+              },
+              "reason": {
+                "maxLength": 4000,
+                "minLength": 10,
+                "type": "string",
+              },
+            },
+            "required": [
+              "action",
+              "expectedVersion",
+              "reason",
+            ],
+            "type": "object",
+          },
+          {
+            "additionalProperties": false,
+            "properties": {
+              "action": {
+                "enum": [
+                  "moderate",
+                ],
+                "type": "string",
+              },
+              "expectedVersion": {
+                "exclusiveMinimum": true,
+                "maximum": 9007199254740991,
+                "minimum": 0,
+                "type": "integer",
+              },
+              "reason": {
+                "maxLength": 4000,
+                "minLength": 10,
+                "type": "string",
+              },
+              "state": {
+                "enum": [
+                  "open",
+                  "restricted",
+                ],
+                "type": "string",
+              },
+            },
+            "required": [
+              "action",
+              "expectedVersion",
+              "state",
+              "reason",
+            ],
+            "type": "object",
+          },
+          {
+            "additionalProperties": false,
+            "properties": {
+              "action": {
+                "enum": [
+                  "appeal",
+                ],
+                "type": "string",
+              },
+              "expectedVersion": {
+                "exclusiveMinimum": true,
+                "maximum": 9007199254740991,
+                "minimum": 0,
+                "type": "integer",
+              },
+              "reason": {
+                "maxLength": 4000,
+                "minLength": 10,
+                "type": "string",
+              },
+            },
+            "required": [
+              "action",
+              "expectedVersion",
+              "reason",
+            ],
+            "type": "object",
+          },
+          {
+            "additionalProperties": false,
+            "properties": {
+              "action": {
+                "enum": [
+                  "resolve_appeal",
+                ],
+                "type": "string",
+              },
+              "expectedVersion": {
+                "exclusiveMinimum": true,
+                "maximum": 9007199254740991,
+                "minimum": 0,
+                "type": "integer",
+              },
+              "reason": {
+                "maxLength": 4000,
+                "minLength": 10,
+                "type": "string",
+              },
+              "state": {
+                "enum": [
+                  "open",
+                  "restricted",
+                ],
+                "type": "string",
+              },
+            },
+            "required": [
+              "action",
+              "expectedVersion",
+              "state",
+              "reason",
+            ],
+            "type": "object",
+          },
+        ],
+      },
+      "InquiryList": {
+        "additionalProperties": false,
+        "properties": {
+          "inquiries": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "appealState": {
+                  "enum": [
+                    "none",
+                    "open",
+                    "closed",
+                  ],
+                  "type": "string",
+                },
+                "customerBlocked": {
+                  "type": "boolean",
+                },
+                "events": {
+                  "items": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "action": {
+                        "type": "string",
+                      },
+                      "actorRole": {
+                        "enum": [
+                          "customer",
+                          "vendor",
+                          "trust",
+                        ],
+                        "type": "string",
+                      },
+                      "id": {
+                        "format": "uuid",
+                        "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+                        "type": "string",
+                      },
+                      "mediaIds": {
+                        "items": {
+                          "format": "uuid",
+                          "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+                          "type": "string",
+                        },
+                        "type": "array",
+                      },
+                      "occurredAt": {
+                        "format": "date-time",
+                        "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$",
+                        "type": "string",
+                      },
+                      "reason": {
+                        "nullable": true,
+                        "type": "string",
+                      },
+                      "text": {
+                        "nullable": true,
+                        "type": "string",
+                      },
+                      "version": {
+                        "exclusiveMinimum": true,
+                        "maximum": 9007199254740991,
+                        "minimum": 0,
+                        "type": "integer",
+                      },
+                    },
+                    "required": [
+                      "id",
+                      "version",
+                      "action",
+                      "actorRole",
+                      "text",
+                      "mediaIds",
+                      "reason",
+                      "occurredAt",
+                    ],
+                    "type": "object",
+                  },
+                  "type": "array",
+                },
+                "id": {
+                  "format": "uuid",
+                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+                  "type": "string",
+                },
+                "listingId": {
+                  "format": "uuid",
+                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+                  "type": "string",
+                },
+                "offeringSnapshot": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "kind": {
+                      "enum": [
+                        "product",
+                        "service",
+                      ],
+                      "type": "string",
+                    },
+                    "title": {
+                      "type": "string",
+                    },
+                    "version": {
+                      "exclusiveMinimum": true,
+                      "maximum": 9007199254740991,
+                      "minimum": 0,
+                      "type": "integer",
+                    },
+                  },
+                  "required": [
+                    "kind",
+                    "title",
+                    "version",
+                  ],
+                  "type": "object",
+                },
+                "state": {
+                  "enum": [
+                    "open",
+                    "restricted",
+                  ],
+                  "type": "string",
+                },
+                "vendorBlocked": {
+                  "type": "boolean",
+                },
+                "vendorId": {
+                  "format": "uuid",
+                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+                  "type": "string",
+                },
+                "version": {
+                  "exclusiveMinimum": true,
+                  "maximum": 9007199254740991,
+                  "minimum": 0,
+                  "type": "integer",
+                },
+              },
+              "required": [
+                "id",
+                "listingId",
+                "vendorId",
+                "offeringSnapshot",
+                "version",
+                "state",
+                "appealState",
+                "customerBlocked",
+                "vendorBlocked",
+                "events",
+              ],
+              "type": "object",
+            },
+            "type": "array",
+          },
+        },
+        "required": [
+          "inquiries",
+        ],
+        "type": "object",
+      },
+      "InquiryOpen": {
+        "additionalProperties": false,
+        "properties": {
+          "text": {
+            "maxLength": 4000,
+            "minLength": 10,
+            "type": "string",
+          },
+        },
+        "required": [
+          "text",
+        ],
+        "type": "object",
+      },
+      "InquiryRead": {
+        "additionalProperties": false,
+        "properties": {
+          "appealState": {
+            "enum": [
+              "none",
+              "open",
+              "closed",
+            ],
+            "type": "string",
+          },
+          "customerBlocked": {
+            "type": "boolean",
+          },
+          "events": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "action": {
+                  "type": "string",
+                },
+                "actorRole": {
+                  "enum": [
+                    "customer",
+                    "vendor",
+                    "trust",
+                  ],
+                  "type": "string",
+                },
+                "id": {
+                  "format": "uuid",
+                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+                  "type": "string",
+                },
+                "mediaIds": {
+                  "items": {
+                    "format": "uuid",
+                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+                    "type": "string",
+                  },
+                  "type": "array",
+                },
+                "occurredAt": {
+                  "format": "date-time",
+                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$",
+                  "type": "string",
+                },
+                "reason": {
+                  "nullable": true,
+                  "type": "string",
+                },
+                "text": {
+                  "nullable": true,
+                  "type": "string",
+                },
+                "version": {
+                  "exclusiveMinimum": true,
+                  "maximum": 9007199254740991,
+                  "minimum": 0,
+                  "type": "integer",
+                },
+              },
+              "required": [
+                "id",
+                "version",
+                "action",
+                "actorRole",
+                "text",
+                "mediaIds",
+                "reason",
+                "occurredAt",
+              ],
+              "type": "object",
+            },
+            "type": "array",
+          },
+          "id": {
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+            "type": "string",
+          },
+          "listingId": {
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+            "type": "string",
+          },
+          "offeringSnapshot": {
+            "additionalProperties": false,
+            "properties": {
+              "kind": {
+                "enum": [
+                  "product",
+                  "service",
+                ],
+                "type": "string",
+              },
+              "title": {
+                "type": "string",
+              },
+              "version": {
+                "exclusiveMinimum": true,
+                "maximum": 9007199254740991,
+                "minimum": 0,
+                "type": "integer",
+              },
+            },
+            "required": [
+              "kind",
+              "title",
+              "version",
+            ],
+            "type": "object",
+          },
+          "state": {
+            "enum": [
+              "open",
+              "restricted",
+            ],
+            "type": "string",
+          },
+          "vendorBlocked": {
+            "type": "boolean",
+          },
+          "vendorId": {
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+            "type": "string",
+          },
+          "version": {
+            "exclusiveMinimum": true,
+            "maximum": 9007199254740991,
+            "minimum": 0,
+            "type": "integer",
+          },
+        },
+        "required": [
+          "id",
+          "listingId",
+          "vendorId",
+          "offeringSnapshot",
+          "version",
+          "state",
+          "appealState",
+          "customerBlocked",
+          "vendorBlocked",
+          "events",
+        ],
+        "type": "object",
+      },
+      "InquiryResult": {
+        "additionalProperties": false,
+        "properties": {
+          "appealState": {
+            "enum": [
+              "none",
+              "open",
+              "closed",
+            ],
+            "type": "string",
+          },
+          "customerBlocked": {
+            "type": "boolean",
+          },
+          "events": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "action": {
+                  "type": "string",
+                },
+                "actorRole": {
+                  "enum": [
+                    "customer",
+                    "vendor",
+                    "trust",
+                  ],
+                  "type": "string",
+                },
+                "id": {
+                  "format": "uuid",
+                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+                  "type": "string",
+                },
+                "mediaIds": {
+                  "items": {
+                    "format": "uuid",
+                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+                    "type": "string",
+                  },
+                  "type": "array",
+                },
+                "occurredAt": {
+                  "format": "date-time",
+                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$",
+                  "type": "string",
+                },
+                "reason": {
+                  "nullable": true,
+                  "type": "string",
+                },
+                "text": {
+                  "nullable": true,
+                  "type": "string",
+                },
+                "version": {
+                  "exclusiveMinimum": true,
+                  "maximum": 9007199254740991,
+                  "minimum": 0,
+                  "type": "integer",
+                },
+              },
+              "required": [
+                "id",
+                "version",
+                "action",
+                "actorRole",
+                "text",
+                "mediaIds",
+                "reason",
+                "occurredAt",
+              ],
+              "type": "object",
+            },
+            "type": "array",
+          },
+          "id": {
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+            "type": "string",
+          },
+          "listingId": {
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+            "type": "string",
+          },
+          "offeringSnapshot": {
+            "additionalProperties": false,
+            "properties": {
+              "kind": {
+                "enum": [
+                  "product",
+                  "service",
+                ],
+                "type": "string",
+              },
+              "title": {
+                "type": "string",
+              },
+              "version": {
+                "exclusiveMinimum": true,
+                "maximum": 9007199254740991,
+                "minimum": 0,
+                "type": "integer",
+              },
+            },
+            "required": [
+              "kind",
+              "title",
+              "version",
+            ],
+            "type": "object",
+          },
+          "replayed": {
+            "type": "boolean",
+          },
+          "state": {
+            "enum": [
+              "open",
+              "restricted",
+            ],
+            "type": "string",
+          },
+          "vendorBlocked": {
+            "type": "boolean",
+          },
+          "vendorId": {
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+            "type": "string",
+          },
+          "version": {
+            "exclusiveMinimum": true,
+            "maximum": 9007199254740991,
+            "minimum": 0,
+            "type": "integer",
+          },
+        },
+        "required": [
+          "id",
+          "listingId",
+          "vendorId",
+          "offeringSnapshot",
+          "version",
+          "state",
+          "appealState",
+          "customerBlocked",
+          "vendorBlocked",
+          "events",
+          "replayed",
+        ],
+        "type": "object",
+      },
       "InventoryAvailability": {
         "additionalProperties": false,
         "properties": {
@@ -13131,6 +13945,7 @@ exports[`OpenAPI v1 contract publishes a stable, persistence-free public contrac
               "short_video",
               "listing_image",
               "review_image",
+              "inquiry_image",
             ],
             "type": "string",
           },
@@ -13310,6 +14125,7 @@ exports[`OpenAPI v1 contract publishes a stable, persistence-free public contrac
                     "short_video",
                     "listing_image",
                     "review_image",
+                    "inquiry_image",
                   ],
                   "type": "string",
                 },
@@ -31030,6 +31846,190 @@ exports[`OpenAPI v1 contract publishes a stable, persistence-free public contrac
         ],
         "type": "object",
       },
+      "SavedSearchCommand": {
+        "additionalProperties": false,
+        "properties": {
+          "filters": {
+            "additionalProperties": false,
+            "properties": {
+              "category": {
+                "enum": [
+                  "goods",
+                  "home",
+                  "fashion",
+                  "beauty",
+                  "appointment",
+                  "education",
+                  "repair",
+                ],
+                "type": "string",
+              },
+              "kind": {
+                "enum": [
+                  "product",
+                  "service",
+                ],
+                "type": "string",
+              },
+              "maxPriceCents": {
+                "exclusiveMinimum": true,
+                "maximum": 100000000,
+                "minimum": 0,
+                "type": "integer",
+              },
+              "minPriceCents": {
+                "exclusiveMinimum": true,
+                "maximum": 100000000,
+                "minimum": 0,
+                "type": "integer",
+              },
+              "q": {
+                "maxLength": 100,
+                "minLength": 1,
+                "type": "string",
+              },
+              "sort": {
+                "default": "newest",
+                "enum": [
+                  "newest",
+                  "price_asc",
+                  "price_desc",
+                ],
+                "type": "string",
+              },
+              "vendor": {
+                "maxLength": 120,
+                "minLength": 3,
+                "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+                "type": "string",
+              },
+            },
+            "required": [
+              "sort",
+            ],
+            "type": "object",
+          },
+        },
+        "required": [
+          "filters",
+        ],
+        "type": "object",
+      },
+      "SavedSearchList": {
+        "additionalProperties": false,
+        "properties": {
+          "searches": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "createdAt": {
+                  "format": "date-time",
+                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$",
+                  "type": "string",
+                },
+                "filters": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "category": {
+                      "enum": [
+                        "goods",
+                        "home",
+                        "fashion",
+                        "beauty",
+                        "appointment",
+                        "education",
+                        "repair",
+                      ],
+                      "type": "string",
+                    },
+                    "kind": {
+                      "enum": [
+                        "product",
+                        "service",
+                      ],
+                      "type": "string",
+                    },
+                    "maxPriceCents": {
+                      "exclusiveMinimum": true,
+                      "maximum": 100000000,
+                      "minimum": 0,
+                      "type": "integer",
+                    },
+                    "minPriceCents": {
+                      "exclusiveMinimum": true,
+                      "maximum": 100000000,
+                      "minimum": 0,
+                      "type": "integer",
+                    },
+                    "q": {
+                      "maxLength": 100,
+                      "minLength": 1,
+                      "type": "string",
+                    },
+                    "sort": {
+                      "default": "newest",
+                      "enum": [
+                        "newest",
+                        "price_asc",
+                        "price_desc",
+                      ],
+                      "type": "string",
+                    },
+                    "vendor": {
+                      "maxLength": 120,
+                      "minLength": 3,
+                      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+                      "type": "string",
+                    },
+                  },
+                  "required": [
+                    "sort",
+                  ],
+                  "type": "object",
+                },
+                "id": {
+                  "format": "uuid",
+                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+                  "type": "string",
+                },
+              },
+              "required": [
+                "id",
+                "filters",
+                "createdAt",
+              ],
+              "type": "object",
+            },
+            "type": "array",
+          },
+        },
+        "required": [
+          "searches",
+        ],
+        "type": "object",
+      },
+      "SavedSearchResult": {
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+            "type": "string",
+          },
+          "replayed": {
+            "type": "boolean",
+          },
+          "saved": {
+            "type": "boolean",
+          },
+        },
+        "required": [
+          "id",
+          "saved",
+          "replayed",
+        ],
+        "type": "object",
+      },
       "ServiceConfigurationCommand": {
         "additionalProperties": false,
         "properties": {
@@ -33787,6 +34787,458 @@ exports[`OpenAPI v1 contract publishes a stable, persistence-free public contrac
         ],
         "type": "object",
       },
+      "VendorUpdateCommandResult": {
+        "anyOf": [
+          {
+            "additionalProperties": false,
+            "properties": {
+              "appealState": {
+                "enum": [
+                  "none",
+                  "open",
+                  "closed",
+                ],
+                "type": "string",
+              },
+              "createdAt": {
+                "format": "date-time",
+                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$",
+                "type": "string",
+              },
+              "events": {
+                "items": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "action": {
+                      "type": "string",
+                    },
+                    "actorRole": {
+                      "enum": [
+                        "customer",
+                        "vendor",
+                        "trust",
+                      ],
+                      "type": "string",
+                    },
+                    "id": {
+                      "format": "uuid",
+                      "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+                      "type": "string",
+                    },
+                    "occurredAt": {
+                      "format": "date-time",
+                      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$",
+                      "type": "string",
+                    },
+                    "reason": {
+                      "maxLength": 4000,
+                      "minLength": 10,
+                      "type": "string",
+                    },
+                    "version": {
+                      "exclusiveMinimum": true,
+                      "maximum": 9007199254740991,
+                      "minimum": 0,
+                      "type": "integer",
+                    },
+                  },
+                  "required": [
+                    "id",
+                    "version",
+                    "action",
+                    "actorRole",
+                    "reason",
+                    "occurredAt",
+                  ],
+                  "type": "object",
+                },
+                "type": "array",
+              },
+              "id": {
+                "format": "uuid",
+                "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+                "type": "string",
+              },
+              "listingId": {
+                "format": "uuid",
+                "nullable": true,
+                "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+                "type": "string",
+              },
+              "replayed": {
+                "type": "boolean",
+              },
+              "state": {
+                "enum": [
+                  "pending",
+                  "published",
+                  "hidden",
+                  "rejected",
+                ],
+                "type": "string",
+              },
+              "text": {
+                "maxLength": 4000,
+                "minLength": 10,
+                "type": "string",
+              },
+              "vendorId": {
+                "format": "uuid",
+                "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+                "type": "string",
+              },
+              "version": {
+                "exclusiveMinimum": true,
+                "maximum": 9007199254740991,
+                "minimum": 0,
+                "type": "integer",
+              },
+            },
+            "required": [
+              "id",
+              "vendorId",
+              "listingId",
+              "text",
+              "createdAt",
+              "version",
+              "state",
+              "appealState",
+              "events",
+              "replayed",
+            ],
+            "type": "object",
+          },
+          {
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "format": "uuid",
+                "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+                "type": "string",
+              },
+              "replayed": {
+                "type": "boolean",
+              },
+              "version": {
+                "exclusiveMinimum": true,
+                "maximum": 9007199254740991,
+                "minimum": 0,
+                "type": "integer",
+              },
+            },
+            "required": [
+              "id",
+              "version",
+              "replayed",
+            ],
+            "type": "object",
+          },
+        ],
+      },
+      "VendorUpdateList": {
+        "additionalProperties": false,
+        "properties": {
+          "updates": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "createdAt": {
+                  "format": "date-time",
+                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$",
+                  "type": "string",
+                },
+                "id": {
+                  "format": "uuid",
+                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+                  "type": "string",
+                },
+                "listingId": {
+                  "format": "uuid",
+                  "nullable": true,
+                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+                  "type": "string",
+                },
+                "text": {
+                  "maxLength": 4000,
+                  "minLength": 10,
+                  "type": "string",
+                },
+                "vendorId": {
+                  "format": "uuid",
+                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+                  "type": "string",
+                },
+              },
+              "required": [
+                "id",
+                "vendorId",
+                "listingId",
+                "text",
+                "createdAt",
+              ],
+              "type": "object",
+            },
+            "type": "array",
+          },
+        },
+        "required": [
+          "updates",
+        ],
+        "type": "object",
+      },
+      "VendorUpdateRead": {
+        "additionalProperties": false,
+        "properties": {
+          "appealState": {
+            "enum": [
+              "none",
+              "open",
+              "closed",
+            ],
+            "type": "string",
+          },
+          "createdAt": {
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$",
+            "type": "string",
+          },
+          "events": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "action": {
+                  "type": "string",
+                },
+                "actorRole": {
+                  "enum": [
+                    "customer",
+                    "vendor",
+                    "trust",
+                  ],
+                  "type": "string",
+                },
+                "id": {
+                  "format": "uuid",
+                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+                  "type": "string",
+                },
+                "occurredAt": {
+                  "format": "date-time",
+                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$",
+                  "type": "string",
+                },
+                "reason": {
+                  "maxLength": 4000,
+                  "minLength": 10,
+                  "type": "string",
+                },
+                "version": {
+                  "exclusiveMinimum": true,
+                  "maximum": 9007199254740991,
+                  "minimum": 0,
+                  "type": "integer",
+                },
+              },
+              "required": [
+                "id",
+                "version",
+                "action",
+                "actorRole",
+                "reason",
+                "occurredAt",
+              ],
+              "type": "object",
+            },
+            "type": "array",
+          },
+          "id": {
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+            "type": "string",
+          },
+          "listingId": {
+            "format": "uuid",
+            "nullable": true,
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+            "type": "string",
+          },
+          "state": {
+            "enum": [
+              "pending",
+              "published",
+              "hidden",
+              "rejected",
+            ],
+            "type": "string",
+          },
+          "text": {
+            "maxLength": 4000,
+            "minLength": 10,
+            "type": "string",
+          },
+          "vendorId": {
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+            "type": "string",
+          },
+          "version": {
+            "exclusiveMinimum": true,
+            "maximum": 9007199254740991,
+            "minimum": 0,
+            "type": "integer",
+          },
+        },
+        "required": [
+          "id",
+          "vendorId",
+          "listingId",
+          "text",
+          "createdAt",
+          "version",
+          "state",
+          "appealState",
+          "events",
+        ],
+        "type": "object",
+      },
+      "VendorUpdateResult": {
+        "additionalProperties": false,
+        "properties": {
+          "appealState": {
+            "enum": [
+              "none",
+              "open",
+              "closed",
+            ],
+            "type": "string",
+          },
+          "createdAt": {
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$",
+            "type": "string",
+          },
+          "events": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "action": {
+                  "type": "string",
+                },
+                "actorRole": {
+                  "enum": [
+                    "customer",
+                    "vendor",
+                    "trust",
+                  ],
+                  "type": "string",
+                },
+                "id": {
+                  "format": "uuid",
+                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+                  "type": "string",
+                },
+                "occurredAt": {
+                  "format": "date-time",
+                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$",
+                  "type": "string",
+                },
+                "reason": {
+                  "maxLength": 4000,
+                  "minLength": 10,
+                  "type": "string",
+                },
+                "version": {
+                  "exclusiveMinimum": true,
+                  "maximum": 9007199254740991,
+                  "minimum": 0,
+                  "type": "integer",
+                },
+              },
+              "required": [
+                "id",
+                "version",
+                "action",
+                "actorRole",
+                "reason",
+                "occurredAt",
+              ],
+              "type": "object",
+            },
+            "type": "array",
+          },
+          "id": {
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+            "type": "string",
+          },
+          "listingId": {
+            "format": "uuid",
+            "nullable": true,
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+            "type": "string",
+          },
+          "replayed": {
+            "type": "boolean",
+          },
+          "state": {
+            "enum": [
+              "pending",
+              "published",
+              "hidden",
+              "rejected",
+            ],
+            "type": "string",
+          },
+          "text": {
+            "maxLength": 4000,
+            "minLength": 10,
+            "type": "string",
+          },
+          "vendorId": {
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+            "type": "string",
+          },
+          "version": {
+            "exclusiveMinimum": true,
+            "maximum": 9007199254740991,
+            "minimum": 0,
+            "type": "integer",
+          },
+        },
+        "required": [
+          "id",
+          "vendorId",
+          "listingId",
+          "text",
+          "createdAt",
+          "version",
+          "state",
+          "appealState",
+          "events",
+          "replayed",
+        ],
+        "type": "object",
+      },
+      "VendorUpdateSubmit": {
+        "additionalProperties": false,
+        "properties": {
+          "listingId": {
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+            "type": "string",
+          },
+          "text": {
+            "maxLength": 4000,
+            "minLength": 10,
+            "type": "string",
+          },
+        },
+        "required": [
+          "text",
+        ],
+        "type": "object",
+      },
     },
     "securitySchemes": {
       "junction-auth-cookie": {
@@ -35677,6 +37129,27 @@ exports[`OpenAPI v1 contract publishes a stable, persistence-free public contrac
         ],
       },
     },
+    "/v1/customer/followed-updates": {
+      "get": {
+        "operationId": "AppController_listFollowedVendorUpdates",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VendorUpdateList",
+                },
+              },
+            },
+            "description": "",
+          },
+        },
+        "tags": [
+          "foundation",
+        ],
+      },
+    },
     "/v1/customer/goods/fulfillments/{fulfillmentId}/acknowledgements": {
       "post": {
         "operationId": "AppController_acknowledgeGoodsPickup",
@@ -36430,6 +37903,86 @@ exports[`OpenAPI v1 contract publishes a stable, persistence-free public contrac
         ],
       },
     },
+    "/v1/customer/saved-searches": {
+      "get": {
+        "operationId": "AppController_listSavedSearches",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SavedSearchList",
+                },
+              },
+            },
+            "description": "",
+          },
+        },
+        "tags": [
+          "foundation",
+        ],
+      },
+      "post": {
+        "operationId": "AppController_createSavedSearch",
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SavedSearchCommand",
+              },
+            },
+          },
+          "required": true,
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SavedSearchResult",
+                },
+              },
+            },
+            "description": "",
+          },
+        },
+        "tags": [
+          "foundation",
+        ],
+      },
+    },
+    "/v1/customer/saved-searches/{searchId}/remove": {
+      "post": {
+        "operationId": "AppController_removeSavedSearch",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "searchId",
+            "required": true,
+            "schema": {
+              "type": "string",
+            },
+          },
+        ],
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SavedSearchResult",
+                },
+              },
+            },
+            "description": "",
+          },
+        },
+        "tags": [
+          "foundation",
+        ],
+      },
+    },
     "/v1/discovery/preference": {
       "post": {
         "operationId": "AppController_setDiscoveryPreference",
@@ -36656,6 +38209,155 @@ exports[`OpenAPI v1 contract publishes a stable, persistence-free public contrac
           },
         ],
         "summary": "Read the authoritative Didit age-verification state for the authenticated account.",
+        "tags": [
+          "foundation",
+        ],
+      },
+    },
+    "/v1/inquiries/media/{mediaId}/complete": {
+      "post": {
+        "operationId": "AppController_completeInquiryImageUpload",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "mediaId",
+            "required": true,
+            "schema": {
+              "type": "string",
+            },
+          },
+        ],
+        "responses": {
+          "201": {
+            "description": "",
+          },
+        },
+        "tags": [
+          "foundation",
+        ],
+      },
+    },
+    "/v1/inquiries/media/{mediaId}/image": {
+      "get": {
+        "operationId": "AppController_readInquiryImage",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "mediaId",
+            "required": true,
+            "schema": {
+              "type": "string",
+            },
+          },
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+          },
+        },
+        "tags": [
+          "foundation",
+        ],
+      },
+    },
+    "/v1/inquiries/{inquiryId}": {
+      "get": {
+        "operationId": "AppController_readInquiry",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "inquiryId",
+            "required": true,
+            "schema": {
+              "type": "string",
+            },
+          },
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InquiryRead",
+                },
+              },
+            },
+            "description": "",
+          },
+        },
+        "tags": [
+          "foundation",
+        ],
+      },
+    },
+    "/v1/inquiries/{inquiryId}/commands": {
+      "post": {
+        "operationId": "AppController_inquiryCommand",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "inquiryId",
+            "required": true,
+            "schema": {
+              "type": "string",
+            },
+          },
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/InquiryCommand",
+              },
+            },
+          },
+          "required": true,
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InquiryResult",
+                },
+              },
+            },
+            "description": "",
+          },
+        },
+        "tags": [
+          "foundation",
+        ],
+      },
+    },
+    "/v1/inquiries/{inquiryId}/image-upload-intents": {
+      "post": {
+        "operationId": "AppController_createInquiryImageUploadIntent",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "inquiryId",
+            "required": true,
+            "schema": {
+              "type": "string",
+            },
+          },
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ImageUploadIntentCommand",
+              },
+            },
+          },
+          "required": true,
+        },
+        "responses": {
+          "201": {
+            "description": "",
+          },
+        },
         "tags": [
           "foundation",
         ],
@@ -36902,6 +38604,74 @@ exports[`OpenAPI v1 contract publishes a stable, persistence-free public contrac
           },
         ],
         "summary": "Create a scoped signed PUT grant for a Listing image held in private quarantine.",
+        "tags": [
+          "foundation",
+        ],
+      },
+    },
+    "/v1/listings/{listingId}/inquiries": {
+      "get": {
+        "operationId": "AppController_listOfferingInquiries",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "listingId",
+            "required": true,
+            "schema": {
+              "type": "string",
+            },
+          },
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InquiryList",
+                },
+              },
+            },
+            "description": "",
+          },
+        },
+        "tags": [
+          "foundation",
+        ],
+      },
+      "post": {
+        "operationId": "AppController_openInquiry",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "listingId",
+            "required": true,
+            "schema": {
+              "type": "string",
+            },
+          },
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/InquiryOpen",
+              },
+            },
+          },
+          "required": true,
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InquiryResult",
+                },
+              },
+            },
+            "description": "",
+          },
+        },
         "tags": [
           "foundation",
         ],
@@ -38878,6 +40648,29 @@ exports[`OpenAPI v1 contract publishes a stable, persistence-free public contrac
         ],
       },
     },
+    "/v1/trust/listings/{listingId}/inquiry-media": {
+      "get": {
+        "operationId": "AppController_readInquiryMediaQueue",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "listingId",
+            "required": true,
+            "schema": {
+              "type": "string",
+            },
+          },
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+          },
+        },
+        "tags": [
+          "foundation",
+        ],
+      },
+    },
     "/v1/trust/review-media": {
       "get": {
         "operationId": "AppController_readReviewMediaQueue",
@@ -39123,6 +40916,76 @@ exports[`OpenAPI v1 contract publishes a stable, persistence-free public contrac
           },
         ],
         "summary": "Update the active Vendor structured storefront before or after approval.",
+        "tags": [
+          "foundation",
+        ],
+      },
+    },
+    "/v1/vendor-updates/{updateId}": {
+      "get": {
+        "operationId": "AppController_readVendorUpdate",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "updateId",
+            "required": true,
+            "schema": {
+              "type": "string",
+            },
+          },
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VendorUpdateRead",
+                },
+              },
+            },
+            "description": "",
+          },
+        },
+        "tags": [
+          "foundation",
+        ],
+      },
+    },
+    "/v1/vendor-updates/{updateId}/commands": {
+      "post": {
+        "operationId": "AppController_vendorUpdateCommand",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "updateId",
+            "required": true,
+            "schema": {
+              "type": "string",
+            },
+          },
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ContentDecision",
+              },
+            },
+          },
+          "required": true,
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VendorUpdateCommandResult",
+                },
+              },
+            },
+            "description": "",
+          },
+        },
         "tags": [
           "foundation",
         ],
@@ -40736,6 +42599,97 @@ exports[`OpenAPI v1 contract publishes a stable, persistence-free public contrac
                 },
               },
             },
+            "description": "",
+          },
+        },
+        "tags": [
+          "foundation",
+        ],
+      },
+    },
+    "/v1/vendors/{vendorId}/updates": {
+      "get": {
+        "operationId": "AppController_listPublicVendorUpdates",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "vendorId",
+            "required": true,
+            "schema": {
+              "type": "string",
+            },
+          },
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VendorUpdateList",
+                },
+              },
+            },
+            "description": "",
+          },
+        },
+        "tags": [
+          "foundation",
+        ],
+      },
+      "post": {
+        "operationId": "AppController_submitVendorUpdate",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "vendorId",
+            "required": true,
+            "schema": {
+              "type": "string",
+            },
+          },
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/VendorUpdateSubmit",
+              },
+            },
+          },
+          "required": true,
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VendorUpdateResult",
+                },
+              },
+            },
+            "description": "",
+          },
+        },
+        "tags": [
+          "foundation",
+        ],
+      },
+    },
+    "/v1/vendors/{vendorId}/updates/private": {
+      "get": {
+        "operationId": "AppController_listPrivateVendorUpdates",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "vendorId",
+            "required": true,
+            "schema": {
+              "type": "string",
+            },
+          },
+        ],
+        "responses": {
+          "200": {
             "description": "",
           },
         },
