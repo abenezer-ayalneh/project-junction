@@ -86,6 +86,7 @@ import { CaseReservations } from './case-reservations.js'
 import { CATALOG_CSV_HEADER, decodeCatalogCsvText, encodeCatalogCsvField, parseCatalogCsv } from './catalog-csv.js'
 import { CheckoutFinanceConfiguration } from './checkout-finance-config.js'
 import { CheckoutPricing } from './checkout-pricing.js'
+import { DataRights } from './data-rights.js'
 import { DiditSandboxAdapter } from './didit.js'
 import { ComponentEarnings, refreshEarnings } from './earnings.js'
 import { engagementLock } from './engagement-authority.js'
@@ -168,6 +169,7 @@ function hasRequiredIdentity(user: { adultVerificationState: string; verifiedAt:
 /** Prisma owns CRUD; parameterized SQL below is restricted to concurrency locks/claims. */
 export class PostgresFoundation {
 	readonly db: PrismaClient
+	private readonly rights: DataRights
 	private readonly bookingAttendance: BookingAttendance
 	private readonly bookingMeetings: BookingMeetings
 	private readonly bookingChanges: BookingChanges
@@ -360,6 +362,7 @@ export class PostgresFoundation {
 		this.vendorUpdates = new VendorUpdates(caseDeps)
 		this.analytics = new FirstPartyAnalytics(caseDeps)
 		this.notifications = new Notifications(caseDeps)
+		this.rights = new DataRights(caseDeps, url)
 		this.inquiries = new OfferingInquiries(caseDeps)
 		this.engagement = new SavedEngagement(caseDeps)
 		this.reviews = new VerifiedReviews(caseDeps)
@@ -513,6 +516,9 @@ export class PostgresFoundation {
 					})
 				return
 			}
+			await tx.$queryRaw`SELECT id FROM users WHERE id=${input.userId}::uuid FOR UPDATE`
+			const priorIdentity = await tx.user.findUnique({ where: { id: input.userId } })
+			if (priorIdentity?.closedAt) throw new AccessDeniedError()
 			const user = await tx.user.upsert({
 				where: { id: input.userId },
 				create: { id: input.userId, email: input.email, adultVerificationState: 'unverified' },
@@ -2981,6 +2987,25 @@ export class PostgresFoundation {
 		return PublicListingPageSchema.parse({ items, nextCursor: documents.length > query.limit ? (items.at(-1)?.id ?? null) : null, total })
 	}
 
+	rightsHold(s: string | undefined, k: string | undefined, input: unknown) {
+		return this.rights.hold(s, k, input)
+	}
+	rightsHistory(s: string | undefined) {
+		return this.rights.history(s)
+	}
+	rightsRequest(s: string | undefined, k: string | undefined, input: unknown) {
+		return this.rights.request(s, k, input)
+	}
+	rightsCommand(s: string | undefined, id: string, input: unknown) {
+		return this.rights.command(s, id, input)
+	}
+	rightsDownload(s: string | undefined, id: string) {
+		return this.rights.download(s, id)
+	}
+	processRights(options: { fixtureDeletion?: boolean } = {}) {
+		return this.rights.process(options)
+	}
+
 	notificationPreference(s: string | undefined, input?: unknown) {
 		return this.notifications.preference(s, input)
 	}
@@ -3648,7 +3673,7 @@ export class PostgresFoundation {
 		this.requireResourceId(sessionId)
 		const session = await tx.session.findUnique({ where: { id: sessionId }, include: { user: true } })
 		if (!session || session.revokedAt || session.expiresAt <= new Date() || !session.user) throw new AccessDeniedError()
-		if (!hasRequiredIdentity(session.user)) throw new AccessDeniedError()
+		if (session.user.closedAt || !hasRequiredIdentity(session.user)) throw new AccessDeniedError()
 		await this.workspaceLock(tx, session.workspaceId)
 		// Lock identity/session/membership rows so revocation cannot race an accepted write.
 		await tx.$queryRaw`SELECT id FROM "sessions" WHERE id = ${session.id}::uuid FOR UPDATE`
@@ -3673,7 +3698,7 @@ export class PostgresFoundation {
 		}
 		await tx.$queryRaw`SELECT id FROM "users" WHERE id = ${session.user.id}::uuid FOR SHARE`
 		const user = await tx.user.findUniqueOrThrow({ where: { id: session.user.id } })
-		if (!hasRequiredIdentity(user)) throw new AccessDeniedError()
+		if (user.closedAt || !hasRequiredIdentity(user)) throw new AccessDeniedError()
 		let memberships: AccessContext['memberships'] = []
 		if (session.activeVendorId) {
 			await tx.$queryRaw`SELECT id FROM "vendor_memberships" WHERE "user_id" = ${session.user.id}::uuid AND "vendor_id" = ${session.activeVendorId}::uuid FOR SHARE`

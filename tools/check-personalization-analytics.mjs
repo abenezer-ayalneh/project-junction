@@ -22,6 +22,7 @@ export async function checkAnalytics({ repository, identity, request, owner, ven
 	assert.ok(summary.body.metrics.some((m) => m.kind === 'booking_confirmed' && m.count >= 1))
 	assert.ok(summary.body.metrics.some((m) => m.kind === 'goods_held' && m.count >= 1))
 	assert.ok(summary.body.metrics.some((m) => m.kind === 'booking_held' && m.count >= 1))
+	assert.ok(summary.body.metrics.some((m) => m.kind === 'booking_quoted' && m.count >= 1))
 	assert.ok(!JSON.stringify(summary.body).includes(customer.user.id))
 	assert.equal((await request(stranger, `/vendors/${vendor.id}/analytics`)).status, 403)
 	assert.equal((await request(customer, `/vendors/${vendor.id}/analytics`)).status, 403)

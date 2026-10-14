@@ -369,6 +369,21 @@ export class FoundationService {
 	platformAnalytics(s: string | undefined, query: unknown) {
 		return this.durable.platformAnalytics(s, query)
 	}
+	rightsHold(s: string | undefined, k: string | undefined, input: unknown) {
+		return this.durable.rightsHold(s, k, input)
+	}
+	rightsHistory(s: string | undefined) {
+		return this.durable.rightsHistory(s)
+	}
+	rightsRequest(s: string | undefined, k: string | undefined, input: unknown) {
+		return this.durable.rightsRequest(s, k, input)
+	}
+	rightsCommand(s: string | undefined, id: string, input: unknown) {
+		return this.durable.rightsCommand(s, id, input)
+	}
+	rightsDownload(s: string | undefined, id: string) {
+		return this.durable.rightsDownload(s, id)
+	}
 	notificationPreference(s: string | undefined, input?: unknown) {
 		return this.durable.notificationPreference(s, input)
 	}

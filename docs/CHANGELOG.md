@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Added P05-C08 local scoped account data-rights controls, export/hold APIs, privacy UI and a field/store evidence map; governing retention adoption and real-account erasure remain gated.
+
 - Incorporated the marketplace redesign into Phase 01 as an explicit discovery follow-up with sequenced data/UI delivery, later-phase boundaries, and separate future local acceptance evidence.
 - Added the research-backed Marketplace UI/UX specification using the dated Amazon, Temu, and eBay website benchmarks, with explicit evidence limitations.
 - Recorded equal Product/Service prominence and category-led merchandising while retaining the existing neutral design grammar; connected page specifications, capability gaps, phase requirements, and future local acceptance scenarios.

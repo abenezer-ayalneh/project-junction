@@ -8,6 +8,9 @@ datasource db {
 }
 
 model User {
+ rightsRequests RightsRequest[]
+ privacyHolds PrivacyHold[]
+ closedAt DateTime? @map("closed_at") @db.Timestamptz(6)
  notificationPreferences NotificationPreference[]
  notifications Notification[]
  vendorUpdates VendorUpdate[]
@@ -47,6 +50,8 @@ model User {
 }
 
 model Workspace {
+ privacyHolds PrivacyHold[]
+ rightsRequests RightsRequest[]
  notificationPreferences NotificationPreference[]
  notifications Notification[]
  inquiries OfferingInquiry[]
@@ -1887,14 +1892,62 @@ model AnalyticsProjection {
  @@map("analytics_projections")
 }
 model AnalyticsEvent {
- factKey String @unique(map:"analytics_fact_key") @map("fact_key")
+ factKey String @id @map("fact_key")
  eventId String @map("event_id") @db.Uuid
  vendorId String @map("vendor_id") @db.Uuid
  source OutboxEvent @relation(fields:[eventId],references:[eventId],onDelete:NoAction,onUpdate:NoAction)
  vendor Vendor @relation(fields:[vendorId],references:[id],onDelete:NoAction,onUpdate:NoAction)
  kind String
  day DateTime @db.Date
- @@id([eventId,vendorId,kind])
+ @@index([eventId,vendorId,kind],map:"analytics_source_fact")
  @@index([vendorId,day],map:"analytics_vendor_day")
  @@map("analytics_events")
+}
+
+model RightsRequest {
+ user User @relation(fields:[userId],references:[id],onDelete:NoAction,onUpdate:NoAction)
+ workspace Workspace @relation(fields:[workspaceId],references:[id],onDelete:NoAction,onUpdate:NoAction)
+ id String @id @default(dbgenerated("uuidv7()")) @db.Uuid
+ userId String @map("user_id") @db.Uuid
+ workspaceId String @map("workspace_id") @db.Uuid
+ kind String
+ reason String
+ state String @default("pending")
+ version Int @default(1)
+ blockers String[] @default([])
+ evidence Json
+ artifact Json?
+ expiresAt DateTime? @map("expires_at") @db.Timestamptz(6)
+ createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+ events RightsEvent[]
+ @@index([state,createdAt])
+ @@index([userId,workspaceId,createdAt])
+ @@map("rights_requests")
+}
+model RightsEvent {
+ id String @id @default(dbgenerated("uuidv7()")) @db.Uuid
+ requestId String @map("request_id") @db.Uuid
+ request RightsRequest @relation(fields:[requestId],references:[id],onDelete:NoAction,onUpdate:NoAction)
+ version Int
+ action String
+ evidence Json
+ occurredAt DateTime @default(now()) @map("occurred_at") @db.Timestamptz(6)
+ @@unique([requestId,version])
+ @@map("rights_events")
+}
+model PrivacyHold {
+ reference String
+ nextReviewAt DateTime @map("next_review_at") @db.Timestamptz(6)
+ recordClasses String[] @map("record_classes")
+ workspaceId String @map("workspace_id") @db.Uuid
+ workspace Workspace @relation(fields:[workspaceId],references:[id],onDelete:NoAction,onUpdate:NoAction)
+ user User @relation(fields:[userId],references:[id],onDelete:NoAction,onUpdate:NoAction)
+ id String @id @default(dbgenerated("uuidv7()")) @db.Uuid
+ userId String @map("user_id") @db.Uuid
+ purpose String
+ authority String
+ createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+ releasedAt DateTime? @map("released_at") @db.Timestamptz(6)
+ @@index([userId,releasedAt])
+ @@map("privacy_holds")
 }

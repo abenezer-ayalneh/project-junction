@@ -52,22 +52,21 @@ export class FirstPartyAnalytics {
 				include: { goodsProjection: true, stockLines: true, bookingIntents: { include: { bookingProjection: true } } },
 			})
 			if (h) {
-				for (const l of h.stockLines) add(l.vendorId, 'goods_held', h.goodsProjection ? `HoldCreated:${h.goodsProjection.id}:1` : undefined)
-				for (const b of h.bookingIntents)
-					add(b.vendorId, 'booking_held', b.bookingProjection ? `BookingHoldCreated:${b.bookingProjection.id}:1` : undefined)
+				for (const l of h.stockLines) add(l.vendorId, 'goods_held', `MixedGoodsHold:${h.id}:1`)
+				for (const b of h.bookingIntents) add(b.vendorId, 'booking_held', `MixedBookingIntent:${b.id}:1`)
 			}
 		} else if (e.type === 'MixedPurchaseCommitted') {
 			const p = await tx.mixedPurchase.findUnique({ where: { id: e.aggregateId }, include: { goods: { include: { orders: true } } } })
 			if (p?.goods) for (const o of p.goods.orders) add(o.vendorId, 'goods_purchased', `GoodsPurchaseCommitted:${p.goods.id}:1`)
 		} else if (e.type === 'BookingHoldCreated') {
 			const b = await tx.bookingHold.findUnique({ where: { id: e.aggregateId } })
-			if (b) add(b.vendorId, 'booking_held')
+			if (b) add(b.vendorId, 'booking_held', b.mixedIntentId ? `MixedBookingIntent:${b.mixedIntentId}:1` : undefined)
 		} else if (e.type === 'GoodsQuoteCreated') {
 			const q = await tx.goodsQuote.findUnique({ where: { id: e.aggregateId } })
 			if (q) for (const group of GoodsQuoteSnapshotSchema.parse(q.snapshot).groups) add(group.vendorId, 'goods_quoted')
 		} else if (e.type === 'HoldCreated') {
 			const h = await tx.goodsHold.findUnique({ where: { id: e.aggregateId }, include: { lines: true } })
-			if (h) for (const l of h.lines) add(l.vendorId, 'goods_held')
+			if (h) for (const l of h.lines) add(l.vendorId, 'goods_held', h.mixedHoldId ? `MixedGoodsHold:${h.mixedHoldId}:1` : undefined)
 		} else if (e.type === 'GoodsPurchaseCommitted') {
 			const p = await tx.goodsPurchase.findUnique({ where: { id: e.aggregateId }, include: { orders: true } })
 			if (p) for (const o of p.orders) add(o.vendorId, 'goods_purchased')
@@ -126,9 +125,9 @@ export class FirstPartyAnalytics {
 					const v = await tx.vendor.findFirst({ where: { id: f.vendorId, workspace: { kind: 'real' } } })
 					if (v)
 						await tx.analyticsEvent.upsert({
-							where: { factKey: `${f.identity ?? `${e.type}:${e.aggregateId}:${e.aggregateVersion}`}:${f.vendorId}` },
+							where: { factKey: `${f.identity ?? `${e.type}:${e.aggregateId}:${e.aggregateVersion}`}:${f.vendorId}:${f.kind}` },
 							create: {
-								factKey: `${f.identity ?? `${e.type}:${e.aggregateId}:${e.aggregateVersion}`}:${f.vendorId}`,
+								factKey: `${f.identity ?? `${e.type}:${e.aggregateId}:${e.aggregateVersion}`}:${f.vendorId}:${f.kind}`,
 								eventId: e.eventId,
 								vendorId: f.vendorId,
 								kind: f.kind,

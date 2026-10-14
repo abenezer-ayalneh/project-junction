@@ -626,6 +626,10 @@ try {
 		await checkCaseOperations({ repository, identity, request, owner, vendor, location, product, secret })
 	}
 
+	if (process.env.RIGHTS_HTTP_CHECK === '1') {
+		const { checkDataRights } = await import('./check-data-rights.mjs')
+		await checkDataRights({ repository, identity, request })
+	}
 	if (process.env.NOTIFICATION_HTTP_CHECK === '1') {
 		const { checkNotifications } = await import('./check-notifications.mjs')
 		await checkNotifications({ repository, identity, request, owner, product })

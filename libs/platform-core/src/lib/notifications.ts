@@ -174,6 +174,7 @@ export class Notifications {
 			for (const row of rows) {
 				const e = DomainEventSchema.parse(row.payload)
 				for (const r of await this.recipients(tx, e)) {
+					if (await tx.user.findFirst({ where: { id: r.userId, closedAt: { not: null } } })) continue
 					const p = await tx.notificationPreference.findUnique({ where: { userId_workspaceId: { userId: r.userId, workspaceId: r.workspaceId } } })
 					await tx.notification.upsert({
 						where: { eventId_userId_workspaceId: { eventId: e.eventId, userId: r.userId, workspaceId: r.workspaceId } },
@@ -205,9 +206,9 @@ export class Notifications {
 				const p = await tx.notificationPreference.findUnique({ where: { userId_workspaceId: { userId: r.userId, workspaceId: r.workspaceId } } })
 				let outcome: 'accepted' | 'failed' | 'suppressed' = 'suppressed',
 					reference: string | undefined
-				if (p?.emailOptIn && (!r.optional || p.updatesOptIn)) {
+				const u = await tx.user.findUniqueOrThrow({ where: { id: r.userId } })
+				if (!u.closedAt && p?.emailOptIn && (!r.optional || p.updatesOptIn)) {
 					outcome = 'failed'
-					const u = await tx.user.findUniqueOrThrow({ where: { id: r.userId } })
 					try {
 						if (!provider) throw new Error('Notification provider unavailable.')
 						const result = await provider.send({

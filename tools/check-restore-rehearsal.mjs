@@ -57,7 +57,11 @@ async function fixtureCounts() {
  (SELECT jsonb_agg(to_jsonb(r) ORDER BY r.user_id,r.workspace_id) FROM notification_preferences r) AS "notificationPreferences",
 (SELECT jsonb_agg(to_jsonb(r) ORDER BY r.user_id,r.workspace_id) FROM discovery_preferences r) AS "discoveryPreferences",
 (SELECT jsonb_agg(to_jsonb(r) ORDER BY r.event_id,r.vendor_id,r.kind) FROM analytics_events r) AS "analyticsEvents",
-(SELECT jsonb_agg(to_jsonb(r) ORDER BY r.event_id) FROM analytics_projections r) AS "analyticsProjections"
+(SELECT jsonb_agg(to_jsonb(r) ORDER BY r.event_id) FROM analytics_projections r) AS "analyticsProjections",
+(SELECT jsonb_agg(to_jsonb(r) ORDER BY r.id) FROM rights_requests r) AS "rightsRequests",
+(SELECT jsonb_agg(to_jsonb(r) ORDER BY r.request_id,r.version) FROM rights_events r) AS "rightsEvents",
+(SELECT jsonb_agg(to_jsonb(r) ORDER BY r.id) FROM privacy_holds r) AS "privacyHolds",
+(SELECT jsonb_agg(to_jsonb(r) ORDER BY r.id) FROM users r WHERE closed_at IS NOT NULL) AS "closedIdentities"
 	`)
 	return result.rows[0]
 }
@@ -81,6 +85,18 @@ try {
 		`${ids.user}@example.invalid`,
 		'verified',
 	])
+	const rightsId = randomUUID(),
+		holdId = randomUUID(),
+		closedUser = randomUUID()
+	await pool.query('INSERT INTO users(id,email,closed_at) VALUES($1,$2,now())', [closedUser, `closed-${closedUser}@example.invalid`])
+	await pool.query(
+		`WITH request AS (INSERT INTO rights_requests(id,user_id,workspace_id,kind,reason,state,version,evidence) VALUES($1,$2,$3,'deletion','Restore fixture preservation','blocked',1,'{"policyAdopted":false}') RETURNING id) INSERT INTO rights_events(request_id,version,action,evidence) SELECT id,1,'blocked','{}' FROM request`,
+		[rightsId, ids.user, ids.workspace],
+	)
+	await pool.query(
+		`INSERT INTO privacy_holds(id,user_id,workspace_id,purpose,authority,reference,next_review_at,record_classes) VALUES($1,$2,$3,$4,$5,'restore-case',now()+interval '1 hour',ARRAY['case'])`,
+		[holdId, ids.user, ids.workspace, 'Restore fixture scoped hold', 'Local fixture operator'],
+	)
 	await pool.query('INSERT INTO "vendors" (id, "workspace_id") VALUES ($1::uuid, $2::uuid)', [ids.vendor, ids.workspace])
 	await pool.query('INSERT INTO "locations" (id, "vendor_id") VALUES ($1::uuid, $2::uuid)', [ids.location, ids.vendor])
 	await pool.query(
@@ -190,6 +206,9 @@ try {
 		dumpPath,
 	])
 	assert.deepEqual(await fixtureCounts(), expected)
+	await assert.rejects(pool.query('DELETE FROM rights_events'), /immutable/)
+	await assert.rejects(pool.query('UPDATE users SET closed_at=NULL WHERE closed_at IS NOT NULL'), /cannot be restored/)
+	await assert.rejects(pool.query('DELETE FROM privacy_holds'), /retained/)
 	await assert.rejects(pool.query("UPDATE notification_deliveries SET outcome='accepted'"), /immutable/)
 	await assert.rejects(pool.query('UPDATE notifications SET user_id=$1', [randomUUID()]), /immutable/)
 	await assert.rejects(pool.query("UPDATE vendor_updates SET text='Forged restored Vendor update'"), /immutable/)

@@ -1,0 +1,3169 @@
+
+ NX   Running target test-integration for project platform-core and 5 tasks it depends on:
+
+
+
+> nx run contracts:build  [local cache]
+
+
+> nx run platform-core:generate-client
+
+> node tools/generate-prisma.mjs
+
+(node:50824) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `pnpm --trace-warnings ...` to show where the warning was created)
+Loaded Prisma config from prisma.config.ts.
+
+Prisma schema loaded from prisma/schema.prisma.
+
+✔ Generated Prisma Client (v7.10.0) to ./libs/platform-core/generated/prisma in 646ms
+
+Start by importing your Prisma Client (See: https://pris.ly/d/importing-client)
+
+
+
+> nx run platform-core:build  [local cache]
+
+> tsc --build tsconfig.lib.json
+
+
+> nx run worker:build:production  [existing outputs match the cache, left as is]
+
+
+> nx run api:build
+
+> webpack-cli build
+
+(node:50898) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+WARNING in ../../node_modules/.pnpm/pg@8.23.0/node_modules/pg/lib/native/client.js 7:11-31
+Module not found: Error: Can't resolve 'pg-native' in '/Users/abeni/Documents/projects/misc/project-junction/node_modules/.pnpm/pg@8.23.0/node_modules/pg/lib/native'
+
+WARNING in ../../node_modules/.pnpm/standardwebhooks@1.1.1/node_modules/standardwebhooks/dist/index.js
+Module Warning (from ../../node_modules/.pnpm/source-map-loader@5.0.0_webpack@5.110.2/node_modules/source-map-loader/dist/cjs.js):
+Failed to parse source map from '/Users/abeni/Documents/projects/misc/project-junction/node_modules/.pnpm/standardwebhooks@1.1.1/node_modules/standardwebhooks/src/index.ts' file: Error: ENOENT: no such file or directory, open '/Users/abeni/Documents/projects/misc/project-junction/node_modules/.pnpm/standardwebhooks@1.1.1/node_modules/standardwebhooks/src/index.ts'
+
+WARNING in ../../node_modules/.pnpm/standardwebhooks@1.1.1/node_modules/standardwebhooks/dist/timing_safe_equal.js
+Module Warning (from ../../node_modules/.pnpm/source-map-loader@5.0.0_webpack@5.110.2/node_modules/source-map-loader/dist/cjs.js):
+Failed to parse source map from '/Users/abeni/Documents/projects/misc/project-junction/node_modules/.pnpm/standardwebhooks@1.1.1/node_modules/standardwebhooks/src/timing_safe_equal.ts' file: Error: ENOENT: no such file or directory, open '/Users/abeni/Documents/projects/misc/project-junction/node_modules/.pnpm/standardwebhooks@1.1.1/node_modules/standardwebhooks/src/timing_safe_equal.ts'
+
+WARNING in ../../libs/platform-core/generated/prisma/runtime/client.js
+Module Warning (from ../../node_modules/.pnpm/source-map-loader@5.0.0_webpack@5.110.2/node_modules/source-map-loader/dist/cjs.js):
+Failed to parse source map from '/Users/abeni/Documents/projects/misc/project-junction/libs/platform-core/generated/prisma/runtime/client.js.map' file: Error: ENOENT: no such file or directory, open '/Users/abeni/Documents/projects/misc/project-junction/libs/platform-core/generated/prisma/runtime/client.js.map'
+
+WARNING in ../../node_modules/.pnpm/resend@6.29.0/node_modules/resend/dist/index.cjs 246:20-49
+Module not found: Error: Can't resolve '@react-email/render' in '/Users/abeni/Documents/projects/misc/project-junction/node_modules/.pnpm/resend@6.29.0/node_modules/resend/dist'
+
+WARNING in ../../node_modules/.pnpm/@better-auth+core@1.7.6_@better-auth+utils@0.4.2_@better-fetch+fetch@1.3.2_better-call@_0d2bc7a1df00020935f55bce76238bfa/node_modules/@better-auth/core/dist/instrumentation/api.mjs 7:27-55
+Module not found: Error: Can't resolve '@opentelemetry/api' in '/Users/abeni/Documents/projects/misc/project-junction/node_modules/.pnpm/@better-auth+core@1.7.6_@better-auth+utils@0.4.2_@better-fetch+fetch@1.3.2_better-call@_0d2bc7a1df00020935f55bce76238bfa/node_modules/@better-auth/core/dist/instrumentation'
+
+webpack compiled with 6 warnings (ed278f035983d0b0)
+
+> nx run platform-core:test-integration
+
+> node tools/run-integration.mjs
+
+(node:50946) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `pnpm --trace-warnings ...` to show where the warning was created)
+Loaded Prisma config from prisma.config.ts.
+
+Prisma schema loaded from prisma/schema.prisma.
+Datasource "db": PostgreSQL database "junction", schema "phase00_d0ea5925b8a14336b31624669c121b5c" at "127.0.0.1:55432"
+
+58 migrations found in prisma/migrations
+
+Applying migration `20260831120000_platform_foundation`
+Applying migration `20260921000000_durable_foundation`
+Applying migration `20260922000000_demo_persona_access`
+Applying migration `20260922010000_provider_timeout_reconciliation`
+Applying migration `20260922020000_adult_verification_lifecycle`
+Applying migration `20260922030000_demo_provider_quota`
+Applying migration `20260922040000_staff_user_linkage`
+Applying migration `20260922050000_public_vendor_browse`
+Applying migration `20260922060000_adult_verification_mixed_version_compatibility`
+Applying migration `20260922070000_demo_persona_command_quota`
+Applying migration `20260923000000_phase_01_vendor_catalog`
+Applying migration `20260923010000_snake_case_identifiers`
+Applying migration `20260923020000_legacy_identifier_compatibility`
+Applying migration `20260923030000_synthetic_external_effect_idempotency`
+Applying migration `20260923040000_inventory_movements`
+Applying migration `20260924000000_media_upload_intents`
+Applying migration `20260924010000_video_processing_and_moderation`
+Applying migration `20260925000000_real_platform_reviewer_grants`
+Applying migration `20260928000000_retire_legacy_adult_default`
+Applying migration `20260929000000_retire_synthetic_schema`
+Applying migration `20261001000000_durable_didit_sessions`
+Applying migration `20261002000000_durable_realtime_cursor`
+Applying migration `20261006000000_phase_01_marketplace_discovery`
+Applying migration `20261006010000_phase_01_listing_images`
+Applying migration `20261006020000_phase_01_storefront_branding`
+Applying migration `20261009000000_rejected_media_retention`
+Applying migration `20261012000000_inventory_transfers`
+Applying migration `20261012010000_goods_quotes_and_holds`
+Applying migration `20261012020000_goods_paid_orders`
+Applying migration `20261012030000_goods_order_cancellations`
+Applying migration `20261012040000_goods_pickup_fulfillment`
+Applying migration `20261012050000_goods_delivery_milestones`
+Applying migration `20261012060000_goods_returns`
+Applying migration `20261012070000_service_definitions`
+Applying migration `20261012080000_authoritative_schedules`
+Applying migration `20261012090000_atomic_booking_holds`
+Applying migration `20261012100000_paid_bookings`
+Applying migration `20261012110000_booking_cancellations`
+Applying migration `20261012120000_booking_amendments`
+Applying migration `20261012130000_substitutions_waitlists`
+Applying migration `20261012140000_booking_meetings`
+Applying migration `20261012150000_booking_attendance`
+Applying migration `20261012160000_immutable_ledger`
+Applying migration `20261012170000_mixed_cart_quotes`
+Applying migration `20261012180000_promotions_commission`
+Applying migration `20261013030000_atomic_mixed_holds`
+Applying migration `20261013040000_mixed_payment_inbox`
+Applying migration `20261013050000_mixed_purchase_commit`
+Applying migration `20261013060000_component_earnings`
+Applying migration `20261013070000_finance_simulation`
+Applying migration `20261013190000_scoped_support_cases`
+Applying migration `20261013200000_case_resolution_operations`
+Applying migration `20261014010000_trust_enforcement`
+Applying migration `20261014020000_verified_reviews`
+Applying migration `20261014030000_scoped_engagement`
+Applying migration `20261014060000_notifications`
+Applying migration `20261014070000_personalization_analytics`
+Applying migration `20261014080000_data_rights`
+
+The following migration(s) have been applied:
+
+migrations/
+  └─ 20260831120000_platform_foundation/
+    └─ migration.sql
+  └─ 20260921000000_durable_foundation/
+    └─ migration.sql
+  └─ 20260922000000_demo_persona_access/
+    └─ migration.sql
+  └─ 20260922010000_provider_timeout_reconciliation/
+    └─ migration.sql
+  └─ 20260922020000_adult_verification_lifecycle/
+    └─ migration.sql
+  └─ 20260922030000_demo_provider_quota/
+    └─ migration.sql
+  └─ 20260922040000_staff_user_linkage/
+    └─ migration.sql
+  └─ 20260922050000_public_vendor_browse/
+    └─ migration.sql
+  └─ 20260922060000_adult_verification_mixed_version_compatibility/
+    └─ migration.sql
+  └─ 20260922070000_demo_persona_command_quota/
+    └─ migration.sql
+  └─ 20260923000000_phase_01_vendor_catalog/
+    └─ migration.sql
+  └─ 20260923010000_snake_case_identifiers/
+    └─ migration.sql
+  └─ 20260923020000_legacy_identifier_compatibility/
+    └─ migration.sql
+  └─ 20260923030000_synthetic_external_effect_idempotency/
+    └─ migration.sql
+  └─ 20260923040000_inventory_movements/
+    └─ migration.sql
+  └─ 20260924000000_media_upload_intents/
+    └─ migration.sql
+  └─ 20260924010000_video_processing_and_moderation/
+    └─ migration.sql
+  └─ 20260925000000_real_platform_reviewer_grants/
+    └─ migration.sql
+  └─ 20260928000000_retire_legacy_adult_default/
+    └─ migration.sql
+  └─ 20260929000000_retire_synthetic_schema/
+    └─ migration.sql
+  └─ 20261001000000_durable_didit_sessions/
+    └─ migration.sql
+  └─ 20261002000000_durable_realtime_cursor/
+    └─ migration.sql
+  └─ 20261006000000_phase_01_marketplace_discovery/
+    └─ migration.sql
+  └─ 20261006010000_phase_01_listing_images/
+    └─ migration.sql
+  └─ 20261006020000_phase_01_storefront_branding/
+    └─ migration.sql
+  └─ 20261009000000_rejected_media_retention/
+    └─ migration.sql
+  └─ 20261012000000_inventory_transfers/
+    └─ migration.sql
+  └─ 20261012010000_goods_quotes_and_holds/
+    └─ migration.sql
+  └─ 20261012020000_goods_paid_orders/
+    └─ migration.sql
+  └─ 20261012030000_goods_order_cancellations/
+    └─ migration.sql
+  └─ 20261012040000_goods_pickup_fulfillment/
+    └─ migration.sql
+  └─ 20261012050000_goods_delivery_milestones/
+    └─ migration.sql
+  └─ 20261012060000_goods_returns/
+    └─ migration.sql
+  └─ 20261012070000_service_definitions/
+    └─ migration.sql
+  └─ 20261012080000_authoritative_schedules/
+    └─ migration.sql
+  └─ 20261012090000_atomic_booking_holds/
+    └─ migration.sql
+  └─ 20261012100000_paid_bookings/
+    └─ migration.sql
+  └─ 20261012110000_booking_cancellations/
+    └─ migration.sql
+  └─ 20261012120000_booking_amendments/
+    └─ migration.sql
+  └─ 20261012130000_substitutions_waitlists/
+    └─ migration.sql
+  └─ 20261012140000_booking_meetings/
+    └─ migration.sql
+  └─ 20261012150000_booking_attendance/
+    └─ migration.sql
+  └─ 20261012160000_immutable_ledger/
+    └─ migration.sql
+  └─ 20261012170000_mixed_cart_quotes/
+    └─ migration.sql
+  └─ 20261012180000_promotions_commission/
+    └─ migration.sql
+  └─ 20261013030000_atomic_mixed_holds/
+    └─ migration.sql
+  └─ 20261013040000_mixed_payment_inbox/
+    └─ migration.sql
+  └─ 20261013050000_mixed_purchase_commit/
+    └─ migration.sql
+  └─ 20261013060000_component_earnings/
+    └─ migration.sql
+  └─ 20261013070000_finance_simulation/
+    └─ migration.sql
+  └─ 20261013190000_scoped_support_cases/
+    └─ migration.sql
+  └─ 20261013200000_case_resolution_operations/
+    └─ migration.sql
+  └─ 20261014010000_trust_enforcement/
+    └─ migration.sql
+  └─ 20261014020000_verified_reviews/
+    └─ migration.sql
+  └─ 20261014030000_scoped_engagement/
+    └─ migration.sql
+  └─ 20261014060000_notifications/
+    └─ migration.sql
+  └─ 20261014070000_personalization_analytics/
+    └─ migration.sql
+  └─ 20261014080000_data_rights/
+    └─ migration.sql
+
+All migrations have been successfully applied.
+(node:51014) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `pnpm --trace-warnings ...` to show where the warning was created)
+Loaded Prisma config from prisma.config.ts.
+
+Prisma schema loaded from prisma/schema.prisma.
+Datasource "db": PostgreSQL database "junction", schema "phase00_d0ea5925b8a14336b31624669c121b5c" at "127.0.0.1:55432"
+
+58 migrations found in prisma/migrations
+
+
+No pending migrations to apply.
+(node:51076) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `pnpm --trace-warnings ...` to show where the warning was created)
+
+> project-junction@0.0.0 db:auth:migrate /Users/abeni/Documents/projects/misc/project-junction
+> node tools/apply-auth-migrations.mjs
+
+(node:51151) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `pnpm --trace-warnings ...` to show where the warning was created)
+(node:51190) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+2026-10-14T12:40:06.806Z ERROR [Better Auth]: account_not_linked
+2026-10-14T12:40:06.882Z ERROR [Better Auth]: account_not_linked
+2026-10-14T12:40:06.889Z ERROR [Better Auth]:  { error: 'invalid_grant', status: 400, statusText: '' }
+Google callback probe passed: email-first linking preserves User ID, Owner membership, locations and catalog access; repeat login, cross-Vendor denial, different-email separation, both verification gates and fresh retry after invalid_code passed. Google responses were controlled local fixtures.
+(node:51226) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `pnpm --trace-warnings ...` to show where the warning was created)
+(node:51268) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+Better Auth enrollment left MFA unset; TOTP and backup-code sign-in challenges marked their matching Junction sessions.
+(node:51301) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `pnpm --trace-warnings ...` to show where the warning was created)
+
+> project-junction@0.0.0 db:compat:check /Users/abeni/Documents/projects/misc/project-junction
+> node tools/check-migration-compatibility.mjs
+
+(node:51381) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `pnpm --trace-warnings ...` to show where the warning was created)
+Loaded Prisma config from prisma.config.ts.
+
+Prisma schema loaded from prisma/schema.prisma.
+Datasource "db": PostgreSQL database "junction", schema "phase00_compat_a07bab5e9cc34385b0c33cd4bf0d0452" at "127.0.0.1:55432"
+
+58 migrations found in prisma/migrations
+
+Applying migration `20260831120000_platform_foundation`
+Applying migration `20260921000000_durable_foundation`
+Applying migration `20260922000000_demo_persona_access`
+Applying migration `20260922010000_provider_timeout_reconciliation`
+Applying migration `20260922020000_adult_verification_lifecycle`
+Applying migration `20260922030000_demo_provider_quota`
+Applying migration `20260922040000_staff_user_linkage`
+Applying migration `20260922050000_public_vendor_browse`
+Applying migration `20260922060000_adult_verification_mixed_version_compatibility`
+Applying migration `20260922070000_demo_persona_command_quota`
+Applying migration `20260923000000_phase_01_vendor_catalog`
+Applying migration `20260923010000_snake_case_identifiers`
+Applying migration `20260923020000_legacy_identifier_compatibility`
+Applying migration `20260923030000_synthetic_external_effect_idempotency`
+Applying migration `20260923040000_inventory_movements`
+Applying migration `20260924000000_media_upload_intents`
+Applying migration `20260924010000_video_processing_and_moderation`
+Applying migration `20260925000000_real_platform_reviewer_grants`
+Applying migration `20260928000000_retire_legacy_adult_default`
+Applying migration `20260929000000_retire_synthetic_schema`
+Applying migration `20261001000000_durable_didit_sessions`
+Applying migration `20261002000000_durable_realtime_cursor`
+Applying migration `20261006000000_phase_01_marketplace_discovery`
+Applying migration `20261006010000_phase_01_listing_images`
+Applying migration `20261006020000_phase_01_storefront_branding`
+Applying migration `20261009000000_rejected_media_retention`
+Applying migration `20261012000000_inventory_transfers`
+Applying migration `20261012010000_goods_quotes_and_holds`
+Applying migration `20261012020000_goods_paid_orders`
+Applying migration `20261012030000_goods_order_cancellations`
+Applying migration `20261012040000_goods_pickup_fulfillment`
+Applying migration `20261012050000_goods_delivery_milestones`
+Applying migration `20261012060000_goods_returns`
+Applying migration `20261012070000_service_definitions`
+Applying migration `20261012080000_authoritative_schedules`
+Applying migration `20261012090000_atomic_booking_holds`
+Applying migration `20261012100000_paid_bookings`
+Applying migration `20261012110000_booking_cancellations`
+Applying migration `20261012120000_booking_amendments`
+Applying migration `20261012130000_substitutions_waitlists`
+Applying migration `20261012140000_booking_meetings`
+Applying migration `20261012150000_booking_attendance`
+Applying migration `20261012160000_immutable_ledger`
+Applying migration `20261012170000_mixed_cart_quotes`
+Applying migration `20261012180000_promotions_commission`
+Applying migration `20261013030000_atomic_mixed_holds`
+Applying migration `20261013040000_mixed_payment_inbox`
+Applying migration `20261013050000_mixed_purchase_commit`
+Applying migration `20261013060000_component_earnings`
+Applying migration `20261013070000_finance_simulation`
+Applying migration `20261013190000_scoped_support_cases`
+Applying migration `20261013200000_case_resolution_operations`
+Applying migration `20261014010000_trust_enforcement`
+Applying migration `20261014020000_verified_reviews`
+Applying migration `20261014030000_scoped_engagement`
+Applying migration `20261014060000_notifications`
+Applying migration `20261014070000_personalization_analytics`
+Applying migration `20261014080000_data_rights`
+
+The following migration(s) have been applied:
+
+migrations/
+  └─ 20260831120000_platform_foundation/
+    └─ migration.sql
+  └─ 20260921000000_durable_foundation/
+    └─ migration.sql
+  └─ 20260922000000_demo_persona_access/
+    └─ migration.sql
+  └─ 20260922010000_provider_timeout_reconciliation/
+    └─ migration.sql
+  └─ 20260922020000_adult_verification_lifecycle/
+    └─ migration.sql
+  └─ 20260922030000_demo_provider_quota/
+    └─ migration.sql
+  └─ 20260922040000_staff_user_linkage/
+    └─ migration.sql
+  └─ 20260922050000_public_vendor_browse/
+    └─ migration.sql
+  └─ 20260922060000_adult_verification_mixed_version_compatibility/
+    └─ migration.sql
+  └─ 20260922070000_demo_persona_command_quota/
+    └─ migration.sql
+  └─ 20260923000000_phase_01_vendor_catalog/
+    └─ migration.sql
+  └─ 20260923010000_snake_case_identifiers/
+    └─ migration.sql
+  └─ 20260923020000_legacy_identifier_compatibility/
+    └─ migration.sql
+  └─ 20260923030000_synthetic_external_effect_idempotency/
+    └─ migration.sql
+  └─ 20260923040000_inventory_movements/
+    └─ migration.sql
+  └─ 20260924000000_media_upload_intents/
+    └─ migration.sql
+  └─ 20260924010000_video_processing_and_moderation/
+    └─ migration.sql
+  └─ 20260925000000_real_platform_reviewer_grants/
+    └─ migration.sql
+  └─ 20260928000000_retire_legacy_adult_default/
+    └─ migration.sql
+  └─ 20260929000000_retire_synthetic_schema/
+    └─ migration.sql
+  └─ 20261001000000_durable_didit_sessions/
+    └─ migration.sql
+  └─ 20261002000000_durable_realtime_cursor/
+    └─ migration.sql
+  └─ 20261006000000_phase_01_marketplace_discovery/
+    └─ migration.sql
+  └─ 20261006010000_phase_01_listing_images/
+    └─ migration.sql
+  └─ 20261006020000_phase_01_storefront_branding/
+    └─ migration.sql
+  └─ 20261009000000_rejected_media_retention/
+    └─ migration.sql
+  └─ 20261012000000_inventory_transfers/
+    └─ migration.sql
+  └─ 20261012010000_goods_quotes_and_holds/
+    └─ migration.sql
+  └─ 20261012020000_goods_paid_orders/
+    └─ migration.sql
+  └─ 20261012030000_goods_order_cancellations/
+    └─ migration.sql
+  └─ 20261012040000_goods_pickup_fulfillment/
+    └─ migration.sql
+  └─ 20261012050000_goods_delivery_milestones/
+    └─ migration.sql
+  └─ 20261012060000_goods_returns/
+    └─ migration.sql
+  └─ 20261012070000_service_definitions/
+    └─ migration.sql
+  └─ 20261012080000_authoritative_schedules/
+    └─ migration.sql
+  └─ 20261012090000_atomic_booking_holds/
+    └─ migration.sql
+  └─ 20261012100000_paid_bookings/
+    └─ migration.sql
+  └─ 20261012110000_booking_cancellations/
+    └─ migration.sql
+  └─ 20261012120000_booking_amendments/
+    └─ migration.sql
+  └─ 20261012130000_substitutions_waitlists/
+    └─ migration.sql
+  └─ 20261012140000_booking_meetings/
+    └─ migration.sql
+  └─ 20261012150000_booking_attendance/
+    └─ migration.sql
+  └─ 20261012160000_immutable_ledger/
+    └─ migration.sql
+  └─ 20261012170000_mixed_cart_quotes/
+    └─ migration.sql
+  └─ 20261012180000_promotions_commission/
+    └─ migration.sql
+  └─ 20261013030000_atomic_mixed_holds/
+    └─ migration.sql
+  └─ 20261013040000_mixed_payment_inbox/
+    └─ migration.sql
+  └─ 20261013050000_mixed_purchase_commit/
+    └─ migration.sql
+  └─ 20261013060000_component_earnings/
+    └─ migration.sql
+  └─ 20261013070000_finance_simulation/
+    └─ migration.sql
+  └─ 20261013190000_scoped_support_cases/
+    └─ migration.sql
+  └─ 20261013200000_case_resolution_operations/
+    └─ migration.sql
+  └─ 20261014010000_trust_enforcement/
+    └─ migration.sql
+  └─ 20261014020000_verified_reviews/
+    └─ migration.sql
+  └─ 20261014030000_scoped_engagement/
+    └─ migration.sql
+  └─ 20261014060000_notifications/
+    └─ migration.sql
+  └─ 20261014070000_personalization_analytics/
+    └─ migration.sql
+  └─ 20261014080000_data_rights/
+    └─ migration.sql
+
+All migrations have been successfully applied.
+(node:51450) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `pnpm --trace-warnings ...` to show where the warning was created)
+Loaded Prisma config from prisma.config.ts.
+
+No difference detected.
+
+(node:51514) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `pnpm --trace-warnings ...` to show where the warning was created)
+
+> project-junction@0.0.0 db:upgrade:check /Users/abeni/Documents/projects/misc/project-junction
+> node tools/check-populated-upgrade.mjs
+
+(node:51567) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:51594) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `pnpm --trace-warnings ...` to show where the warning was created)
+Loaded Prisma config from prisma.config.ts.
+
+No difference detected.
+
+Populated supported-foundation upgrade check passed.
+(node:51660) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `pnpm --trace-warnings ...` to show where the warning was created)
+
+> project-junction@0.0.0 db:restore:check /Users/abeni/Documents/projects/misc/project-junction
+> node tools/check-restore-rehearsal.mjs
+
+(node:51713) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:51783) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `pnpm --trace-warnings ...` to show where the warning was created)
+Loaded Prisma config from prisma.config.ts.
+
+Prisma schema loaded from prisma/schema.prisma.
+Datasource "db": PostgreSQL database "junction", schema "phase00_restore_341e5ab69ccb4439b0175683c3d57fdf" at "127.0.0.1:55432"
+
+58 migrations found in prisma/migrations
+
+Applying migration `20260831120000_platform_foundation`
+Applying migration `20260921000000_durable_foundation`
+Applying migration `20260922000000_demo_persona_access`
+Applying migration `20260922010000_provider_timeout_reconciliation`
+Applying migration `20260922020000_adult_verification_lifecycle`
+Applying migration `20260922030000_demo_provider_quota`
+Applying migration `20260922040000_staff_user_linkage`
+Applying migration `20260922050000_public_vendor_browse`
+Applying migration `20260922060000_adult_verification_mixed_version_compatibility`
+Applying migration `20260922070000_demo_persona_command_quota`
+Applying migration `20260923000000_phase_01_vendor_catalog`
+Applying migration `20260923010000_snake_case_identifiers`
+Applying migration `20260923020000_legacy_identifier_compatibility`
+Applying migration `20260923030000_synthetic_external_effect_idempotency`
+Applying migration `20260923040000_inventory_movements`
+Applying migration `20260924000000_media_upload_intents`
+Applying migration `20260924010000_video_processing_and_moderation`
+Applying migration `20260925000000_real_platform_reviewer_grants`
+Applying migration `20260928000000_retire_legacy_adult_default`
+Applying migration `20260929000000_retire_synthetic_schema`
+Applying migration `20261001000000_durable_didit_sessions`
+Applying migration `20261002000000_durable_realtime_cursor`
+Applying migration `20261006000000_phase_01_marketplace_discovery`
+Applying migration `20261006010000_phase_01_listing_images`
+Applying migration `20261006020000_phase_01_storefront_branding`
+Applying migration `20261009000000_rejected_media_retention`
+Applying migration `20261012000000_inventory_transfers`
+Applying migration `20261012010000_goods_quotes_and_holds`
+Applying migration `20261012020000_goods_paid_orders`
+Applying migration `20261012030000_goods_order_cancellations`
+Applying migration `20261012040000_goods_pickup_fulfillment`
+Applying migration `20261012050000_goods_delivery_milestones`
+Applying migration `20261012060000_goods_returns`
+Applying migration `20261012070000_service_definitions`
+Applying migration `20261012080000_authoritative_schedules`
+Applying migration `20261012090000_atomic_booking_holds`
+Applying migration `20261012100000_paid_bookings`
+Applying migration `20261012110000_booking_cancellations`
+Applying migration `20261012120000_booking_amendments`
+Applying migration `20261012130000_substitutions_waitlists`
+Applying migration `20261012140000_booking_meetings`
+Applying migration `20261012150000_booking_attendance`
+Applying migration `20261012160000_immutable_ledger`
+Applying migration `20261012170000_mixed_cart_quotes`
+Applying migration `20261012180000_promotions_commission`
+Applying migration `20261013030000_atomic_mixed_holds`
+Applying migration `20261013040000_mixed_payment_inbox`
+Applying migration `20261013050000_mixed_purchase_commit`
+Applying migration `20261013060000_component_earnings`
+Applying migration `20261013070000_finance_simulation`
+Applying migration `20261013190000_scoped_support_cases`
+Applying migration `20261013200000_case_resolution_operations`
+Applying migration `20261014010000_trust_enforcement`
+Applying migration `20261014020000_verified_reviews`
+Applying migration `20261014030000_scoped_engagement`
+Applying migration `20261014060000_notifications`
+Applying migration `20261014070000_personalization_analytics`
+Applying migration `20261014080000_data_rights`
+
+The following migration(s) have been applied:
+
+migrations/
+  └─ 20260831120000_platform_foundation/
+    └─ migration.sql
+  └─ 20260921000000_durable_foundation/
+    └─ migration.sql
+  └─ 20260922000000_demo_persona_access/
+    └─ migration.sql
+  └─ 20260922010000_provider_timeout_reconciliation/
+    └─ migration.sql
+  └─ 20260922020000_adult_verification_lifecycle/
+    └─ migration.sql
+  └─ 20260922030000_demo_provider_quota/
+    └─ migration.sql
+  └─ 20260922040000_staff_user_linkage/
+    └─ migration.sql
+  └─ 20260922050000_public_vendor_browse/
+    └─ migration.sql
+  └─ 20260922060000_adult_verification_mixed_version_compatibility/
+    └─ migration.sql
+  └─ 20260922070000_demo_persona_command_quota/
+    └─ migration.sql
+  └─ 20260923000000_phase_01_vendor_catalog/
+    └─ migration.sql
+  └─ 20260923010000_snake_case_identifiers/
+    └─ migration.sql
+  └─ 20260923020000_legacy_identifier_compatibility/
+    └─ migration.sql
+  └─ 20260923030000_synthetic_external_effect_idempotency/
+    └─ migration.sql
+  └─ 20260923040000_inventory_movements/
+    └─ migration.sql
+  └─ 20260924000000_media_upload_intents/
+    └─ migration.sql
+  └─ 20260924010000_video_processing_and_moderation/
+    └─ migration.sql
+  └─ 20260925000000_real_platform_reviewer_grants/
+    └─ migration.sql
+  └─ 20260928000000_retire_legacy_adult_default/
+    └─ migration.sql
+  └─ 20260929000000_retire_synthetic_schema/
+    └─ migration.sql
+  └─ 20261001000000_durable_didit_sessions/
+    └─ migration.sql
+  └─ 20261002000000_durable_realtime_cursor/
+    └─ migration.sql
+  └─ 20261006000000_phase_01_marketplace_discovery/
+    └─ migration.sql
+  └─ 20261006010000_phase_01_listing_images/
+    └─ migration.sql
+  └─ 20261006020000_phase_01_storefront_branding/
+    └─ migration.sql
+  └─ 20261009000000_rejected_media_retention/
+    └─ migration.sql
+  └─ 20261012000000_inventory_transfers/
+    └─ migration.sql
+  └─ 20261012010000_goods_quotes_and_holds/
+    └─ migration.sql
+  └─ 20261012020000_goods_paid_orders/
+    └─ migration.sql
+  └─ 20261012030000_goods_order_cancellations/
+    └─ migration.sql
+  └─ 20261012040000_goods_pickup_fulfillment/
+    └─ migration.sql
+  └─ 20261012050000_goods_delivery_milestones/
+    └─ migration.sql
+  └─ 20261012060000_goods_returns/
+    └─ migration.sql
+  └─ 20261012070000_service_definitions/
+    └─ migration.sql
+  └─ 20261012080000_authoritative_schedules/
+    └─ migration.sql
+  └─ 20261012090000_atomic_booking_holds/
+    └─ migration.sql
+  └─ 20261012100000_paid_bookings/
+    └─ migration.sql
+  └─ 20261012110000_booking_cancellations/
+    └─ migration.sql
+  └─ 20261012120000_booking_amendments/
+    └─ migration.sql
+  └─ 20261012130000_substitutions_waitlists/
+    └─ migration.sql
+  └─ 20261012140000_booking_meetings/
+    └─ migration.sql
+  └─ 20261012150000_booking_attendance/
+    └─ migration.sql
+  └─ 20261012160000_immutable_ledger/
+    └─ migration.sql
+  └─ 20261012170000_mixed_cart_quotes/
+    └─ migration.sql
+  └─ 20261012180000_promotions_commission/
+    └─ migration.sql
+  └─ 20261013030000_atomic_mixed_holds/
+    └─ migration.sql
+  └─ 20261013040000_mixed_payment_inbox/
+    └─ migration.sql
+  └─ 20261013050000_mixed_purchase_commit/
+    └─ migration.sql
+  └─ 20261013060000_component_earnings/
+    └─ migration.sql
+  └─ 20261013070000_finance_simulation/
+    └─ migration.sql
+  └─ 20261013190000_scoped_support_cases/
+    └─ migration.sql
+  └─ 20261013200000_case_resolution_operations/
+    └─ migration.sql
+  └─ 20261014010000_trust_enforcement/
+    └─ migration.sql
+  └─ 20261014020000_verified_reviews/
+    └─ migration.sql
+  └─ 20261014030000_scoped_engagement/
+    └─ migration.sql
+  └─ 20261014060000_notifications/
+    └─ migration.sql
+  └─ 20261014070000_personalization_analytics/
+    └─ migration.sql
+  └─ 20261014080000_data_rights/
+    └─ migration.sql
+
+All migrations have been successfully applied.
+(node:51713) DeprecationWarning: Calling client.query() when the client is already executing a query is deprecated and will be removed in pg@9.0. Use async/await or an external async flow control mechanism instead.
+Disposable PostgreSQL restore rehearsal passed, including populated immutable Trust history.
+(node:51967) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `pnpm --trace-warnings ...` to show where the warning was created)
+
+> project-junction@0.0.0 db:lock:measure /Users/abeni/Documents/projects/misc/project-junction
+> node tools/measure-workspace-lock.mjs
+
+(node:52020) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+Workspace lock measurement: 16 distinct writes, elapsed 874.0ms, p50 584.5ms, p95 872.5ms.
+(node:52044) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `pnpm --trace-warnings ...` to show where the warning was created)
+Loaded Prisma config from prisma.config.ts.
+
+Prisma schema loaded from prisma/schema.prisma.
+Datasource "db": PostgreSQL database "junction", schema "phase00_d0ea5925b8a14336b31624669c121b5c" at "127.0.0.1:55432"
+
+58 migrations found in prisma/migrations
+
+Applying migration `20260831120000_platform_foundation`
+Applying migration `20260921000000_durable_foundation`
+Applying migration `20260922000000_demo_persona_access`
+Applying migration `20260922010000_provider_timeout_reconciliation`
+Applying migration `20260922020000_adult_verification_lifecycle`
+Applying migration `20260922030000_demo_provider_quota`
+Applying migration `20260922040000_staff_user_linkage`
+Applying migration `20260922050000_public_vendor_browse`
+Applying migration `20260922060000_adult_verification_mixed_version_compatibility`
+Applying migration `20260922070000_demo_persona_command_quota`
+Applying migration `20260923000000_phase_01_vendor_catalog`
+Applying migration `20260923010000_snake_case_identifiers`
+Applying migration `20260923020000_legacy_identifier_compatibility`
+Applying migration `20260923030000_synthetic_external_effect_idempotency`
+Applying migration `20260923040000_inventory_movements`
+Applying migration `20260924000000_media_upload_intents`
+Applying migration `20260924010000_video_processing_and_moderation`
+Applying migration `20260925000000_real_platform_reviewer_grants`
+Applying migration `20260928000000_retire_legacy_adult_default`
+Applying migration `20260929000000_retire_synthetic_schema`
+Applying migration `20261001000000_durable_didit_sessions`
+Applying migration `20261002000000_durable_realtime_cursor`
+Applying migration `20261006000000_phase_01_marketplace_discovery`
+Applying migration `20261006010000_phase_01_listing_images`
+Applying migration `20261006020000_phase_01_storefront_branding`
+Applying migration `20261009000000_rejected_media_retention`
+Applying migration `20261012000000_inventory_transfers`
+Applying migration `20261012010000_goods_quotes_and_holds`
+Applying migration `20261012020000_goods_paid_orders`
+Applying migration `20261012030000_goods_order_cancellations`
+Applying migration `20261012040000_goods_pickup_fulfillment`
+Applying migration `20261012050000_goods_delivery_milestones`
+Applying migration `20261012060000_goods_returns`
+Applying migration `20261012070000_service_definitions`
+Applying migration `20261012080000_authoritative_schedules`
+Applying migration `20261012090000_atomic_booking_holds`
+Applying migration `20261012100000_paid_bookings`
+Applying migration `20261012110000_booking_cancellations`
+Applying migration `20261012120000_booking_amendments`
+Applying migration `20261012130000_substitutions_waitlists`
+Applying migration `20261012140000_booking_meetings`
+Applying migration `20261012150000_booking_attendance`
+Applying migration `20261012160000_immutable_ledger`
+Applying migration `20261012170000_mixed_cart_quotes`
+Applying migration `20261012180000_promotions_commission`
+Applying migration `20261013030000_atomic_mixed_holds`
+Applying migration `20261013040000_mixed_payment_inbox`
+Applying migration `20261013050000_mixed_purchase_commit`
+Applying migration `20261013060000_component_earnings`
+Applying migration `20261013070000_finance_simulation`
+Applying migration `20261013190000_scoped_support_cases`
+Applying migration `20261013200000_case_resolution_operations`
+Applying migration `20261014010000_trust_enforcement`
+Applying migration `20261014020000_verified_reviews`
+Applying migration `20261014030000_scoped_engagement`
+Applying migration `20261014060000_notifications`
+Applying migration `20261014070000_personalization_analytics`
+Applying migration `20261014080000_data_rights`
+
+The following migration(s) have been applied:
+
+migrations/
+  └─ 20260831120000_platform_foundation/
+    └─ migration.sql
+  └─ 20260921000000_durable_foundation/
+    └─ migration.sql
+  └─ 20260922000000_demo_persona_access/
+    └─ migration.sql
+  └─ 20260922010000_provider_timeout_reconciliation/
+    └─ migration.sql
+  └─ 20260922020000_adult_verification_lifecycle/
+    └─ migration.sql
+  └─ 20260922030000_demo_provider_quota/
+    └─ migration.sql
+  └─ 20260922040000_staff_user_linkage/
+    └─ migration.sql
+  └─ 20260922050000_public_vendor_browse/
+    └─ migration.sql
+  └─ 20260922060000_adult_verification_mixed_version_compatibility/
+    └─ migration.sql
+  └─ 20260922070000_demo_persona_command_quota/
+    └─ migration.sql
+  └─ 20260923000000_phase_01_vendor_catalog/
+    └─ migration.sql
+  └─ 20260923010000_snake_case_identifiers/
+    └─ migration.sql
+  └─ 20260923020000_legacy_identifier_compatibility/
+    └─ migration.sql
+  └─ 20260923030000_synthetic_external_effect_idempotency/
+    └─ migration.sql
+  └─ 20260923040000_inventory_movements/
+    └─ migration.sql
+  └─ 20260924000000_media_upload_intents/
+    └─ migration.sql
+  └─ 20260924010000_video_processing_and_moderation/
+    └─ migration.sql
+  └─ 20260925000000_real_platform_reviewer_grants/
+    └─ migration.sql
+  └─ 20260928000000_retire_legacy_adult_default/
+    └─ migration.sql
+  └─ 20260929000000_retire_synthetic_schema/
+    └─ migration.sql
+  └─ 20261001000000_durable_didit_sessions/
+    └─ migration.sql
+  └─ 20261002000000_durable_realtime_cursor/
+    └─ migration.sql
+  └─ 20261006000000_phase_01_marketplace_discovery/
+    └─ migration.sql
+  └─ 20261006010000_phase_01_listing_images/
+    └─ migration.sql
+  └─ 20261006020000_phase_01_storefront_branding/
+    └─ migration.sql
+  └─ 20261009000000_rejected_media_retention/
+    └─ migration.sql
+  └─ 20261012000000_inventory_transfers/
+    └─ migration.sql
+  └─ 20261012010000_goods_quotes_and_holds/
+    └─ migration.sql
+  └─ 20261012020000_goods_paid_orders/
+    └─ migration.sql
+  └─ 20261012030000_goods_order_cancellations/
+    └─ migration.sql
+  └─ 20261012040000_goods_pickup_fulfillment/
+    └─ migration.sql
+  └─ 20261012050000_goods_delivery_milestones/
+    └─ migration.sql
+  └─ 20261012060000_goods_returns/
+    └─ migration.sql
+  └─ 20261012070000_service_definitions/
+    └─ migration.sql
+  └─ 20261012080000_authoritative_schedules/
+    └─ migration.sql
+  └─ 20261012090000_atomic_booking_holds/
+    └─ migration.sql
+  └─ 20261012100000_paid_bookings/
+    └─ migration.sql
+  └─ 20261012110000_booking_cancellations/
+    └─ migration.sql
+  └─ 20261012120000_booking_amendments/
+    └─ migration.sql
+  └─ 20261012130000_substitutions_waitlists/
+    └─ migration.sql
+  └─ 20261012140000_booking_meetings/
+    └─ migration.sql
+  └─ 20261012150000_booking_attendance/
+    └─ migration.sql
+  └─ 20261012160000_immutable_ledger/
+    └─ migration.sql
+  └─ 20261012170000_mixed_cart_quotes/
+    └─ migration.sql
+  └─ 20261012180000_promotions_commission/
+    └─ migration.sql
+  └─ 20261013030000_atomic_mixed_holds/
+    └─ migration.sql
+  └─ 20261013040000_mixed_payment_inbox/
+    └─ migration.sql
+  └─ 20261013050000_mixed_purchase_commit/
+    └─ migration.sql
+  └─ 20261013060000_component_earnings/
+    └─ migration.sql
+  └─ 20261013070000_finance_simulation/
+    └─ migration.sql
+  └─ 20261013190000_scoped_support_cases/
+    └─ migration.sql
+  └─ 20261013200000_case_resolution_operations/
+    └─ migration.sql
+  └─ 20261014010000_trust_enforcement/
+    └─ migration.sql
+  └─ 20261014020000_verified_reviews/
+    └─ migration.sql
+  └─ 20261014030000_scoped_engagement/
+    └─ migration.sql
+  └─ 20261014060000_notifications/
+    └─ migration.sql
+  └─ 20261014070000_personalization_analytics/
+    └─ migration.sql
+  └─ 20261014080000_data_rights/
+    └─ migration.sql
+
+All migrations have been successfully applied.
+(node:52107) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `pnpm --trace-warnings ...` to show where the warning was created)
+(node:52141) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:52141) DeprecationWarning: Calling client.query() when the client is already executing a query is deprecated and will be removed in pg@9.0. Use async/await or an external async flow control mechanism instead.
+Test Suites: 1 passed, 1 total
+Tests:       10 passed, 10 total
+Snapshots:   0 total
+Time:        14.893 s
+Ran all test suites within paths "libs/platform-core/src/lib/booking-amendments.integration.ts".
+(node:52262) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `pnpm --trace-warnings ...` to show where the warning was created)
+Loaded Prisma config from prisma.config.ts.
+
+Prisma schema loaded from prisma/schema.prisma.
+Datasource "db": PostgreSQL database "junction", schema "phase00_d0ea5925b8a14336b31624669c121b5c" at "127.0.0.1:55432"
+
+58 migrations found in prisma/migrations
+
+Applying migration `20260831120000_platform_foundation`
+Applying migration `20260921000000_durable_foundation`
+Applying migration `20260922000000_demo_persona_access`
+Applying migration `20260922010000_provider_timeout_reconciliation`
+Applying migration `20260922020000_adult_verification_lifecycle`
+Applying migration `20260922030000_demo_provider_quota`
+Applying migration `20260922040000_staff_user_linkage`
+Applying migration `20260922050000_public_vendor_browse`
+Applying migration `20260922060000_adult_verification_mixed_version_compatibility`
+Applying migration `20260922070000_demo_persona_command_quota`
+Applying migration `20260923000000_phase_01_vendor_catalog`
+Applying migration `20260923010000_snake_case_identifiers`
+Applying migration `20260923020000_legacy_identifier_compatibility`
+Applying migration `20260923030000_synthetic_external_effect_idempotency`
+Applying migration `20260923040000_inventory_movements`
+Applying migration `20260924000000_media_upload_intents`
+Applying migration `20260924010000_video_processing_and_moderation`
+Applying migration `20260925000000_real_platform_reviewer_grants`
+Applying migration `20260928000000_retire_legacy_adult_default`
+Applying migration `20260929000000_retire_synthetic_schema`
+Applying migration `20261001000000_durable_didit_sessions`
+Applying migration `20261002000000_durable_realtime_cursor`
+Applying migration `20261006000000_phase_01_marketplace_discovery`
+Applying migration `20261006010000_phase_01_listing_images`
+Applying migration `20261006020000_phase_01_storefront_branding`
+Applying migration `20261009000000_rejected_media_retention`
+Applying migration `20261012000000_inventory_transfers`
+Applying migration `20261012010000_goods_quotes_and_holds`
+Applying migration `20261012020000_goods_paid_orders`
+Applying migration `20261012030000_goods_order_cancellations`
+Applying migration `20261012040000_goods_pickup_fulfillment`
+Applying migration `20261012050000_goods_delivery_milestones`
+Applying migration `20261012060000_goods_returns`
+Applying migration `20261012070000_service_definitions`
+Applying migration `20261012080000_authoritative_schedules`
+Applying migration `20261012090000_atomic_booking_holds`
+Applying migration `20261012100000_paid_bookings`
+Applying migration `20261012110000_booking_cancellations`
+Applying migration `20261012120000_booking_amendments`
+Applying migration `20261012130000_substitutions_waitlists`
+Applying migration `20261012140000_booking_meetings`
+Applying migration `20261012150000_booking_attendance`
+Applying migration `20261012160000_immutable_ledger`
+Applying migration `20261012170000_mixed_cart_quotes`
+Applying migration `20261012180000_promotions_commission`
+Applying migration `20261013030000_atomic_mixed_holds`
+Applying migration `20261013040000_mixed_payment_inbox`
+Applying migration `20261013050000_mixed_purchase_commit`
+Applying migration `20261013060000_component_earnings`
+Applying migration `20261013070000_finance_simulation`
+Applying migration `20261013190000_scoped_support_cases`
+Applying migration `20261013200000_case_resolution_operations`
+Applying migration `20261014010000_trust_enforcement`
+Applying migration `20261014020000_verified_reviews`
+Applying migration `20261014030000_scoped_engagement`
+Applying migration `20261014060000_notifications`
+Applying migration `20261014070000_personalization_analytics`
+Applying migration `20261014080000_data_rights`
+
+The following migration(s) have been applied:
+
+migrations/
+  └─ 20260831120000_platform_foundation/
+    └─ migration.sql
+  └─ 20260921000000_durable_foundation/
+    └─ migration.sql
+  └─ 20260922000000_demo_persona_access/
+    └─ migration.sql
+  └─ 20260922010000_provider_timeout_reconciliation/
+    └─ migration.sql
+  └─ 20260922020000_adult_verification_lifecycle/
+    └─ migration.sql
+  └─ 20260922030000_demo_provider_quota/
+    └─ migration.sql
+  └─ 20260922040000_staff_user_linkage/
+    └─ migration.sql
+  └─ 20260922050000_public_vendor_browse/
+    └─ migration.sql
+  └─ 20260922060000_adult_verification_mixed_version_compatibility/
+    └─ migration.sql
+  └─ 20260922070000_demo_persona_command_quota/
+    └─ migration.sql
+  └─ 20260923000000_phase_01_vendor_catalog/
+    └─ migration.sql
+  └─ 20260923010000_snake_case_identifiers/
+    └─ migration.sql
+  └─ 20260923020000_legacy_identifier_compatibility/
+    └─ migration.sql
+  └─ 20260923030000_synthetic_external_effect_idempotency/
+    └─ migration.sql
+  └─ 20260923040000_inventory_movements/
+    └─ migration.sql
+  └─ 20260924000000_media_upload_intents/
+    └─ migration.sql
+  └─ 20260924010000_video_processing_and_moderation/
+    └─ migration.sql
+  └─ 20260925000000_real_platform_reviewer_grants/
+    └─ migration.sql
+  └─ 20260928000000_retire_legacy_adult_default/
+    └─ migration.sql
+  └─ 20260929000000_retire_synthetic_schema/
+    └─ migration.sql
+  └─ 20261001000000_durable_didit_sessions/
+    └─ migration.sql
+  └─ 20261002000000_durable_realtime_cursor/
+    └─ migration.sql
+  └─ 20261006000000_phase_01_marketplace_discovery/
+    └─ migration.sql
+  └─ 20261006010000_phase_01_listing_images/
+    └─ migration.sql
+  └─ 20261006020000_phase_01_storefront_branding/
+    └─ migration.sql
+  └─ 20261009000000_rejected_media_retention/
+    └─ migration.sql
+  └─ 20261012000000_inventory_transfers/
+    └─ migration.sql
+  └─ 20261012010000_goods_quotes_and_holds/
+    └─ migration.sql
+  └─ 20261012020000_goods_paid_orders/
+    └─ migration.sql
+  └─ 20261012030000_goods_order_cancellations/
+    └─ migration.sql
+  └─ 20261012040000_goods_pickup_fulfillment/
+    └─ migration.sql
+  └─ 20261012050000_goods_delivery_milestones/
+    └─ migration.sql
+  └─ 20261012060000_goods_returns/
+    └─ migration.sql
+  └─ 20261012070000_service_definitions/
+    └─ migration.sql
+  └─ 20261012080000_authoritative_schedules/
+    └─ migration.sql
+  └─ 20261012090000_atomic_booking_holds/
+    └─ migration.sql
+  └─ 20261012100000_paid_bookings/
+    └─ migration.sql
+  └─ 20261012110000_booking_cancellations/
+    └─ migration.sql
+  └─ 20261012120000_booking_amendments/
+    └─ migration.sql
+  └─ 20261012130000_substitutions_waitlists/
+    └─ migration.sql
+  └─ 20261012140000_booking_meetings/
+    └─ migration.sql
+  └─ 20261012150000_booking_attendance/
+    └─ migration.sql
+  └─ 20261012160000_immutable_ledger/
+    └─ migration.sql
+  └─ 20261012170000_mixed_cart_quotes/
+    └─ migration.sql
+  └─ 20261012180000_promotions_commission/
+    └─ migration.sql
+  └─ 20261013030000_atomic_mixed_holds/
+    └─ migration.sql
+  └─ 20261013040000_mixed_payment_inbox/
+    └─ migration.sql
+  └─ 20261013050000_mixed_purchase_commit/
+    └─ migration.sql
+  └─ 20261013060000_component_earnings/
+    └─ migration.sql
+  └─ 20261013070000_finance_simulation/
+    └─ migration.sql
+  └─ 20261013190000_scoped_support_cases/
+    └─ migration.sql
+  └─ 20261013200000_case_resolution_operations/
+    └─ migration.sql
+  └─ 20261014010000_trust_enforcement/
+    └─ migration.sql
+  └─ 20261014020000_verified_reviews/
+    └─ migration.sql
+  └─ 20261014030000_scoped_engagement/
+    └─ migration.sql
+  └─ 20261014060000_notifications/
+    └─ migration.sql
+  └─ 20261014070000_personalization_analytics/
+    └─ migration.sql
+  └─ 20261014080000_data_rights/
+    └─ migration.sql
+
+All migrations have been successfully applied.
+(node:52341) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `pnpm --trace-warnings ...` to show where the warning was created)
+(node:52376) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:52376) DeprecationWarning: Calling client.query() when the client is already executing a query is deprecated and will be removed in pg@9.0. Use async/await or an external async flow control mechanism instead.
+Test Suites: 1 passed, 1 total
+Tests:       12 passed, 12 total
+Snapshots:   0 total
+Time:        16.915 s
+Ran all test suites within paths "libs/platform-core/src/lib/booking-attendance.integration.ts".
+(node:52516) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `pnpm --trace-warnings ...` to show where the warning was created)
+Loaded Prisma config from prisma.config.ts.
+
+Prisma schema loaded from prisma/schema.prisma.
+Datasource "db": PostgreSQL database "junction", schema "phase00_d0ea5925b8a14336b31624669c121b5c" at "127.0.0.1:55432"
+
+58 migrations found in prisma/migrations
+
+Applying migration `20260831120000_platform_foundation`
+Applying migration `20260921000000_durable_foundation`
+Applying migration `20260922000000_demo_persona_access`
+Applying migration `20260922010000_provider_timeout_reconciliation`
+Applying migration `20260922020000_adult_verification_lifecycle`
+Applying migration `20260922030000_demo_provider_quota`
+Applying migration `20260922040000_staff_user_linkage`
+Applying migration `20260922050000_public_vendor_browse`
+Applying migration `20260922060000_adult_verification_mixed_version_compatibility`
+Applying migration `20260922070000_demo_persona_command_quota`
+Applying migration `20260923000000_phase_01_vendor_catalog`
+Applying migration `20260923010000_snake_case_identifiers`
+Applying migration `20260923020000_legacy_identifier_compatibility`
+Applying migration `20260923030000_synthetic_external_effect_idempotency`
+Applying migration `20260923040000_inventory_movements`
+Applying migration `20260924000000_media_upload_intents`
+Applying migration `20260924010000_video_processing_and_moderation`
+Applying migration `20260925000000_real_platform_reviewer_grants`
+Applying migration `20260928000000_retire_legacy_adult_default`
+Applying migration `20260929000000_retire_synthetic_schema`
+Applying migration `20261001000000_durable_didit_sessions`
+Applying migration `20261002000000_durable_realtime_cursor`
+Applying migration `20261006000000_phase_01_marketplace_discovery`
+Applying migration `20261006010000_phase_01_listing_images`
+Applying migration `20261006020000_phase_01_storefront_branding`
+Applying migration `20261009000000_rejected_media_retention`
+Applying migration `20261012000000_inventory_transfers`
+Applying migration `20261012010000_goods_quotes_and_holds`
+Applying migration `20261012020000_goods_paid_orders`
+Applying migration `20261012030000_goods_order_cancellations`
+Applying migration `20261012040000_goods_pickup_fulfillment`
+Applying migration `20261012050000_goods_delivery_milestones`
+Applying migration `20261012060000_goods_returns`
+Applying migration `20261012070000_service_definitions`
+Applying migration `20261012080000_authoritative_schedules`
+Applying migration `20261012090000_atomic_booking_holds`
+Applying migration `20261012100000_paid_bookings`
+Applying migration `20261012110000_booking_cancellations`
+Applying migration `20261012120000_booking_amendments`
+Applying migration `20261012130000_substitutions_waitlists`
+Applying migration `20261012140000_booking_meetings`
+Applying migration `20261012150000_booking_attendance`
+Applying migration `20261012160000_immutable_ledger`
+Applying migration `20261012170000_mixed_cart_quotes`
+Applying migration `20261012180000_promotions_commission`
+Applying migration `20261013030000_atomic_mixed_holds`
+Applying migration `20261013040000_mixed_payment_inbox`
+Applying migration `20261013050000_mixed_purchase_commit`
+Applying migration `20261013060000_component_earnings`
+Applying migration `20261013070000_finance_simulation`
+Applying migration `20261013190000_scoped_support_cases`
+Applying migration `20261013200000_case_resolution_operations`
+Applying migration `20261014010000_trust_enforcement`
+Applying migration `20261014020000_verified_reviews`
+Applying migration `20261014030000_scoped_engagement`
+Applying migration `20261014060000_notifications`
+Applying migration `20261014070000_personalization_analytics`
+Applying migration `20261014080000_data_rights`
+
+The following migration(s) have been applied:
+
+migrations/
+  └─ 20260831120000_platform_foundation/
+    └─ migration.sql
+  └─ 20260921000000_durable_foundation/
+    └─ migration.sql
+  └─ 20260922000000_demo_persona_access/
+    └─ migration.sql
+  └─ 20260922010000_provider_timeout_reconciliation/
+    └─ migration.sql
+  └─ 20260922020000_adult_verification_lifecycle/
+    └─ migration.sql
+  └─ 20260922030000_demo_provider_quota/
+    └─ migration.sql
+  └─ 20260922040000_staff_user_linkage/
+    └─ migration.sql
+  └─ 20260922050000_public_vendor_browse/
+    └─ migration.sql
+  └─ 20260922060000_adult_verification_mixed_version_compatibility/
+    └─ migration.sql
+  └─ 20260922070000_demo_persona_command_quota/
+    └─ migration.sql
+  └─ 20260923000000_phase_01_vendor_catalog/
+    └─ migration.sql
+  └─ 20260923010000_snake_case_identifiers/
+    └─ migration.sql
+  └─ 20260923020000_legacy_identifier_compatibility/
+    └─ migration.sql
+  └─ 20260923030000_synthetic_external_effect_idempotency/
+    └─ migration.sql
+  └─ 20260923040000_inventory_movements/
+    └─ migration.sql
+  └─ 20260924000000_media_upload_intents/
+    └─ migration.sql
+  └─ 20260924010000_video_processing_and_moderation/
+    └─ migration.sql
+  └─ 20260925000000_real_platform_reviewer_grants/
+    └─ migration.sql
+  └─ 20260928000000_retire_legacy_adult_default/
+    └─ migration.sql
+  └─ 20260929000000_retire_synthetic_schema/
+    └─ migration.sql
+  └─ 20261001000000_durable_didit_sessions/
+    └─ migration.sql
+  └─ 20261002000000_durable_realtime_cursor/
+    └─ migration.sql
+  └─ 20261006000000_phase_01_marketplace_discovery/
+    └─ migration.sql
+  └─ 20261006010000_phase_01_listing_images/
+    └─ migration.sql
+  └─ 20261006020000_phase_01_storefront_branding/
+    └─ migration.sql
+  └─ 20261009000000_rejected_media_retention/
+    └─ migration.sql
+  └─ 20261012000000_inventory_transfers/
+    └─ migration.sql
+  └─ 20261012010000_goods_quotes_and_holds/
+    └─ migration.sql
+  └─ 20261012020000_goods_paid_orders/
+    └─ migration.sql
+  └─ 20261012030000_goods_order_cancellations/
+    └─ migration.sql
+  └─ 20261012040000_goods_pickup_fulfillment/
+    └─ migration.sql
+  └─ 20261012050000_goods_delivery_milestones/
+    └─ migration.sql
+  └─ 20261012060000_goods_returns/
+    └─ migration.sql
+  └─ 20261012070000_service_definitions/
+    └─ migration.sql
+  └─ 20261012080000_authoritative_schedules/
+    └─ migration.sql
+  └─ 20261012090000_atomic_booking_holds/
+    └─ migration.sql
+  └─ 20261012100000_paid_bookings/
+    └─ migration.sql
+  └─ 20261012110000_booking_cancellations/
+    └─ migration.sql
+  └─ 20261012120000_booking_amendments/
+    └─ migration.sql
+  └─ 20261012130000_substitutions_waitlists/
+    └─ migration.sql
+  └─ 20261012140000_booking_meetings/
+    └─ migration.sql
+  └─ 20261012150000_booking_attendance/
+    └─ migration.sql
+  └─ 20261012160000_immutable_ledger/
+    └─ migration.sql
+  └─ 20261012170000_mixed_cart_quotes/
+    └─ migration.sql
+  └─ 20261012180000_promotions_commission/
+    └─ migration.sql
+  └─ 20261013030000_atomic_mixed_holds/
+    └─ migration.sql
+  └─ 20261013040000_mixed_payment_inbox/
+    └─ migration.sql
+  └─ 20261013050000_mixed_purchase_commit/
+    └─ migration.sql
+  └─ 20261013060000_component_earnings/
+    └─ migration.sql
+  └─ 20261013070000_finance_simulation/
+    └─ migration.sql
+  └─ 20261013190000_scoped_support_cases/
+    └─ migration.sql
+  └─ 20261013200000_case_resolution_operations/
+    └─ migration.sql
+  └─ 20261014010000_trust_enforcement/
+    └─ migration.sql
+  └─ 20261014020000_verified_reviews/
+    └─ migration.sql
+  └─ 20261014030000_scoped_engagement/
+    └─ migration.sql
+  └─ 20261014060000_notifications/
+    └─ migration.sql
+  └─ 20261014070000_personalization_analytics/
+    └─ migration.sql
+  └─ 20261014080000_data_rights/
+    └─ migration.sql
+
+All migrations have been successfully applied.
+(node:52582) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `pnpm --trace-warnings ...` to show where the warning was created)
+(node:52616) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:52616) DeprecationWarning: Calling client.query() when the client is already executing a query is deprecated and will be removed in pg@9.0. Use async/await or an external async flow control mechanism instead.
+Test Suites: 1 passed, 1 total
+Tests:       13 passed, 13 total
+Snapshots:   0 total
+Time:        17.254 s
+Ran all test suites within paths "libs/platform-core/src/lib/booking-cancellations.integration.ts".
+(node:52723) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `pnpm --trace-warnings ...` to show where the warning was created)
+Loaded Prisma config from prisma.config.ts.
+
+Prisma schema loaded from prisma/schema.prisma.
+Datasource "db": PostgreSQL database "junction", schema "phase00_d0ea5925b8a14336b31624669c121b5c" at "127.0.0.1:55432"
+
+58 migrations found in prisma/migrations
+
+Applying migration `20260831120000_platform_foundation`
+Applying migration `20260921000000_durable_foundation`
+Applying migration `20260922000000_demo_persona_access`
+Applying migration `20260922010000_provider_timeout_reconciliation`
+Applying migration `20260922020000_adult_verification_lifecycle`
+Applying migration `20260922030000_demo_provider_quota`
+Applying migration `20260922040000_staff_user_linkage`
+Applying migration `20260922050000_public_vendor_browse`
+Applying migration `20260922060000_adult_verification_mixed_version_compatibility`
+Applying migration `20260922070000_demo_persona_command_quota`
+Applying migration `20260923000000_phase_01_vendor_catalog`
+Applying migration `20260923010000_snake_case_identifiers`
+Applying migration `20260923020000_legacy_identifier_compatibility`
+Applying migration `20260923030000_synthetic_external_effect_idempotency`
+Applying migration `20260923040000_inventory_movements`
+Applying migration `20260924000000_media_upload_intents`
+Applying migration `20260924010000_video_processing_and_moderation`
+Applying migration `20260925000000_real_platform_reviewer_grants`
+Applying migration `20260928000000_retire_legacy_adult_default`
+Applying migration `20260929000000_retire_synthetic_schema`
+Applying migration `20261001000000_durable_didit_sessions`
+Applying migration `20261002000000_durable_realtime_cursor`
+Applying migration `20261006000000_phase_01_marketplace_discovery`
+Applying migration `20261006010000_phase_01_listing_images`
+Applying migration `20261006020000_phase_01_storefront_branding`
+Applying migration `20261009000000_rejected_media_retention`
+Applying migration `20261012000000_inventory_transfers`
+Applying migration `20261012010000_goods_quotes_and_holds`
+Applying migration `20261012020000_goods_paid_orders`
+Applying migration `20261012030000_goods_order_cancellations`
+Applying migration `20261012040000_goods_pickup_fulfillment`
+Applying migration `20261012050000_goods_delivery_milestones`
+Applying migration `20261012060000_goods_returns`
+Applying migration `20261012070000_service_definitions`
+Applying migration `20261012080000_authoritative_schedules`
+Applying migration `20261012090000_atomic_booking_holds`
+Applying migration `20261012100000_paid_bookings`
+Applying migration `20261012110000_booking_cancellations`
+Applying migration `20261012120000_booking_amendments`
+Applying migration `20261012130000_substitutions_waitlists`
+Applying migration `20261012140000_booking_meetings`
+Applying migration `20261012150000_booking_attendance`
+Applying migration `20261012160000_immutable_ledger`
+Applying migration `20261012170000_mixed_cart_quotes`
+Applying migration `20261012180000_promotions_commission`
+Applying migration `20261013030000_atomic_mixed_holds`
+Applying migration `20261013040000_mixed_payment_inbox`
+Applying migration `20261013050000_mixed_purchase_commit`
+Applying migration `20261013060000_component_earnings`
+Applying migration `20261013070000_finance_simulation`
+Applying migration `20261013190000_scoped_support_cases`
+Applying migration `20261013200000_case_resolution_operations`
+Applying migration `20261014010000_trust_enforcement`
+Applying migration `20261014020000_verified_reviews`
+Applying migration `20261014030000_scoped_engagement`
+Applying migration `20261014060000_notifications`
+Applying migration `20261014070000_personalization_analytics`
+Applying migration `20261014080000_data_rights`
+
+The following migration(s) have been applied:
+
+migrations/
+  └─ 20260831120000_platform_foundation/
+    └─ migration.sql
+  └─ 20260921000000_durable_foundation/
+    └─ migration.sql
+  └─ 20260922000000_demo_persona_access/
+    └─ migration.sql
+  └─ 20260922010000_provider_timeout_reconciliation/
+    └─ migration.sql
+  └─ 20260922020000_adult_verification_lifecycle/
+    └─ migration.sql
+  └─ 20260922030000_demo_provider_quota/
+    └─ migration.sql
+  └─ 20260922040000_staff_user_linkage/
+    └─ migration.sql
+  └─ 20260922050000_public_vendor_browse/
+    └─ migration.sql
+  └─ 20260922060000_adult_verification_mixed_version_compatibility/
+    └─ migration.sql
+  └─ 20260922070000_demo_persona_command_quota/
+    └─ migration.sql
+  └─ 20260923000000_phase_01_vendor_catalog/
+    └─ migration.sql
+  └─ 20260923010000_snake_case_identifiers/
+    └─ migration.sql
+  └─ 20260923020000_legacy_identifier_compatibility/
+    └─ migration.sql
+  └─ 20260923030000_synthetic_external_effect_idempotency/
+    └─ migration.sql
+  └─ 20260923040000_inventory_movements/
+    └─ migration.sql
+  └─ 20260924000000_media_upload_intents/
+    └─ migration.sql
+  └─ 20260924010000_video_processing_and_moderation/
+    └─ migration.sql
+  └─ 20260925000000_real_platform_reviewer_grants/
+    └─ migration.sql
+  └─ 20260928000000_retire_legacy_adult_default/
+    └─ migration.sql
+  └─ 20260929000000_retire_synthetic_schema/
+    └─ migration.sql
+  └─ 20261001000000_durable_didit_sessions/
+    └─ migration.sql
+  └─ 20261002000000_durable_realtime_cursor/
+    └─ migration.sql
+  └─ 20261006000000_phase_01_marketplace_discovery/
+    └─ migration.sql
+  └─ 20261006010000_phase_01_listing_images/
+    └─ migration.sql
+  └─ 20261006020000_phase_01_storefront_branding/
+    └─ migration.sql
+  └─ 20261009000000_rejected_media_retention/
+    └─ migration.sql
+  └─ 20261012000000_inventory_transfers/
+    └─ migration.sql
+  └─ 20261012010000_goods_quotes_and_holds/
+    └─ migration.sql
+  └─ 20261012020000_goods_paid_orders/
+    └─ migration.sql
+  └─ 20261012030000_goods_order_cancellations/
+    └─ migration.sql
+  └─ 20261012040000_goods_pickup_fulfillment/
+    └─ migration.sql
+  └─ 20261012050000_goods_delivery_milestones/
+    └─ migration.sql
+  └─ 20261012060000_goods_returns/
+    └─ migration.sql
+  └─ 20261012070000_service_definitions/
+    └─ migration.sql
+  └─ 20261012080000_authoritative_schedules/
+    └─ migration.sql
+  └─ 20261012090000_atomic_booking_holds/
+    └─ migration.sql
+  └─ 20261012100000_paid_bookings/
+    └─ migration.sql
+  └─ 20261012110000_booking_cancellations/
+    └─ migration.sql
+  └─ 20261012120000_booking_amendments/
+    └─ migration.sql
+  └─ 20261012130000_substitutions_waitlists/
+    └─ migration.sql
+  └─ 20261012140000_booking_meetings/
+    └─ migration.sql
+  └─ 20261012150000_booking_attendance/
+    └─ migration.sql
+  └─ 20261012160000_immutable_ledger/
+    └─ migration.sql
+  └─ 20261012170000_mixed_cart_quotes/
+    └─ migration.sql
+  └─ 20261012180000_promotions_commission/
+    └─ migration.sql
+  └─ 20261013030000_atomic_mixed_holds/
+    └─ migration.sql
+  └─ 20261013040000_mixed_payment_inbox/
+    └─ migration.sql
+  └─ 20261013050000_mixed_purchase_commit/
+    └─ migration.sql
+  └─ 20261013060000_component_earnings/
+    └─ migration.sql
+  └─ 20261013070000_finance_simulation/
+    └─ migration.sql
+  └─ 20261013190000_scoped_support_cases/
+    └─ migration.sql
+  └─ 20261013200000_case_resolution_operations/
+    └─ migration.sql
+  └─ 20261014010000_trust_enforcement/
+    └─ migration.sql
+  └─ 20261014020000_verified_reviews/
+    └─ migration.sql
+  └─ 20261014030000_scoped_engagement/
+    └─ migration.sql
+  └─ 20261014060000_notifications/
+    └─ migration.sql
+  └─ 20261014070000_personalization_analytics/
+    └─ migration.sql
+  └─ 20261014080000_data_rights/
+    └─ migration.sql
+
+All migrations have been successfully applied.
+(node:52790) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `pnpm --trace-warnings ...` to show where the warning was created)
+(node:52828) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:52828) DeprecationWarning: Calling client.query() when the client is already executing a query is deprecated and will be removed in pg@9.0. Use async/await or an external async flow control mechanism instead.
+Test Suites: 1 passed, 1 total
+Tests:       10 passed, 10 total
+Snapshots:   0 total
+Time:        13.99 s
+Ran all test suites within paths "libs/platform-core/src/lib/booking-changes.integration.ts".
+(node:52927) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `pnpm --trace-warnings ...` to show where the warning was created)
+Loaded Prisma config from prisma.config.ts.
+
+Prisma schema loaded from prisma/schema.prisma.
+Datasource "db": PostgreSQL database "junction", schema "phase00_d0ea5925b8a14336b31624669c121b5c" at "127.0.0.1:55432"
+
+58 migrations found in prisma/migrations
+
+Applying migration `20260831120000_platform_foundation`
+Applying migration `20260921000000_durable_foundation`
+Applying migration `20260922000000_demo_persona_access`
+Applying migration `20260922010000_provider_timeout_reconciliation`
+Applying migration `20260922020000_adult_verification_lifecycle`
+Applying migration `20260922030000_demo_provider_quota`
+Applying migration `20260922040000_staff_user_linkage`
+Applying migration `20260922050000_public_vendor_browse`
+Applying migration `20260922060000_adult_verification_mixed_version_compatibility`
+Applying migration `20260922070000_demo_persona_command_quota`
+Applying migration `20260923000000_phase_01_vendor_catalog`
+Applying migration `20260923010000_snake_case_identifiers`
+Applying migration `20260923020000_legacy_identifier_compatibility`
+Applying migration `20260923030000_synthetic_external_effect_idempotency`
+Applying migration `20260923040000_inventory_movements`
+Applying migration `20260924000000_media_upload_intents`
+Applying migration `20260924010000_video_processing_and_moderation`
+Applying migration `20260925000000_real_platform_reviewer_grants`
+Applying migration `20260928000000_retire_legacy_adult_default`
+Applying migration `20260929000000_retire_synthetic_schema`
+Applying migration `20261001000000_durable_didit_sessions`
+Applying migration `20261002000000_durable_realtime_cursor`
+Applying migration `20261006000000_phase_01_marketplace_discovery`
+Applying migration `20261006010000_phase_01_listing_images`
+Applying migration `20261006020000_phase_01_storefront_branding`
+Applying migration `20261009000000_rejected_media_retention`
+Applying migration `20261012000000_inventory_transfers`
+Applying migration `20261012010000_goods_quotes_and_holds`
+Applying migration `20261012020000_goods_paid_orders`
+Applying migration `20261012030000_goods_order_cancellations`
+Applying migration `20261012040000_goods_pickup_fulfillment`
+Applying migration `20261012050000_goods_delivery_milestones`
+Applying migration `20261012060000_goods_returns`
+Applying migration `20261012070000_service_definitions`
+Applying migration `20261012080000_authoritative_schedules`
+Applying migration `20261012090000_atomic_booking_holds`
+Applying migration `20261012100000_paid_bookings`
+Applying migration `20261012110000_booking_cancellations`
+Applying migration `20261012120000_booking_amendments`
+Applying migration `20261012130000_substitutions_waitlists`
+Applying migration `20261012140000_booking_meetings`
+Applying migration `20261012150000_booking_attendance`
+Applying migration `20261012160000_immutable_ledger`
+Applying migration `20261012170000_mixed_cart_quotes`
+Applying migration `20261012180000_promotions_commission`
+Applying migration `20261013030000_atomic_mixed_holds`
+Applying migration `20261013040000_mixed_payment_inbox`
+Applying migration `20261013050000_mixed_purchase_commit`
+Applying migration `20261013060000_component_earnings`
+Applying migration `20261013070000_finance_simulation`
+Applying migration `20261013190000_scoped_support_cases`
+Applying migration `20261013200000_case_resolution_operations`
+Applying migration `20261014010000_trust_enforcement`
+Applying migration `20261014020000_verified_reviews`
+Applying migration `20261014030000_scoped_engagement`
+Applying migration `20261014060000_notifications`
+Applying migration `20261014070000_personalization_analytics`
+Applying migration `20261014080000_data_rights`
+
+The following migration(s) have been applied:
+
+migrations/
+  └─ 20260831120000_platform_foundation/
+    └─ migration.sql
+  └─ 20260921000000_durable_foundation/
+    └─ migration.sql
+  └─ 20260922000000_demo_persona_access/
+    └─ migration.sql
+  └─ 20260922010000_provider_timeout_reconciliation/
+    └─ migration.sql
+  └─ 20260922020000_adult_verification_lifecycle/
+    └─ migration.sql
+  └─ 20260922030000_demo_provider_quota/
+    └─ migration.sql
+  └─ 20260922040000_staff_user_linkage/
+    └─ migration.sql
+  └─ 20260922050000_public_vendor_browse/
+    └─ migration.sql
+  └─ 20260922060000_adult_verification_mixed_version_compatibility/
+    └─ migration.sql
+  └─ 20260922070000_demo_persona_command_quota/
+    └─ migration.sql
+  └─ 20260923000000_phase_01_vendor_catalog/
+    └─ migration.sql
+  └─ 20260923010000_snake_case_identifiers/
+    └─ migration.sql
+  └─ 20260923020000_legacy_identifier_compatibility/
+    └─ migration.sql
+  └─ 20260923030000_synthetic_external_effect_idempotency/
+    └─ migration.sql
+  └─ 20260923040000_inventory_movements/
+    └─ migration.sql
+  └─ 20260924000000_media_upload_intents/
+    └─ migration.sql
+  └─ 20260924010000_video_processing_and_moderation/
+    └─ migration.sql
+  └─ 20260925000000_real_platform_reviewer_grants/
+    └─ migration.sql
+  └─ 20260928000000_retire_legacy_adult_default/
+    └─ migration.sql
+  └─ 20260929000000_retire_synthetic_schema/
+    └─ migration.sql
+  └─ 20261001000000_durable_didit_sessions/
+    └─ migration.sql
+  └─ 20261002000000_durable_realtime_cursor/
+    └─ migration.sql
+  └─ 20261006000000_phase_01_marketplace_discovery/
+    └─ migration.sql
+  └─ 20261006010000_phase_01_listing_images/
+    └─ migration.sql
+  └─ 20261006020000_phase_01_storefront_branding/
+    └─ migration.sql
+  └─ 20261009000000_rejected_media_retention/
+    └─ migration.sql
+  └─ 20261012000000_inventory_transfers/
+    └─ migration.sql
+  └─ 20261012010000_goods_quotes_and_holds/
+    └─ migration.sql
+  └─ 20261012020000_goods_paid_orders/
+    └─ migration.sql
+  └─ 20261012030000_goods_order_cancellations/
+    └─ migration.sql
+  └─ 20261012040000_goods_pickup_fulfillment/
+    └─ migration.sql
+  └─ 20261012050000_goods_delivery_milestones/
+    └─ migration.sql
+  └─ 20261012060000_goods_returns/
+    └─ migration.sql
+  └─ 20261012070000_service_definitions/
+    └─ migration.sql
+  └─ 20261012080000_authoritative_schedules/
+    └─ migration.sql
+  └─ 20261012090000_atomic_booking_holds/
+    └─ migration.sql
+  └─ 20261012100000_paid_bookings/
+    └─ migration.sql
+  └─ 20261012110000_booking_cancellations/
+    └─ migration.sql
+  └─ 20261012120000_booking_amendments/
+    └─ migration.sql
+  └─ 20261012130000_substitutions_waitlists/
+    └─ migration.sql
+  └─ 20261012140000_booking_meetings/
+    └─ migration.sql
+  └─ 20261012150000_booking_attendance/
+    └─ migration.sql
+  └─ 20261012160000_immutable_ledger/
+    └─ migration.sql
+  └─ 20261012170000_mixed_cart_quotes/
+    └─ migration.sql
+  └─ 20261012180000_promotions_commission/
+    └─ migration.sql
+  └─ 20261013030000_atomic_mixed_holds/
+    └─ migration.sql
+  └─ 20261013040000_mixed_payment_inbox/
+    └─ migration.sql
+  └─ 20261013050000_mixed_purchase_commit/
+    └─ migration.sql
+  └─ 20261013060000_component_earnings/
+    └─ migration.sql
+  └─ 20261013070000_finance_simulation/
+    └─ migration.sql
+  └─ 20261013190000_scoped_support_cases/
+    └─ migration.sql
+  └─ 20261013200000_case_resolution_operations/
+    └─ migration.sql
+  └─ 20261014010000_trust_enforcement/
+    └─ migration.sql
+  └─ 20261014020000_verified_reviews/
+    └─ migration.sql
+  └─ 20261014030000_scoped_engagement/
+    └─ migration.sql
+  └─ 20261014060000_notifications/
+    └─ migration.sql
+  └─ 20261014070000_personalization_analytics/
+    └─ migration.sql
+  └─ 20261014080000_data_rights/
+    └─ migration.sql
+
+All migrations have been successfully applied.
+(node:52997) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `pnpm --trace-warnings ...` to show where the warning was created)
+(node:53030) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+Test Suites: 1 passed, 1 total
+Tests:       18 passed, 18 total
+Snapshots:   0 total
+Time:        19.563 s, estimated 20 s
+Ran all test suites within paths "libs/platform-core/src/lib/booking-holds.integration.ts".
+(node:53110) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `pnpm --trace-warnings ...` to show where the warning was created)
+Loaded Prisma config from prisma.config.ts.
+
+Prisma schema loaded from prisma/schema.prisma.
+Datasource "db": PostgreSQL database "junction", schema "phase00_d0ea5925b8a14336b31624669c121b5c" at "127.0.0.1:55432"
+
+58 migrations found in prisma/migrations
+
+Applying migration `20260831120000_platform_foundation`
+Applying migration `20260921000000_durable_foundation`
+Applying migration `20260922000000_demo_persona_access`
+Applying migration `20260922010000_provider_timeout_reconciliation`
+Applying migration `20260922020000_adult_verification_lifecycle`
+Applying migration `20260922030000_demo_provider_quota`
+Applying migration `20260922040000_staff_user_linkage`
+Applying migration `20260922050000_public_vendor_browse`
+Applying migration `20260922060000_adult_verification_mixed_version_compatibility`
+Applying migration `20260922070000_demo_persona_command_quota`
+Applying migration `20260923000000_phase_01_vendor_catalog`
+Applying migration `20260923010000_snake_case_identifiers`
+Applying migration `20260923020000_legacy_identifier_compatibility`
+Applying migration `20260923030000_synthetic_external_effect_idempotency`
+Applying migration `20260923040000_inventory_movements`
+Applying migration `20260924000000_media_upload_intents`
+Applying migration `20260924010000_video_processing_and_moderation`
+Applying migration `20260925000000_real_platform_reviewer_grants`
+Applying migration `20260928000000_retire_legacy_adult_default`
+Applying migration `20260929000000_retire_synthetic_schema`
+Applying migration `20261001000000_durable_didit_sessions`
+Applying migration `20261002000000_durable_realtime_cursor`
+Applying migration `20261006000000_phase_01_marketplace_discovery`
+Applying migration `20261006010000_phase_01_listing_images`
+Applying migration `20261006020000_phase_01_storefront_branding`
+Applying migration `20261009000000_rejected_media_retention`
+Applying migration `20261012000000_inventory_transfers`
+Applying migration `20261012010000_goods_quotes_and_holds`
+Applying migration `20261012020000_goods_paid_orders`
+Applying migration `20261012030000_goods_order_cancellations`
+Applying migration `20261012040000_goods_pickup_fulfillment`
+Applying migration `20261012050000_goods_delivery_milestones`
+Applying migration `20261012060000_goods_returns`
+Applying migration `20261012070000_service_definitions`
+Applying migration `20261012080000_authoritative_schedules`
+Applying migration `20261012090000_atomic_booking_holds`
+Applying migration `20261012100000_paid_bookings`
+Applying migration `20261012110000_booking_cancellations`
+Applying migration `20261012120000_booking_amendments`
+Applying migration `20261012130000_substitutions_waitlists`
+Applying migration `20261012140000_booking_meetings`
+Applying migration `20261012150000_booking_attendance`
+Applying migration `20261012160000_immutable_ledger`
+Applying migration `20261012170000_mixed_cart_quotes`
+Applying migration `20261012180000_promotions_commission`
+Applying migration `20261013030000_atomic_mixed_holds`
+Applying migration `20261013040000_mixed_payment_inbox`
+Applying migration `20261013050000_mixed_purchase_commit`
+Applying migration `20261013060000_component_earnings`
+Applying migration `20261013070000_finance_simulation`
+Applying migration `20261013190000_scoped_support_cases`
+Applying migration `20261013200000_case_resolution_operations`
+Applying migration `20261014010000_trust_enforcement`
+Applying migration `20261014020000_verified_reviews`
+Applying migration `20261014030000_scoped_engagement`
+Applying migration `20261014060000_notifications`
+Applying migration `20261014070000_personalization_analytics`
+Applying migration `20261014080000_data_rights`
+
+The following migration(s) have been applied:
+
+migrations/
+  └─ 20260831120000_platform_foundation/
+    └─ migration.sql
+  └─ 20260921000000_durable_foundation/
+    └─ migration.sql
+  └─ 20260922000000_demo_persona_access/
+    └─ migration.sql
+  └─ 20260922010000_provider_timeout_reconciliation/
+    └─ migration.sql
+  └─ 20260922020000_adult_verification_lifecycle/
+    └─ migration.sql
+  └─ 20260922030000_demo_provider_quota/
+    └─ migration.sql
+  └─ 20260922040000_staff_user_linkage/
+    └─ migration.sql
+  └─ 20260922050000_public_vendor_browse/
+    └─ migration.sql
+  └─ 20260922060000_adult_verification_mixed_version_compatibility/
+    └─ migration.sql
+  └─ 20260922070000_demo_persona_command_quota/
+    └─ migration.sql
+  └─ 20260923000000_phase_01_vendor_catalog/
+    └─ migration.sql
+  └─ 20260923010000_snake_case_identifiers/
+    └─ migration.sql
+  └─ 20260923020000_legacy_identifier_compatibility/
+    └─ migration.sql
+  └─ 20260923030000_synthetic_external_effect_idempotency/
+    └─ migration.sql
+  └─ 20260923040000_inventory_movements/
+    └─ migration.sql
+  └─ 20260924000000_media_upload_intents/
+    └─ migration.sql
+  └─ 20260924010000_video_processing_and_moderation/
+    └─ migration.sql
+  └─ 20260925000000_real_platform_reviewer_grants/
+    └─ migration.sql
+  └─ 20260928000000_retire_legacy_adult_default/
+    └─ migration.sql
+  └─ 20260929000000_retire_synthetic_schema/
+    └─ migration.sql
+  └─ 20261001000000_durable_didit_sessions/
+    └─ migration.sql
+  └─ 20261002000000_durable_realtime_cursor/
+    └─ migration.sql
+  └─ 20261006000000_phase_01_marketplace_discovery/
+    └─ migration.sql
+  └─ 20261006010000_phase_01_listing_images/
+    └─ migration.sql
+  └─ 20261006020000_phase_01_storefront_branding/
+    └─ migration.sql
+  └─ 20261009000000_rejected_media_retention/
+    └─ migration.sql
+  └─ 20261012000000_inventory_transfers/
+    └─ migration.sql
+  └─ 20261012010000_goods_quotes_and_holds/
+    └─ migration.sql
+  └─ 20261012020000_goods_paid_orders/
+    └─ migration.sql
+  └─ 20261012030000_goods_order_cancellations/
+    └─ migration.sql
+  └─ 20261012040000_goods_pickup_fulfillment/
+    └─ migration.sql
+  └─ 20261012050000_goods_delivery_milestones/
+    └─ migration.sql
+  └─ 20261012060000_goods_returns/
+    └─ migration.sql
+  └─ 20261012070000_service_definitions/
+    └─ migration.sql
+  └─ 20261012080000_authoritative_schedules/
+    └─ migration.sql
+  └─ 20261012090000_atomic_booking_holds/
+    └─ migration.sql
+  └─ 20261012100000_paid_bookings/
+    └─ migration.sql
+  └─ 20261012110000_booking_cancellations/
+    └─ migration.sql
+  └─ 20261012120000_booking_amendments/
+    └─ migration.sql
+  └─ 20261012130000_substitutions_waitlists/
+    └─ migration.sql
+  └─ 20261012140000_booking_meetings/
+    └─ migration.sql
+  └─ 20261012150000_booking_attendance/
+    └─ migration.sql
+  └─ 20261012160000_immutable_ledger/
+    └─ migration.sql
+  └─ 20261012170000_mixed_cart_quotes/
+    └─ migration.sql
+  └─ 20261012180000_promotions_commission/
+    └─ migration.sql
+  └─ 20261013030000_atomic_mixed_holds/
+    └─ migration.sql
+  └─ 20261013040000_mixed_payment_inbox/
+    └─ migration.sql
+  └─ 20261013050000_mixed_purchase_commit/
+    └─ migration.sql
+  └─ 20261013060000_component_earnings/
+    └─ migration.sql
+  └─ 20261013070000_finance_simulation/
+    └─ migration.sql
+  └─ 20261013190000_scoped_support_cases/
+    └─ migration.sql
+  └─ 20261013200000_case_resolution_operations/
+    └─ migration.sql
+  └─ 20261014010000_trust_enforcement/
+    └─ migration.sql
+  └─ 20261014020000_verified_reviews/
+    └─ migration.sql
+  └─ 20261014030000_scoped_engagement/
+    └─ migration.sql
+  └─ 20261014060000_notifications/
+    └─ migration.sql
+  └─ 20261014070000_personalization_analytics/
+    └─ migration.sql
+  └─ 20261014080000_data_rights/
+    └─ migration.sql
+
+All migrations have been successfully applied.
+(node:53174) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `pnpm --trace-warnings ...` to show where the warning was created)
+(node:53207) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:53207) DeprecationWarning: Calling client.query() when the client is already executing a query is deprecated and will be removed in pg@9.0. Use async/await or an external async flow control mechanism instead.
+Test Suites: 1 passed, 1 total
+Tests:       12 passed, 12 total
+Snapshots:   0 total
+Time:        18.116 s
+Ran all test suites within paths "libs/platform-core/src/lib/booking-meetings.integration.ts".
+(node:53339) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `pnpm --trace-warnings ...` to show where the warning was created)
+Loaded Prisma config from prisma.config.ts.
+
+Prisma schema loaded from prisma/schema.prisma.
+Datasource "db": PostgreSQL database "junction", schema "phase00_d0ea5925b8a14336b31624669c121b5c" at "127.0.0.1:55432"
+
+58 migrations found in prisma/migrations
+
+Applying migration `20260831120000_platform_foundation`
+Applying migration `20260921000000_durable_foundation`
+Applying migration `20260922000000_demo_persona_access`
+Applying migration `20260922010000_provider_timeout_reconciliation`
+Applying migration `20260922020000_adult_verification_lifecycle`
+Applying migration `20260922030000_demo_provider_quota`
+Applying migration `20260922040000_staff_user_linkage`
+Applying migration `20260922050000_public_vendor_browse`
+Applying migration `20260922060000_adult_verification_mixed_version_compatibility`
+Applying migration `20260922070000_demo_persona_command_quota`
+Applying migration `20260923000000_phase_01_vendor_catalog`
+Applying migration `20260923010000_snake_case_identifiers`
+Applying migration `20260923020000_legacy_identifier_compatibility`
+Applying migration `20260923030000_synthetic_external_effect_idempotency`
+Applying migration `20260923040000_inventory_movements`
+Applying migration `20260924000000_media_upload_intents`
+Applying migration `20260924010000_video_processing_and_moderation`
+Applying migration `20260925000000_real_platform_reviewer_grants`
+Applying migration `20260928000000_retire_legacy_adult_default`
+Applying migration `20260929000000_retire_synthetic_schema`
+Applying migration `20261001000000_durable_didit_sessions`
+Applying migration `20261002000000_durable_realtime_cursor`
+Applying migration `20261006000000_phase_01_marketplace_discovery`
+Applying migration `20261006010000_phase_01_listing_images`
+Applying migration `20261006020000_phase_01_storefront_branding`
+Applying migration `20261009000000_rejected_media_retention`
+Applying migration `20261012000000_inventory_transfers`
+Applying migration `20261012010000_goods_quotes_and_holds`
+Applying migration `20261012020000_goods_paid_orders`
+Applying migration `20261012030000_goods_order_cancellations`
+Applying migration `20261012040000_goods_pickup_fulfillment`
+Applying migration `20261012050000_goods_delivery_milestones`
+Applying migration `20261012060000_goods_returns`
+Applying migration `20261012070000_service_definitions`
+Applying migration `20261012080000_authoritative_schedules`
+Applying migration `20261012090000_atomic_booking_holds`
+Applying migration `20261012100000_paid_bookings`
+Applying migration `20261012110000_booking_cancellations`
+Applying migration `20261012120000_booking_amendments`
+Applying migration `20261012130000_substitutions_waitlists`
+Applying migration `20261012140000_booking_meetings`
+Applying migration `20261012150000_booking_attendance`
+Applying migration `20261012160000_immutable_ledger`
+Applying migration `20261012170000_mixed_cart_quotes`
+Applying migration `20261012180000_promotions_commission`
+Applying migration `20261013030000_atomic_mixed_holds`
+Applying migration `20261013040000_mixed_payment_inbox`
+Applying migration `20261013050000_mixed_purchase_commit`
+Applying migration `20261013060000_component_earnings`
+Applying migration `20261013070000_finance_simulation`
+Applying migration `20261013190000_scoped_support_cases`
+Applying migration `20261013200000_case_resolution_operations`
+Applying migration `20261014010000_trust_enforcement`
+Applying migration `20261014020000_verified_reviews`
+Applying migration `20261014030000_scoped_engagement`
+Applying migration `20261014060000_notifications`
+Applying migration `20261014070000_personalization_analytics`
+Applying migration `20261014080000_data_rights`
+
+The following migration(s) have been applied:
+
+migrations/
+  └─ 20260831120000_platform_foundation/
+    └─ migration.sql
+  └─ 20260921000000_durable_foundation/
+    └─ migration.sql
+  └─ 20260922000000_demo_persona_access/
+    └─ migration.sql
+  └─ 20260922010000_provider_timeout_reconciliation/
+    └─ migration.sql
+  └─ 20260922020000_adult_verification_lifecycle/
+    └─ migration.sql
+  └─ 20260922030000_demo_provider_quota/
+    └─ migration.sql
+  └─ 20260922040000_staff_user_linkage/
+    └─ migration.sql
+  └─ 20260922050000_public_vendor_browse/
+    └─ migration.sql
+  └─ 20260922060000_adult_verification_mixed_version_compatibility/
+    └─ migration.sql
+  └─ 20260922070000_demo_persona_command_quota/
+    └─ migration.sql
+  └─ 20260923000000_phase_01_vendor_catalog/
+    └─ migration.sql
+  └─ 20260923010000_snake_case_identifiers/
+    └─ migration.sql
+  └─ 20260923020000_legacy_identifier_compatibility/
+    └─ migration.sql
+  └─ 20260923030000_synthetic_external_effect_idempotency/
+    └─ migration.sql
+  └─ 20260923040000_inventory_movements/
+    └─ migration.sql
+  └─ 20260924000000_media_upload_intents/
+    └─ migration.sql
+  └─ 20260924010000_video_processing_and_moderation/
+    └─ migration.sql
+  └─ 20260925000000_real_platform_reviewer_grants/
+    └─ migration.sql
+  └─ 20260928000000_retire_legacy_adult_default/
+    └─ migration.sql
+  └─ 20260929000000_retire_synthetic_schema/
+    └─ migration.sql
+  └─ 20261001000000_durable_didit_sessions/
+    └─ migration.sql
+  └─ 20261002000000_durable_realtime_cursor/
+    └─ migration.sql
+  └─ 20261006000000_phase_01_marketplace_discovery/
+    └─ migration.sql
+  └─ 20261006010000_phase_01_listing_images/
+    └─ migration.sql
+  └─ 20261006020000_phase_01_storefront_branding/
+    └─ migration.sql
+  └─ 20261009000000_rejected_media_retention/
+    └─ migration.sql
+  └─ 20261012000000_inventory_transfers/
+    └─ migration.sql
+  └─ 20261012010000_goods_quotes_and_holds/
+    └─ migration.sql
+  └─ 20261012020000_goods_paid_orders/
+    └─ migration.sql
+  └─ 20261012030000_goods_order_cancellations/
+    └─ migration.sql
+  └─ 20261012040000_goods_pickup_fulfillment/
+    └─ migration.sql
+  └─ 20261012050000_goods_delivery_milestones/
+    └─ migration.sql
+  └─ 20261012060000_goods_returns/
+    └─ migration.sql
+  └─ 20261012070000_service_definitions/
+    └─ migration.sql
+  └─ 20261012080000_authoritative_schedules/
+    └─ migration.sql
+  └─ 20261012090000_atomic_booking_holds/
+    └─ migration.sql
+  └─ 20261012100000_paid_bookings/
+    └─ migration.sql
+  └─ 20261012110000_booking_cancellations/
+    └─ migration.sql
+  └─ 20261012120000_booking_amendments/
+    └─ migration.sql
+  └─ 20261012130000_substitutions_waitlists/
+    └─ migration.sql
+  └─ 20261012140000_booking_meetings/
+    └─ migration.sql
+  └─ 20261012150000_booking_attendance/
+    └─ migration.sql
+  └─ 20261012160000_immutable_ledger/
+    └─ migration.sql
+  └─ 20261012170000_mixed_cart_quotes/
+    └─ migration.sql
+  └─ 20261012180000_promotions_commission/
+    └─ migration.sql
+  └─ 20261013030000_atomic_mixed_holds/
+    └─ migration.sql
+  └─ 20261013040000_mixed_payment_inbox/
+    └─ migration.sql
+  └─ 20261013050000_mixed_purchase_commit/
+    └─ migration.sql
+  └─ 20261013060000_component_earnings/
+    └─ migration.sql
+  └─ 20261013070000_finance_simulation/
+    └─ migration.sql
+  └─ 20261013190000_scoped_support_cases/
+    └─ migration.sql
+  └─ 20261013200000_case_resolution_operations/
+    └─ migration.sql
+  └─ 20261014010000_trust_enforcement/
+    └─ migration.sql
+  └─ 20261014020000_verified_reviews/
+    └─ migration.sql
+  └─ 20261014030000_scoped_engagement/
+    └─ migration.sql
+  └─ 20261014060000_notifications/
+    └─ migration.sql
+  └─ 20261014070000_personalization_analytics/
+    └─ migration.sql
+  └─ 20261014080000_data_rights/
+    └─ migration.sql
+
+All migrations have been successfully applied.
+(node:53405) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `pnpm --trace-warnings ...` to show where the warning was created)
+(node:53438) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:53438) DeprecationWarning: Calling client.query() when the client is already executing a query is deprecated and will be removed in pg@9.0. Use async/await or an external async flow control mechanism instead.
+Test Suites: 1 passed, 1 total
+Tests:       9 passed, 9 total
+Snapshots:   0 total
+Time:        10.603 s, estimated 12 s
+Ran all test suites within paths "libs/platform-core/src/lib/bookings.integration.ts".
+(node:53519) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `pnpm --trace-warnings ...` to show where the warning was created)
+Loaded Prisma config from prisma.config.ts.
+
+Prisma schema loaded from prisma/schema.prisma.
+Datasource "db": PostgreSQL database "junction", schema "phase00_d0ea5925b8a14336b31624669c121b5c" at "127.0.0.1:55432"
+
+58 migrations found in prisma/migrations
+
+Applying migration `20260831120000_platform_foundation`
+Applying migration `20260921000000_durable_foundation`
+Applying migration `20260922000000_demo_persona_access`
+Applying migration `20260922010000_provider_timeout_reconciliation`
+Applying migration `20260922020000_adult_verification_lifecycle`
+Applying migration `20260922030000_demo_provider_quota`
+Applying migration `20260922040000_staff_user_linkage`
+Applying migration `20260922050000_public_vendor_browse`
+Applying migration `20260922060000_adult_verification_mixed_version_compatibility`
+Applying migration `20260922070000_demo_persona_command_quota`
+Applying migration `20260923000000_phase_01_vendor_catalog`
+Applying migration `20260923010000_snake_case_identifiers`
+Applying migration `20260923020000_legacy_identifier_compatibility`
+Applying migration `20260923030000_synthetic_external_effect_idempotency`
+Applying migration `20260923040000_inventory_movements`
+Applying migration `20260924000000_media_upload_intents`
+Applying migration `20260924010000_video_processing_and_moderation`
+Applying migration `20260925000000_real_platform_reviewer_grants`
+Applying migration `20260928000000_retire_legacy_adult_default`
+Applying migration `20260929000000_retire_synthetic_schema`
+Applying migration `20261001000000_durable_didit_sessions`
+Applying migration `20261002000000_durable_realtime_cursor`
+Applying migration `20261006000000_phase_01_marketplace_discovery`
+Applying migration `20261006010000_phase_01_listing_images`
+Applying migration `20261006020000_phase_01_storefront_branding`
+Applying migration `20261009000000_rejected_media_retention`
+Applying migration `20261012000000_inventory_transfers`
+Applying migration `20261012010000_goods_quotes_and_holds`
+Applying migration `20261012020000_goods_paid_orders`
+Applying migration `20261012030000_goods_order_cancellations`
+Applying migration `20261012040000_goods_pickup_fulfillment`
+Applying migration `20261012050000_goods_delivery_milestones`
+Applying migration `20261012060000_goods_returns`
+Applying migration `20261012070000_service_definitions`
+Applying migration `20261012080000_authoritative_schedules`
+Applying migration `20261012090000_atomic_booking_holds`
+Applying migration `20261012100000_paid_bookings`
+Applying migration `20261012110000_booking_cancellations`
+Applying migration `20261012120000_booking_amendments`
+Applying migration `20261012130000_substitutions_waitlists`
+Applying migration `20261012140000_booking_meetings`
+Applying migration `20261012150000_booking_attendance`
+Applying migration `20261012160000_immutable_ledger`
+Applying migration `20261012170000_mixed_cart_quotes`
+Applying migration `20261012180000_promotions_commission`
+Applying migration `20261013030000_atomic_mixed_holds`
+Applying migration `20261013040000_mixed_payment_inbox`
+Applying migration `20261013050000_mixed_purchase_commit`
+Applying migration `20261013060000_component_earnings`
+Applying migration `20261013070000_finance_simulation`
+Applying migration `20261013190000_scoped_support_cases`
+Applying migration `20261013200000_case_resolution_operations`
+Applying migration `20261014010000_trust_enforcement`
+Applying migration `20261014020000_verified_reviews`
+Applying migration `20261014030000_scoped_engagement`
+Applying migration `20261014060000_notifications`
+Applying migration `20261014070000_personalization_analytics`
+Applying migration `20261014080000_data_rights`
+
+The following migration(s) have been applied:
+
+migrations/
+  └─ 20260831120000_platform_foundation/
+    └─ migration.sql
+  └─ 20260921000000_durable_foundation/
+    └─ migration.sql
+  └─ 20260922000000_demo_persona_access/
+    └─ migration.sql
+  └─ 20260922010000_provider_timeout_reconciliation/
+    └─ migration.sql
+  └─ 20260922020000_adult_verification_lifecycle/
+    └─ migration.sql
+  └─ 20260922030000_demo_provider_quota/
+    └─ migration.sql
+  └─ 20260922040000_staff_user_linkage/
+    └─ migration.sql
+  └─ 20260922050000_public_vendor_browse/
+    └─ migration.sql
+  └─ 20260922060000_adult_verification_mixed_version_compatibility/
+    └─ migration.sql
+  └─ 20260922070000_demo_persona_command_quota/
+    └─ migration.sql
+  └─ 20260923000000_phase_01_vendor_catalog/
+    └─ migration.sql
+  └─ 20260923010000_snake_case_identifiers/
+    └─ migration.sql
+  └─ 20260923020000_legacy_identifier_compatibility/
+    └─ migration.sql
+  └─ 20260923030000_synthetic_external_effect_idempotency/
+    └─ migration.sql
+  └─ 20260923040000_inventory_movements/
+    └─ migration.sql
+  └─ 20260924000000_media_upload_intents/
+    └─ migration.sql
+  └─ 20260924010000_video_processing_and_moderation/
+    └─ migration.sql
+  └─ 20260925000000_real_platform_reviewer_grants/
+    └─ migration.sql
+  └─ 20260928000000_retire_legacy_adult_default/
+    └─ migration.sql
+  └─ 20260929000000_retire_synthetic_schema/
+    └─ migration.sql
+  └─ 20261001000000_durable_didit_sessions/
+    └─ migration.sql
+  └─ 20261002000000_durable_realtime_cursor/
+    └─ migration.sql
+  └─ 20261006000000_phase_01_marketplace_discovery/
+    └─ migration.sql
+  └─ 20261006010000_phase_01_listing_images/
+    └─ migration.sql
+  └─ 20261006020000_phase_01_storefront_branding/
+    └─ migration.sql
+  └─ 20261009000000_rejected_media_retention/
+    └─ migration.sql
+  └─ 20261012000000_inventory_transfers/
+    └─ migration.sql
+  └─ 20261012010000_goods_quotes_and_holds/
+    └─ migration.sql
+  └─ 20261012020000_goods_paid_orders/
+    └─ migration.sql
+  └─ 20261012030000_goods_order_cancellations/
+    └─ migration.sql
+  └─ 20261012040000_goods_pickup_fulfillment/
+    └─ migration.sql
+  └─ 20261012050000_goods_delivery_milestones/
+    └─ migration.sql
+  └─ 20261012060000_goods_returns/
+    └─ migration.sql
+  └─ 20261012070000_service_definitions/
+    └─ migration.sql
+  └─ 20261012080000_authoritative_schedules/
+    └─ migration.sql
+  └─ 20261012090000_atomic_booking_holds/
+    └─ migration.sql
+  └─ 20261012100000_paid_bookings/
+    └─ migration.sql
+  └─ 20261012110000_booking_cancellations/
+    └─ migration.sql
+  └─ 20261012120000_booking_amendments/
+    └─ migration.sql
+  └─ 20261012130000_substitutions_waitlists/
+    └─ migration.sql
+  └─ 20261012140000_booking_meetings/
+    └─ migration.sql
+  └─ 20261012150000_booking_attendance/
+    └─ migration.sql
+  └─ 20261012160000_immutable_ledger/
+    └─ migration.sql
+  └─ 20261012170000_mixed_cart_quotes/
+    └─ migration.sql
+  └─ 20261012180000_promotions_commission/
+    └─ migration.sql
+  └─ 20261013030000_atomic_mixed_holds/
+    └─ migration.sql
+  └─ 20261013040000_mixed_payment_inbox/
+    └─ migration.sql
+  └─ 20261013050000_mixed_purchase_commit/
+    └─ migration.sql
+  └─ 20261013060000_component_earnings/
+    └─ migration.sql
+  └─ 20261013070000_finance_simulation/
+    └─ migration.sql
+  └─ 20261013190000_scoped_support_cases/
+    └─ migration.sql
+  └─ 20261013200000_case_resolution_operations/
+    └─ migration.sql
+  └─ 20261014010000_trust_enforcement/
+    └─ migration.sql
+  └─ 20261014020000_verified_reviews/
+    └─ migration.sql
+  └─ 20261014030000_scoped_engagement/
+    └─ migration.sql
+  └─ 20261014060000_notifications/
+    └─ migration.sql
+  └─ 20261014070000_personalization_analytics/
+    └─ migration.sql
+  └─ 20261014080000_data_rights/
+    └─ migration.sql
+
+All migrations have been successfully applied.
+(node:53585) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `pnpm --trace-warnings ...` to show where the warning was created)
+(node:53621) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:53621) DeprecationWarning: Calling client.query() when the client is already executing a query is deprecated and will be removed in pg@9.0. Use async/await or an external async flow control mechanism instead.
+Test Suites: 1 passed, 1 total
+Tests:       22 passed, 22 total
+Snapshots:   0 total
+Time:        55.163 s
+Ran all test suites within paths "libs/platform-core/src/lib/case-operations.integration.ts".
+(node:54009) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `pnpm --trace-warnings ...` to show where the warning was created)
+Loaded Prisma config from prisma.config.ts.
+
+Prisma schema loaded from prisma/schema.prisma.
+Datasource "db": PostgreSQL database "junction", schema "phase00_d0ea5925b8a14336b31624669c121b5c" at "127.0.0.1:55432"
+
+58 migrations found in prisma/migrations
+
+Applying migration `20260831120000_platform_foundation`
+Applying migration `20260921000000_durable_foundation`
+Applying migration `20260922000000_demo_persona_access`
+Applying migration `20260922010000_provider_timeout_reconciliation`
+Applying migration `20260922020000_adult_verification_lifecycle`
+Applying migration `20260922030000_demo_provider_quota`
+Applying migration `20260922040000_staff_user_linkage`
+Applying migration `20260922050000_public_vendor_browse`
+Applying migration `20260922060000_adult_verification_mixed_version_compatibility`
+Applying migration `20260922070000_demo_persona_command_quota`
+Applying migration `20260923000000_phase_01_vendor_catalog`
+Applying migration `20260923010000_snake_case_identifiers`
+Applying migration `20260923020000_legacy_identifier_compatibility`
+Applying migration `20260923030000_synthetic_external_effect_idempotency`
+Applying migration `20260923040000_inventory_movements`
+Applying migration `20260924000000_media_upload_intents`
+Applying migration `20260924010000_video_processing_and_moderation`
+Applying migration `20260925000000_real_platform_reviewer_grants`
+Applying migration `20260928000000_retire_legacy_adult_default`
+Applying migration `20260929000000_retire_synthetic_schema`
+Applying migration `20261001000000_durable_didit_sessions`
+Applying migration `20261002000000_durable_realtime_cursor`
+Applying migration `20261006000000_phase_01_marketplace_discovery`
+Applying migration `20261006010000_phase_01_listing_images`
+Applying migration `20261006020000_phase_01_storefront_branding`
+Applying migration `20261009000000_rejected_media_retention`
+Applying migration `20261012000000_inventory_transfers`
+Applying migration `20261012010000_goods_quotes_and_holds`
+Applying migration `20261012020000_goods_paid_orders`
+Applying migration `20261012030000_goods_order_cancellations`
+Applying migration `20261012040000_goods_pickup_fulfillment`
+Applying migration `20261012050000_goods_delivery_milestones`
+Applying migration `20261012060000_goods_returns`
+Applying migration `20261012070000_service_definitions`
+Applying migration `20261012080000_authoritative_schedules`
+Applying migration `20261012090000_atomic_booking_holds`
+Applying migration `20261012100000_paid_bookings`
+Applying migration `20261012110000_booking_cancellations`
+Applying migration `20261012120000_booking_amendments`
+Applying migration `20261012130000_substitutions_waitlists`
+Applying migration `20261012140000_booking_meetings`
+Applying migration `20261012150000_booking_attendance`
+Applying migration `20261012160000_immutable_ledger`
+Applying migration `20261012170000_mixed_cart_quotes`
+Applying migration `20261012180000_promotions_commission`
+Applying migration `20261013030000_atomic_mixed_holds`
+Applying migration `20261013040000_mixed_payment_inbox`
+Applying migration `20261013050000_mixed_purchase_commit`
+Applying migration `20261013060000_component_earnings`
+Applying migration `20261013070000_finance_simulation`
+Applying migration `20261013190000_scoped_support_cases`
+Applying migration `20261013200000_case_resolution_operations`
+Applying migration `20261014010000_trust_enforcement`
+Applying migration `20261014020000_verified_reviews`
+Applying migration `20261014030000_scoped_engagement`
+Applying migration `20261014060000_notifications`
+Applying migration `20261014070000_personalization_analytics`
+Applying migration `20261014080000_data_rights`
+
+The following migration(s) have been applied:
+
+migrations/
+  └─ 20260831120000_platform_foundation/
+    └─ migration.sql
+  └─ 20260921000000_durable_foundation/
+    └─ migration.sql
+  └─ 20260922000000_demo_persona_access/
+    └─ migration.sql
+  └─ 20260922010000_provider_timeout_reconciliation/
+    └─ migration.sql
+  └─ 20260922020000_adult_verification_lifecycle/
+    └─ migration.sql
+  └─ 20260922030000_demo_provider_quota/
+    └─ migration.sql
+  └─ 20260922040000_staff_user_linkage/
+    └─ migration.sql
+  └─ 20260922050000_public_vendor_browse/
+    └─ migration.sql
+  └─ 20260922060000_adult_verification_mixed_version_compatibility/
+    └─ migration.sql
+  └─ 20260922070000_demo_persona_command_quota/
+    └─ migration.sql
+  └─ 20260923000000_phase_01_vendor_catalog/
+    └─ migration.sql
+  └─ 20260923010000_snake_case_identifiers/
+    └─ migration.sql
+  └─ 20260923020000_legacy_identifier_compatibility/
+    └─ migration.sql
+  └─ 20260923030000_synthetic_external_effect_idempotency/
+    └─ migration.sql
+  └─ 20260923040000_inventory_movements/
+    └─ migration.sql
+  └─ 20260924000000_media_upload_intents/
+    └─ migration.sql
+  └─ 20260924010000_video_processing_and_moderation/
+    └─ migration.sql
+  └─ 20260925000000_real_platform_reviewer_grants/
+    └─ migration.sql
+  └─ 20260928000000_retire_legacy_adult_default/
+    └─ migration.sql
+  └─ 20260929000000_retire_synthetic_schema/
+    └─ migration.sql
+  └─ 20261001000000_durable_didit_sessions/
+    └─ migration.sql
+  └─ 20261002000000_durable_realtime_cursor/
+    └─ migration.sql
+  └─ 20261006000000_phase_01_marketplace_discovery/
+    └─ migration.sql
+  └─ 20261006010000_phase_01_listing_images/
+    └─ migration.sql
+  └─ 20261006020000_phase_01_storefront_branding/
+    └─ migration.sql
+  └─ 20261009000000_rejected_media_retention/
+    └─ migration.sql
+  └─ 20261012000000_inventory_transfers/
+    └─ migration.sql
+  └─ 20261012010000_goods_quotes_and_holds/
+    └─ migration.sql
+  └─ 20261012020000_goods_paid_orders/
+    └─ migration.sql
+  └─ 20261012030000_goods_order_cancellations/
+    └─ migration.sql
+  └─ 20261012040000_goods_pickup_fulfillment/
+    └─ migration.sql
+  └─ 20261012050000_goods_delivery_milestones/
+    └─ migration.sql
+  └─ 20261012060000_goods_returns/
+    └─ migration.sql
+  └─ 20261012070000_service_definitions/
+    └─ migration.sql
+  └─ 20261012080000_authoritative_schedules/
+    └─ migration.sql
+  └─ 20261012090000_atomic_booking_holds/
+    └─ migration.sql
+  └─ 20261012100000_paid_bookings/
+    └─ migration.sql
+  └─ 20261012110000_booking_cancellations/
+    └─ migration.sql
+  └─ 20261012120000_booking_amendments/
+    └─ migration.sql
+  └─ 20261012130000_substitutions_waitlists/
+    └─ migration.sql
+  └─ 20261012140000_booking_meetings/
+    └─ migration.sql
+  └─ 20261012150000_booking_attendance/
+    └─ migration.sql
+  └─ 20261012160000_immutable_ledger/
+    └─ migration.sql
+  └─ 20261012170000_mixed_cart_quotes/
+    └─ migration.sql
+  └─ 20261012180000_promotions_commission/
+    └─ migration.sql
+  └─ 20261013030000_atomic_mixed_holds/
+    └─ migration.sql
+  └─ 20261013040000_mixed_payment_inbox/
+    └─ migration.sql
+  └─ 20261013050000_mixed_purchase_commit/
+    └─ migration.sql
+  └─ 20261013060000_component_earnings/
+    └─ migration.sql
+  └─ 20261013070000_finance_simulation/
+    └─ migration.sql
+  └─ 20261013190000_scoped_support_cases/
+    └─ migration.sql
+  └─ 20261013200000_case_resolution_operations/
+    └─ migration.sql
+  └─ 20261014010000_trust_enforcement/
+    └─ migration.sql
+  └─ 20261014020000_verified_reviews/
+    └─ migration.sql
+  └─ 20261014030000_scoped_engagement/
+    └─ migration.sql
+  └─ 20261014060000_notifications/
+    └─ migration.sql
+  └─ 20261014070000_personalization_analytics/
+    └─ migration.sql
+  └─ 20261014080000_data_rights/
+    └─ migration.sql
+
+All migrations have been successfully applied.
+(node:54080) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `pnpm --trace-warnings ...` to show where the warning was created)
+(node:54113) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+Test Suites: 1 passed, 1 total
+Tests:       12 passed, 12 total
+Snapshots:   0 total
+Time:        7.449 s
+Ran all test suites within paths "libs/platform-core/src/lib/data-rights.integration.ts".
+(node:54191) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `pnpm --trace-warnings ...` to show where the warning was created)
+Loaded Prisma config from prisma.config.ts.
+
+Prisma schema loaded from prisma/schema.prisma.
+Datasource "db": PostgreSQL database "junction", schema "phase00_d0ea5925b8a14336b31624669c121b5c" at "127.0.0.1:55432"
+
+58 migrations found in prisma/migrations
+
+Applying migration `20260831120000_platform_foundation`
+Applying migration `20260921000000_durable_foundation`
+Applying migration `20260922000000_demo_persona_access`
+Applying migration `20260922010000_provider_timeout_reconciliation`
+Applying migration `20260922020000_adult_verification_lifecycle`
+Applying migration `20260922030000_demo_provider_quota`
+Applying migration `20260922040000_staff_user_linkage`
+Applying migration `20260922050000_public_vendor_browse`
+Applying migration `20260922060000_adult_verification_mixed_version_compatibility`
+Applying migration `20260922070000_demo_persona_command_quota`
+Applying migration `20260923000000_phase_01_vendor_catalog`
+Applying migration `20260923010000_snake_case_identifiers`
+Applying migration `20260923020000_legacy_identifier_compatibility`
+Applying migration `20260923030000_synthetic_external_effect_idempotency`
+Applying migration `20260923040000_inventory_movements`
+Applying migration `20260924000000_media_upload_intents`
+Applying migration `20260924010000_video_processing_and_moderation`
+Applying migration `20260925000000_real_platform_reviewer_grants`
+Applying migration `20260928000000_retire_legacy_adult_default`
+Applying migration `20260929000000_retire_synthetic_schema`
+Applying migration `20261001000000_durable_didit_sessions`
+Applying migration `20261002000000_durable_realtime_cursor`
+Applying migration `20261006000000_phase_01_marketplace_discovery`
+Applying migration `20261006010000_phase_01_listing_images`
+Applying migration `20261006020000_phase_01_storefront_branding`
+Applying migration `20261009000000_rejected_media_retention`
+Applying migration `20261012000000_inventory_transfers`
+Applying migration `20261012010000_goods_quotes_and_holds`
+Applying migration `20261012020000_goods_paid_orders`
+Applying migration `20261012030000_goods_order_cancellations`
+Applying migration `20261012040000_goods_pickup_fulfillment`
+Applying migration `20261012050000_goods_delivery_milestones`
+Applying migration `20261012060000_goods_returns`
+Applying migration `20261012070000_service_definitions`
+Applying migration `20261012080000_authoritative_schedules`
+Applying migration `20261012090000_atomic_booking_holds`
+Applying migration `20261012100000_paid_bookings`
+Applying migration `20261012110000_booking_cancellations`
+Applying migration `20261012120000_booking_amendments`
+Applying migration `20261012130000_substitutions_waitlists`
+Applying migration `20261012140000_booking_meetings`
+Applying migration `20261012150000_booking_attendance`
+Applying migration `20261012160000_immutable_ledger`
+Applying migration `20261012170000_mixed_cart_quotes`
+Applying migration `20261012180000_promotions_commission`
+Applying migration `20261013030000_atomic_mixed_holds`
+Applying migration `20261013040000_mixed_payment_inbox`
+Applying migration `20261013050000_mixed_purchase_commit`
+Applying migration `20261013060000_component_earnings`
+Applying migration `20261013070000_finance_simulation`
+Applying migration `20261013190000_scoped_support_cases`
+Applying migration `20261013200000_case_resolution_operations`
+Applying migration `20261014010000_trust_enforcement`
+Applying migration `20261014020000_verified_reviews`
+Applying migration `20261014030000_scoped_engagement`
+Applying migration `20261014060000_notifications`
+Applying migration `20261014070000_personalization_analytics`
+Applying migration `20261014080000_data_rights`
+
+The following migration(s) have been applied:
+
+migrations/
+  └─ 20260831120000_platform_foundation/
+    └─ migration.sql
+  └─ 20260921000000_durable_foundation/
+    └─ migration.sql
+  └─ 20260922000000_demo_persona_access/
+    └─ migration.sql
+  └─ 20260922010000_provider_timeout_reconciliation/
+    └─ migration.sql
+  └─ 20260922020000_adult_verification_lifecycle/
+    └─ migration.sql
+  └─ 20260922030000_demo_provider_quota/
+    └─ migration.sql
+  └─ 20260922040000_staff_user_linkage/
+    └─ migration.sql
+  └─ 20260922050000_public_vendor_browse/
+    └─ migration.sql
+  └─ 20260922060000_adult_verification_mixed_version_compatibility/
+    └─ migration.sql
+  └─ 20260922070000_demo_persona_command_quota/
+    └─ migration.sql
+  └─ 20260923000000_phase_01_vendor_catalog/
+    └─ migration.sql
+  └─ 20260923010000_snake_case_identifiers/
+    └─ migration.sql
+  └─ 20260923020000_legacy_identifier_compatibility/
+    └─ migration.sql
+  └─ 20260923030000_synthetic_external_effect_idempotency/
+    └─ migration.sql
+  └─ 20260923040000_inventory_movements/
+    └─ migration.sql
+  └─ 20260924000000_media_upload_intents/
+    └─ migration.sql
+  └─ 20260924010000_video_processing_and_moderation/
+    └─ migration.sql
+  └─ 20260925000000_real_platform_reviewer_grants/
+    └─ migration.sql
+  └─ 20260928000000_retire_legacy_adult_default/
+    └─ migration.sql
+  └─ 20260929000000_retire_synthetic_schema/
+    └─ migration.sql
+  └─ 20261001000000_durable_didit_sessions/
+    └─ migration.sql
+  └─ 20261002000000_durable_realtime_cursor/
+    └─ migration.sql
+  └─ 20261006000000_phase_01_marketplace_discovery/
+    └─ migration.sql
+  └─ 20261006010000_phase_01_listing_images/
+    └─ migration.sql
+  └─ 20261006020000_phase_01_storefront_branding/
+    └─ migration.sql
+  └─ 20261009000000_rejected_media_retention/
+    └─ migration.sql
+  └─ 20261012000000_inventory_transfers/
+    └─ migration.sql
+  └─ 20261012010000_goods_quotes_and_holds/
+    └─ migration.sql
+  └─ 20261012020000_goods_paid_orders/
+    └─ migration.sql
+  └─ 20261012030000_goods_order_cancellations/
+    └─ migration.sql
+  └─ 20261012040000_goods_pickup_fulfillment/
+    └─ migration.sql
+  └─ 20261012050000_goods_delivery_milestones/
+    └─ migration.sql
+  └─ 20261012060000_goods_returns/
+    └─ migration.sql
+  └─ 20261012070000_service_definitions/
+    └─ migration.sql
+  └─ 20261012080000_authoritative_schedules/
+    └─ migration.sql
+  └─ 20261012090000_atomic_booking_holds/
+    └─ migration.sql
+  └─ 20261012100000_paid_bookings/
+    └─ migration.sql
+  └─ 20261012110000_booking_cancellations/
+    └─ migration.sql
+  └─ 20261012120000_booking_amendments/
+    └─ migration.sql
+  └─ 20261012130000_substitutions_waitlists/
+    └─ migration.sql
+  └─ 20261012140000_booking_meetings/
+    └─ migration.sql
+  └─ 20261012150000_booking_attendance/
+    └─ migration.sql
+  └─ 20261012160000_immutable_ledger/
+    └─ migration.sql
+  └─ 20261012170000_mixed_cart_quotes/
+    └─ migration.sql
+  └─ 20261012180000_promotions_commission/
+    └─ migration.sql
+  └─ 20261013030000_atomic_mixed_holds/
+    └─ migration.sql
+  └─ 20261013040000_mixed_payment_inbox/
+    └─ migration.sql
+  └─ 20261013050000_mixed_purchase_commit/
+    └─ migration.sql
+  └─ 20261013060000_component_earnings/
+    └─ migration.sql
+  └─ 20261013070000_finance_simulation/
+    └─ migration.sql
+  └─ 20261013190000_scoped_support_cases/
+    └─ migration.sql
+  └─ 20261013200000_case_resolution_operations/
+    └─ migration.sql
+  └─ 20261014010000_trust_enforcement/
+    └─ migration.sql
+  └─ 20261014020000_verified_reviews/
+    └─ migration.sql
+  └─ 20261014030000_scoped_engagement/
+    └─ migration.sql
+  └─ 20261014060000_notifications/
+    └─ migration.sql
+  └─ 20261014070000_personalization_analytics/
+    └─ migration.sql
+  └─ 20261014080000_data_rights/
+    └─ migration.sql
+
+All migrations have been successfully applied.
+(node:54255) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `pnpm --trace-warnings ...` to show where the warning was created)
+(node:54288) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:54288) DeprecationWarning: Calling client.query() when the client is already executing a query is deprecated and will be removed in pg@9.0. Use async/await or an external async flow control mechanism instead.
+Test Suites: 1 passed, 1 total
+Tests:       19 passed, 19 total
+Snapshots:   0 total
+Time:        40.729 s
+Ran all test suites within paths "libs/platform-core/src/lib/earnings.integration.ts".
+(node:54390) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `pnpm --trace-warnings ...` to show where the warning was created)
+Loaded Prisma config from prisma.config.ts.
+
+Prisma schema loaded from prisma/schema.prisma.
+Datasource "db": PostgreSQL database "junction", schema "phase00_d0ea5925b8a14336b31624669c121b5c" at "127.0.0.1:55432"
+
+58 migrations found in prisma/migrations
+
+Applying migration `20260831120000_platform_foundation`
+Applying migration `20260921000000_durable_foundation`
+Applying migration `20260922000000_demo_persona_access`
+Applying migration `20260922010000_provider_timeout_reconciliation`
+Applying migration `20260922020000_adult_verification_lifecycle`
+Applying migration `20260922030000_demo_provider_quota`
+Applying migration `20260922040000_staff_user_linkage`
+Applying migration `20260922050000_public_vendor_browse`
+Applying migration `20260922060000_adult_verification_mixed_version_compatibility`
+Applying migration `20260922070000_demo_persona_command_quota`
+Applying migration `20260923000000_phase_01_vendor_catalog`
+Applying migration `20260923010000_snake_case_identifiers`
+Applying migration `20260923020000_legacy_identifier_compatibility`
+Applying migration `20260923030000_synthetic_external_effect_idempotency`
+Applying migration `20260923040000_inventory_movements`
+Applying migration `20260924000000_media_upload_intents`
+Applying migration `20260924010000_video_processing_and_moderation`
+Applying migration `20260925000000_real_platform_reviewer_grants`
+Applying migration `20260928000000_retire_legacy_adult_default`
+Applying migration `20260929000000_retire_synthetic_schema`
+Applying migration `20261001000000_durable_didit_sessions`
+Applying migration `20261002000000_durable_realtime_cursor`
+Applying migration `20261006000000_phase_01_marketplace_discovery`
+Applying migration `20261006010000_phase_01_listing_images`
+Applying migration `20261006020000_phase_01_storefront_branding`
+Applying migration `20261009000000_rejected_media_retention`
+Applying migration `20261012000000_inventory_transfers`
+Applying migration `20261012010000_goods_quotes_and_holds`
+Applying migration `20261012020000_goods_paid_orders`
+Applying migration `20261012030000_goods_order_cancellations`
+Applying migration `20261012040000_goods_pickup_fulfillment`
+Applying migration `20261012050000_goods_delivery_milestones`
+Applying migration `20261012060000_goods_returns`
+Applying migration `20261012070000_service_definitions`
+Applying migration `20261012080000_authoritative_schedules`
+Applying migration `20261012090000_atomic_booking_holds`
+Applying migration `20261012100000_paid_bookings`
+Applying migration `20261012110000_booking_cancellations`
+Applying migration `20261012120000_booking_amendments`
+Applying migration `20261012130000_substitutions_waitlists`
+Applying migration `20261012140000_booking_meetings`
+Applying migration `20261012150000_booking_attendance`
+Applying migration `20261012160000_immutable_ledger`
+Applying migration `20261012170000_mixed_cart_quotes`
+Applying migration `20261012180000_promotions_commission`
+Applying migration `20261013030000_atomic_mixed_holds`
+Applying migration `20261013040000_mixed_payment_inbox`
+Applying migration `20261013050000_mixed_purchase_commit`
+Applying migration `20261013060000_component_earnings`
+Applying migration `20261013070000_finance_simulation`
+Applying migration `20261013190000_scoped_support_cases`
+Applying migration `20261013200000_case_resolution_operations`
+Applying migration `20261014010000_trust_enforcement`
+Applying migration `20261014020000_verified_reviews`
+Applying migration `20261014030000_scoped_engagement`
+Applying migration `20261014060000_notifications`
+Applying migration `20261014070000_personalization_analytics`
+Applying migration `20261014080000_data_rights`
+
+The following migration(s) have been applied:
+
+migrations/
+  └─ 20260831120000_platform_foundation/
+    └─ migration.sql
+  └─ 20260921000000_durable_foundation/
+    └─ migration.sql
+  └─ 20260922000000_demo_persona_access/
+    └─ migration.sql
+  └─ 20260922010000_provider_timeout_reconciliation/
+    └─ migration.sql
+  └─ 20260922020000_adult_verification_lifecycle/
+    └─ migration.sql
+  └─ 20260922030000_demo_provider_quota/
+    └─ migration.sql
+  └─ 20260922040000_staff_user_linkage/
+    └─ migration.sql
+  └─ 20260922050000_public_vendor_browse/
+    └─ migration.sql
+  └─ 20260922060000_adult_verification_mixed_version_compatibility/
+    └─ migration.sql
+  └─ 20260922070000_demo_persona_command_quota/
+    └─ migration.sql
+  └─ 20260923000000_phase_01_vendor_catalog/
+    └─ migration.sql
+  └─ 20260923010000_snake_case_identifiers/
+    └─ migration.sql
+  └─ 20260923020000_legacy_identifier_compatibility/
+    └─ migration.sql
+  └─ 20260923030000_synthetic_external_effect_idempotency/
+    └─ migration.sql
+  └─ 20260923040000_inventory_movements/
+    └─ migration.sql
+  └─ 20260924000000_media_upload_intents/
+    └─ migration.sql
+  └─ 20260924010000_video_processing_and_moderation/
+    └─ migration.sql
+  └─ 20260925000000_real_platform_reviewer_grants/
+    └─ migration.sql
+  └─ 20260928000000_retire_legacy_adult_default/
+    └─ migration.sql
+  └─ 20260929000000_retire_synthetic_schema/
+    └─ migration.sql
+  └─ 20261001000000_durable_didit_sessions/
+    └─ migration.sql
+  └─ 20261002000000_durable_realtime_cursor/
+    └─ migration.sql
+  └─ 20261006000000_phase_01_marketplace_discovery/
+    └─ migration.sql
+  └─ 20261006010000_phase_01_listing_images/
+    └─ migration.sql
+  └─ 20261006020000_phase_01_storefront_branding/
+    └─ migration.sql
+  └─ 20261009000000_rejected_media_retention/
+    └─ migration.sql
+  └─ 20261012000000_inventory_transfers/
+    └─ migration.sql
+  └─ 20261012010000_goods_quotes_and_holds/
+    └─ migration.sql
+  └─ 20261012020000_goods_paid_orders/
+    └─ migration.sql
+  └─ 20261012030000_goods_order_cancellations/
+    └─ migration.sql
+  └─ 20261012040000_goods_pickup_fulfillment/
+    └─ migration.sql
+  └─ 20261012050000_goods_delivery_milestones/
+    └─ migration.sql
+  └─ 20261012060000_goods_returns/
+    └─ migration.sql
+  └─ 20261012070000_service_definitions/
+    └─ migration.sql
+  └─ 20261012080000_authoritative_schedules/
+    └─ migration.sql
+  └─ 20261012090000_atomic_booking_holds/
+    └─ migration.sql
+  └─ 20261012100000_paid_bookings/
+    └─ migration.sql
+  └─ 20261012110000_booking_cancellations/
+    └─ migration.sql
+  └─ 20261012120000_booking_amendments/
+    └─ migration.sql
+  └─ 20261012130000_substitutions_waitlists/
+    └─ migration.sql
+  └─ 20261012140000_booking_meetings/
+    └─ migration.sql
+  └─ 20261012150000_booking_attendance/
+    └─ migration.sql
+  └─ 20261012160000_immutable_ledger/
+    └─ migration.sql
+  └─ 20261012170000_mixed_cart_quotes/
+    └─ migration.sql
+  └─ 20261012180000_promotions_commission/
+    └─ migration.sql
+  └─ 20261013030000_atomic_mixed_holds/
+    └─ migration.sql
+  └─ 20261013040000_mixed_payment_inbox/
+    └─ migration.sql
+  └─ 20261013050000_mixed_purchase_commit/
+    └─ migration.sql
+  └─ 20261013060000_component_earnings/
+    └─ migration.sql
+  └─ 20261013070000_finance_simulation/
+    └─ migration.sql
+  └─ 20261013190000_scoped_support_cases/
+    └─ migration.sql
+  └─ 20261013200000_case_resolution_operations/
+    └─ migration.sql
+  └─ 20261014010000_trust_enforcement/
+    └─ migration.sql
+  └─ 20261014020000_verified_reviews/
+    └─ migration.sql
+  └─ 20261014030000_scoped_engagement/
+    └─ migration.sql
+  └─ 20261014060000_notifications/
+    └─ migration.sql
+  └─ 20261014070000_personalization_analytics/
+    └─ migration.sql
+  └─ 20261014080000_data_rights/
+    └─ migration.sql
+
+All migrations have been successfully applied.
+(node:54461) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `pnpm --trace-warnings ...` to show where the warning was created)
+(node:54494) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+Test Suites: 1 passed, 1 total
+Tests:       14 passed, 14 total
+Snapshots:   0 total
+Time:        11.23 s
+Ran all test suites within paths "libs/platform-core/src/lib/engagement-content.integration.ts".
+(node:54657) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `pnpm --trace-warnings ...` to show where the warning was created)
+Loaded Prisma config from prisma.config.ts.
+
+Prisma schema loaded from prisma/schema.prisma.
+Datasource "db": PostgreSQL database "junction", schema "phase00_d0ea5925b8a14336b31624669c121b5c" at "127.0.0.1:55432"
+
+58 migrations found in prisma/migrations
+
+Applying migration `20260831120000_platform_foundation`
+Applying migration `20260921000000_durable_foundation`
+Applying migration `20260922000000_demo_persona_access`
+Applying migration `20260922010000_provider_timeout_reconciliation`
+Applying migration `20260922020000_adult_verification_lifecycle`
+Applying migration `20260922030000_demo_provider_quota`
+Applying migration `20260922040000_staff_user_linkage`
+Applying migration `20260922050000_public_vendor_browse`
+Applying migration `20260922060000_adult_verification_mixed_version_compatibility`
+Applying migration `20260922070000_demo_persona_command_quota`
+Applying migration `20260923000000_phase_01_vendor_catalog`
+Applying migration `20260923010000_snake_case_identifiers`
+Applying migration `20260923020000_legacy_identifier_compatibility`
+Applying migration `20260923030000_synthetic_external_effect_idempotency`
+Applying migration `20260923040000_inventory_movements`
+Applying migration `20260924000000_media_upload_intents`
+Applying migration `20260924010000_video_processing_and_moderation`
+Applying migration `20260925000000_real_platform_reviewer_grants`
+Applying migration `20260928000000_retire_legacy_adult_default`
+Applying migration `20260929000000_retire_synthetic_schema`
+Applying migration `20261001000000_durable_didit_sessions`
+Applying migration `20261002000000_durable_realtime_cursor`
+Applying migration `20261006000000_phase_01_marketplace_discovery`
+Applying migration `20261006010000_phase_01_listing_images`
+Applying migration `20261006020000_phase_01_storefront_branding`
+Applying migration `20261009000000_rejected_media_retention`
+Applying migration `20261012000000_inventory_transfers`
+Applying migration `20261012010000_goods_quotes_and_holds`
+Applying migration `20261012020000_goods_paid_orders`
+Applying migration `20261012030000_goods_order_cancellations`
+Applying migration `20261012040000_goods_pickup_fulfillment`
+Applying migration `20261012050000_goods_delivery_milestones`
+Applying migration `20261012060000_goods_returns`
+Applying migration `20261012070000_service_definitions`
+Applying migration `20261012080000_authoritative_schedules`
+Applying migration `20261012090000_atomic_booking_holds`
+Applying migration `20261012100000_paid_bookings`
+Applying migration `20261012110000_booking_cancellations`
+Applying migration `20261012120000_booking_amendments`
+Applying migration `20261012130000_substitutions_waitlists`
+Applying migration `20261012140000_booking_meetings`
+Applying migration `20261012150000_booking_attendance`
+Applying migration `20261012160000_immutable_ledger`
+Applying migration `20261012170000_mixed_cart_quotes`
+Applying migration `20261012180000_promotions_commission`
+Applying migration `20261013030000_atomic_mixed_holds`
+Applying migration `20261013040000_mixed_payment_inbox`
+Applying migration `20261013050000_mixed_purchase_commit`
+Applying migration `20261013060000_component_earnings`
+Applying migration `20261013070000_finance_simulation`
+Applying migration `20261013190000_scoped_support_cases`
+Applying migration `20261013200000_case_resolution_operations`
+Applying migration `20261014010000_trust_enforcement`
+Applying migration `20261014020000_verified_reviews`
+Applying migration `20261014030000_scoped_engagement`
+Applying migration `20261014060000_notifications`
+Applying migration `20261014070000_personalization_analytics`
+Applying migration `20261014080000_data_rights`
+
+The following migration(s) have been applied:
+
+migrations/
+  └─ 20260831120000_platform_foundation/
+    └─ migration.sql
+  └─ 20260921000000_durable_foundation/
+    └─ migration.sql
+  └─ 20260922000000_demo_persona_access/
+    └─ migration.sql
+  └─ 20260922010000_provider_timeout_reconciliation/
+    └─ migration.sql
+  └─ 20260922020000_adult_verification_lifecycle/
+    └─ migration.sql
+  └─ 20260922030000_demo_provider_quota/
+    └─ migration.sql
+  └─ 20260922040000_staff_user_linkage/
+    └─ migration.sql
+  └─ 20260922050000_public_vendor_browse/
+    └─ migration.sql
+  └─ 20260922060000_adult_verification_mixed_version_compatibility/
+    └─ migration.sql
+  └─ 20260922070000_demo_persona_command_quota/
+    └─ migration.sql
+  └─ 20260923000000_phase_01_vendor_catalog/
+    └─ migration.sql
+  └─ 20260923010000_snake_case_identifiers/
+    └─ migration.sql
+  └─ 20260923020000_legacy_identifier_compatibility/
+    └─ migration.sql
+  └─ 20260923030000_synthetic_external_effect_idempotency/
+    └─ migration.sql
+  └─ 20260923040000_inventory_movements/
+    └─ migration.sql
+  └─ 20260924000000_media_upload_intents/
+    └─ migration.sql
+  └─ 20260924010000_video_processing_and_moderation/
+    └─ migration.sql
+  └─ 20260925000000_real_platform_reviewer_grants/
+    └─ migration.sql
+  └─ 20260928000000_retire_legacy_adult_default/
+    └─ migration.sql
+  └─ 20260929000000_retire_synthetic_schema/
+    └─ migration.sql
+  └─ 20261001000000_durable_didit_sessions/
+    └─ migration.sql
+  └─ 20261002000000_durable_realtime_cursor/
+    └─ migration.sql
+  └─ 20261006000000_phase_01_marketplace_discovery/
+    └─ migration.sql
+  └─ 20261006010000_phase_01_listing_images/
+    └─ migration.sql
+  └─ 20261006020000_phase_01_storefront_branding/
+    └─ migration.sql
+  └─ 20261009000000_rejected_media_retention/
+    └─ migration.sql
+  └─ 20261012000000_inventory_transfers/
+    └─ migration.sql
+  └─ 20261012010000_goods_quotes_and_holds/
+    └─ migration.sql
+  └─ 20261012020000_goods_paid_orders/
+    └─ migration.sql
+  └─ 20261012030000_goods_order_cancellations/
+    └─ migration.sql
+  └─ 20261012040000_goods_pickup_fulfillment/
+    └─ migration.sql
+  └─ 20261012050000_goods_delivery_milestones/
+    └─ migration.sql
+  └─ 20261012060000_goods_returns/
+    └─ migration.sql
+  └─ 20261012070000_service_definitions/
+    └─ migration.sql
+  └─ 20261012080000_authoritative_schedules/
+    └─ migration.sql
+  └─ 20261012090000_atomic_booking_holds/
+    └─ migration.sql
+  └─ 20261012100000_paid_bookings/
+    └─ migration.sql
+  └─ 20261012110000_booking_cancellations/
+    └─ migration.sql
+  └─ 20261012120000_booking_amendments/
+    └─ migration.sql
+  └─ 20261012130000_substitutions_waitlists/
+    └─ migration.sql
+  └─ 20261012140000_booking_meetings/
+    └─ migration.sql
+  └─ 20261012150000_booking_attendance/
+    └─ migration.sql
+  └─ 20261012160000_immutable_ledger/
+    └─ migration.sql
+  └─ 20261012170000_mixed_cart_quotes/
+    └─ migration.sql
+  └─ 20261012180000_promotions_commission/
+    └─ migration.sql
+  └─ 20261013030000_atomic_mixed_holds/
+    └─ migration.sql
+  └─ 20261013040000_mixed_payment_inbox/
+    └─ migration.sql
+  └─ 20261013050000_mixed_purchase_commit/
+    └─ migration.sql
+  └─ 20261013060000_component_earnings/
+    └─ migration.sql
+  └─ 20261013070000_finance_simulation/
+    └─ migration.sql
+  └─ 20261013190000_scoped_support_cases/
+    └─ migration.sql
+  └─ 20261013200000_case_resolution_operations/
+    └─ migration.sql
+  └─ 20261014010000_trust_enforcement/
+    └─ migration.sql
+  └─ 20261014020000_verified_reviews/
+    └─ migration.sql
+  └─ 20261014030000_scoped_engagement/
+    └─ migration.sql
+  └─ 20261014060000_notifications/
+    └─ migration.sql
+  └─ 20261014070000_personalization_analytics/
+    └─ migration.sql
+  └─ 20261014080000_data_rights/
+    └─ migration.sql
+
+All migrations have been successfully applied.
+(node:54726) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `pnpm --trace-warnings ...` to show where the warning was created)
+(node:54759) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:54759) DeprecationWarning: Calling client.query() when the client is already executing a query is deprecated and will be removed in pg@9.0. Use async/await or an external async flow control mechanism instead.
+ FAIL   platform-core  libs/platform-core/src/lib/goods-checkout.integration.ts (126.554 s)
+  ● Phase 02 goods quotes and holds PostgreSQL › goods returns require handoff, preserve unaffected Vendor components and record no-refund evidence
+
+    thrown: "Exceeded timeout of 5000 ms for a test.
+    Add a timeout value to this test to increase the timeout, if this is a long-running test. See https://jestjs.io/docs/api#testname-fn-timeout."
+
+      at _getError (../../node_modules/.pnpm/jest-circus@30.5.2_babel-plugin-macros@3.1.0/node_modules/jest-circus/build/jestAdapterInit.js:1985:12)
+          at Array.map (<anonymous>)
+
+    Cause:
+        thrown: "Exceeded timeout of 5000 ms for a test.
+        Add a timeout value to this test to increase the timeout, if this is a long-running test. See https://jestjs.io/docs/api#testname-fn-timeout."
+
+          1495 | 		await expect(repository.submitGoodsReturn(customer.sessionId, randomUUID(), order.orderId, command)).rejects.toThrow(GoodsCheckoutConflictError)
+          1496 | 	})
+        > 1497 | 	it('goods returns require handoff, preserve unaffected Vendor components and record no-refund evidence', async () => {
+               | 	^
+          1498 | 		const first = await createVendor(),
+          1499 | 			second = await createVendor()
+          1500 | 		const { purchase, payment } = await cancellationPurchase({ groups: [first.selection.groups[0], second.selection.groups[0]] })
+
+          at it (src/lib/goods-checkout.integration.ts:1497:2)
+          at Object.suite (src/lib/goods-checkout.integration.ts:13:1)
+
+  ● Phase 02 goods quotes and holds PostgreSQL › goods returns roll back refund and stock on missing final evidence and preserve unaffected quantities
+
+    thrown: "Exceeded timeout of 5000 ms for a test.
+    Add a timeout value to this test to increase the timeout, if this is a long-running test. See https://jestjs.io/docs/api#testname-fn-timeout."
+
+      at _getError (../../node_modules/.pnpm/jest-circus@30.5.2_babel-plugin-macros@3.1.0/node_modules/jest-circus/build/jestAdapterInit.js:1985:12)
+          at Array.map (<anonymous>)
+
+    Cause:
+        thrown: "Exceeded timeout of 5000 ms for a test.
+        Add a timeout value to this test to increase the timeout, if this is a long-running test. See https://jestjs.io/docs/api#testname-fn-timeout."
+
+          1622 | 		await expect(repository.db.goodsReturnEvent.updateMany({ where: { returnId: submitted.returnId }, data: { evidence: {} } })).rejects.toThrow()
+          1623 | 	})
+        > 1624 | 	it('goods returns roll back refund and stock on missing final evidence and preserve unaffected quantities', async () => {
+               | 	^
+          1625 | 		const { fixture, order, payment, purchase } = await returnFixture('standard', 2)
+          1626 | 		const submitted = await repository.submitGoodsReturn(customer.sessionId, randomUUID(), order.orderId, {
+          1627 | 			lineId: order.lines[0].lineId,
+
+          at it (src/lib/goods-checkout.integration.ts:1624:2)
+          at Object.suite (src/lib/goods-checkout.integration.ts:13:1)
+
+Test Suites: 1 failed, 1 total
+Tests:       2 failed, 49 passed, 51 total
+Snapshots:   0 total
+Time:        126.738 s
+Ran all test suites within paths "libs/platform-core/src/lib/goods-checkout.integration.ts".
+file:///Users/abeni/Documents/projects/misc/project-junction/tools/run-integration.mjs:28
+	if (result.status !== 0) throw new Error('Integration command failed.')
+	                               ^
+
+Error: Integration command failed.
+    at run (file:///Users/abeni/Documents/projects/misc/project-junction/tools/run-integration.mjs:28:33)
+    at file:///Users/abeni/Documents/projects/misc/project-junction/tools/run-integration.mjs:69:5
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+
+Node.js v24.21.0
+Warning: command "node tools/run-integration.mjs" exited with non-zero status code
+
+
+ NX   Running target test-integration for project platform-core and 5 tasks it depends on failed
+
+Failed tasks:
+
+- platform-core:test-integration
+
+Hint: run the command with --verbose for more details.
+
+  Run duration:      7m 39s
+  Cache:             3/5 hit (60%)
+  Critical path:     7m 38s (4 tasks)
+  Recoverable time:  <1ms
+
+  Recommendations:
+    - Speed up or split the longest tasks on the critical path:
+        platform-core:test-integration    7m 32s

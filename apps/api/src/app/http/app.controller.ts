@@ -367,6 +367,45 @@ export class AppController {
 		return this.foundation.platformAnalytics(s, query)
 	}
 
+	@Post('privacy/holds')
+	@ApiBody({ schema: OpenApiSchemaRefs.privacyHoldCommand })
+	@ApiCreatedResponse({ schema: OpenApiSchemaRefs.privacyHoldResult })
+	@Header('Cache-Control', 'private, no-store')
+	@ApiSecurity('junction-auth-cookie')
+	rightsHold(@AuthenticatedSession() s: string | undefined, @Headers('idempotency-key') k: string | undefined, @Body() input: unknown) {
+		return this.foundation.rightsHold(s, k, input)
+	}
+	@Get('privacy/requests')
+	@ApiOkResponse({ schema: OpenApiSchemaRefs.rightsHistory })
+	@Header('Cache-Control', 'private, no-store')
+	@ApiSecurity('junction-auth-cookie')
+	rightsHistory(@AuthenticatedSession() s: string | undefined) {
+		return this.foundation.rightsHistory(s)
+	}
+	@Post('privacy/requests')
+	@ApiBody({ schema: OpenApiSchemaRefs.rightsRequestCommand })
+	@ApiCreatedResponse({ schema: OpenApiSchemaRefs.rightsRequest })
+	@Header('Cache-Control', 'private, no-store')
+	@ApiSecurity('junction-auth-cookie')
+	rightsRequest(@AuthenticatedSession() s: string | undefined, @Headers('idempotency-key') k: string | undefined, @Body() input: unknown) {
+		return this.foundation.rightsRequest(s, k, input)
+	}
+	@Post('privacy/requests/:id/commands')
+	@ApiBody({ schema: OpenApiSchemaRefs.rightsCommand })
+	@ApiCreatedResponse({ schema: OpenApiSchemaRefs.rightsRequest })
+	@Header('Cache-Control', 'private, no-store')
+	@ApiSecurity('junction-auth-cookie')
+	rightsCommand(@AuthenticatedSession() s: string | undefined, @Param('id') id: string, @Body() input: unknown) {
+		return this.foundation.rightsCommand(s, id, input)
+	}
+	@Get('privacy/requests/:id/download')
+	@ApiOkResponse({ schema: OpenApiSchemaRefs.rightsExport })
+	@Header('Cache-Control', 'private, no-store')
+	@Header('Content-Disposition', 'attachment; filename="junction-data.json"')
+	@ApiSecurity('junction-auth-cookie')
+	rightsDownload(@AuthenticatedSession() s: string | undefined, @Param('id') id: string) {
+		return this.foundation.rightsDownload(s, id)
+	}
 	@Get('notifications')
 	@ApiOkResponse({ schema: OpenApiSchemaRefs.notificationHistory })
 	@Header('Cache-Control', 'private, no-store')

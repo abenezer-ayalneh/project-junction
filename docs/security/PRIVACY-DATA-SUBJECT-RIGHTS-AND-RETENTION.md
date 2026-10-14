@@ -18,3 +18,7 @@ Project Junction’s portfolio target uses synthetic content and must minimize p
 Requests and exceptions must be recorded as Support Cases or privacy cases without exposing requester data to unrelated Vendor staff. Retention durations are `REQUIRES-FUTURE-VALIDATION` until counsel and local policy review; the data model must make them configurable and testable.
 
 The [governing retention policy draft](../data/GOVERNING-RETENTION-POLICY.md) contains the proposed registry, hold governance, backup boundary and adoption requirements. New business periods remain proposals until approved; the existing rejected-media default remains provisional.
+
+## Local P05-C08 execution — 2026-10-14
+
+The local [rights workflow and control map](../data/LOCAL-DATA-RIGHTS-WORKFLOW.md) implements owned scoped export, request conflicts, recent authentication, exact artifact expiry, current independent Trust/MFA holds, atomic retry and explicit retained/deleted evidence. It keeps real-account deletion blocked by the unadopted governing policy. Pseudonymization/credential cleanup/ledger integrity are proved only with disposable loopback fixtures; full field/store, processor, stale-backup propagation and legal-policy adoption remain gates.

@@ -1,0 +1,54 @@
+
+ NX   Running target test for project api and 3 tasks it depends on:
+
+
+
+> nx run contracts:build  [existing outputs match the cache, left as is]
+
+
+> nx run platform-core:generate-client  [existing outputs match the cache, left as is]
+
+
+> nx run platform-core:build  [existing outputs match the cache, left as is]
+
+
+> nx run api:test --updateSnapshot
+
+> jest --passWithNoTests=true --updateSnapshot
+
+(node:55507) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:55556) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:55554) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:55557) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:55558) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:55555) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:55553) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:55559) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+Snapshot Summary
+ › 1 snapshot updated from 1 test suite.
+
+Test Suites: 7 passed, 7 total
+Tests:       21 passed, 21 total
+Snapshots:   1 updated, 1 total
+Time:        5.827 s
+Ran all test suites.
+
+
+
+ NX   Successfully ran target test for project api and 3 tasks it depends on
+
+Nx read the output from the cache instead of running the command for 3 out of 4 tasks.
+
+  Run duration:      6.3s
+  Cache:             3/4 hit (75%)
+  Critical path:     6.1s (3 tasks)
+  Recoverable time:  <1ms

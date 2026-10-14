@@ -1,0 +1,9 @@
+{
+	"date": "2026-10-14",
+	"scope": "actual local application schema; no fixture records seeded",
+	"migrationChecksumMatchesSource": true,
+	"requests": 0,
+	"events": 0,
+	"holds": 0,
+	"closedAccounts": 0
+}

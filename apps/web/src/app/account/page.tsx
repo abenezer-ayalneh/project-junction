@@ -69,8 +69,13 @@ export default function AccountPage() {
 					{isPending ? (
 						<p role="status">Checking your session…</p>
 					) : session ? (
-						<div className="space-y-4">
+						<div className="space-y-4 text-center">
 							<p>Signed in as {session.user.email}</p>
+							<p>
+								<Link href="/privacy" className="underline">
+									Manage your data
+								</Link>
+							</p>
 							<p className="text-sm text-muted-foreground">
 								This local development account uses verified email or Google sign-in. Multi-factor and identity verification return before
 								public release.

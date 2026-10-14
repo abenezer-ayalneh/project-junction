@@ -47,3 +47,7 @@ The [media backup lifecycle](./MEDIA-BACKUP-LIFECYCLE.md) now has local schedule
 - [Canonical data model](CANONICAL-DATA-MODEL.md)
 - [Media architecture](../architecture/MEDIA-STORAGE-AND-PROCESSING.md)
 - [Environment matrix](../environments/ENVIRONMENT-MATRIX.md)
+
+## Local P05-C08 rights control map — 2026-10-14
+
+Owned recent-auth export/deletion requests, immutable retry/cancel/evidence, authenticated fifteen-minute JSON artifacts, independent scoped Trust preservation and explicit policy/obligation blockers are implemented locally. The [local field/store control map](./LOCAL-DATA-RIGHTS-WORKFLOW.md) records implemented allowlists, disposal proof scope and retained/deleted evidence. Normal deletion remains blocked by the unadopted governing policy; internal disposable-schema proofs are not a real-account erasure capability or approved schedule. Current-schema restore preserves holds/request evidence and tombstones; external media/processor and stale-backup journal propagation remain open.

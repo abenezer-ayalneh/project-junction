@@ -1,10 +1,11 @@
 /* eslint-disable @typescript-eslint/no-non-null-assertion -- isolated local fixture */
-import { randomUUID } from 'node:crypto'
+import { randomBytes, randomUUID } from 'node:crypto'
 
 import { DomainEventSchema } from 'contracts'
 
 import { AccessDeniedError } from './access.js'
 import { goodsJson } from './goods-support.js'
+import { LocalMixedPaymentAdapter } from './local-mixed-payment.js'
 import { PostgresFoundation } from './postgres-foundation.js'
 const suite = process.env['FOUNDATION_INTEGRATION'] === '1' ? describe : describe.skip
 suite('Phase 05 personalization analytics PostgreSQL', () => {
@@ -182,4 +183,161 @@ suite('Phase 05 personalization analytics PostgreSQL', () => {
 		await expect(r.vendorAnalytics(f.owner.s.id, f.v.id, { userId: f.c.u.id })).rejects.toThrow()
 		expect((await r.vendorAnalytics(f.owner.s.id, f.v.id, { days: 1 })).days).toBe(1)
 	})
+
+	test('pre-capture same-Vendor goods and multiple Booking facts remain distinct through aliases and rebuild', async () => {
+		await r.close()
+		const adapter = new LocalMixedPaymentAdapter(randomBytes(32).toString('hex'))
+		r = new PostgresFoundation(process.env['DATABASE_URL']!, undefined, undefined, undefined, undefined, () => new Date(), undefined, undefined, adapter)
+		const f = await fixture(),
+			calendar = {
+				timezone: 'UTC',
+				weekly: Array.from({ length: 7 }, (_, weekday) => ({ weekday, hours: [{ startMinute: 540, endMinute: 1020 }], breaks: [] })),
+				exceptions: [],
+			}
+		await r.db.user.update({ where: { id: f.c.u.id }, data: { adultVerificationState: 'verified', verifiedAt: new Date() } })
+		await r.db.location.update({
+			where: { id: f.l.id },
+			data: { goodsConfiguration: { pickupEnabled: true, returnTemplate: 'standard', deliveryZones: [] }, goodsConfigurationVersion: 1 },
+		})
+		const staff = await r.db.staff.create({
+			data: {
+				vendorId: f.v.id,
+				displayName: 'Private analytics fixture Staff',
+				schedule: { scopes: [{ mode: 'online', locationId: null, calendar }] },
+				scheduleVersion: 1,
+			},
+		})
+		const optionId = randomUUID(),
+			service = await r.db.listing.create({
+				data: {
+					vendorId: f.v.id,
+					kind: 'service',
+					category: 'appointment',
+					title: 'Analytics appointment',
+					description: 'Local analytics lifecycle fixture',
+					priceCents: 1000,
+					durationMinutes: 30,
+					state: 'published',
+					serviceConfigurationVersion: 1,
+					schedulingRulesVersion: 1,
+					schedulingRules: { timezone: 'UTC', leadTimeMinutes: 0, horizonDays: 30, slotIntervalMinutes: 15 },
+					serviceConfiguration: {
+						capacity: 'staff_only',
+						options: [
+							{
+								id: optionId,
+								label: 'Appointment',
+								priceCents: 1000,
+								durationMinutes: 30,
+								bufferBeforeMinutes: 0,
+								bufferAfterMinutes: 0,
+								locationIds: [],
+								online: true,
+								addons: [],
+								qualifications: [{ staffId: staff.id, locationIds: [], online: true }],
+							},
+						],
+					},
+				},
+			})
+		await r.db.commissionRate.create({
+			data: {
+				workspaceId: f.owner.w.id,
+				actorId: f.owner.u.id,
+				scopeKey: f.v.id,
+				vendorId: f.v.id,
+				basisPoints: 500,
+				effectiveFrom: new Date(Date.now() - 60000),
+				reason: 'Controlled local analytics configuration',
+			},
+		})
+		await r.createInventoryMovement(f.owner.s.id, randomUUID(), { listingId: f.p.id, locationId: f.l.id, reason: 'received', quantityDelta: 5 })
+		const day = new Date(Date.now() + 86400000).toISOString().slice(0, 10)
+		const cart = await r.writeMixedCart(f.c.s.id, randomUUID(), {
+			expectedVersion: 0,
+			selection: {
+				goodsGroups: [
+					{
+						vendorId: f.v.id,
+						locationId: f.l.id,
+						fulfillment: { method: 'pickup' },
+						lines: [{ listingId: f.p.id, quantity: 1, expectedUnitPriceCents: 1000 }],
+					},
+				],
+				bookings: ['10:00', '11:00'].map((time) => ({
+					intentId: randomUUID(),
+					quantity: 1,
+					expectedPriceCents: 1000,
+					selection: {
+						listingId: service.id,
+						optionId,
+						addonIds: [],
+						mode: 'online',
+						locationId: null,
+						staffId: null,
+						start: `${day}T${time}:00Z`,
+						expectedConfigurationVersion: 1,
+						expectedRulesVersion: 1,
+					},
+				})),
+			},
+		})
+		const quote = await r.createMixedQuote(f.c.s.id, randomUUID(), { cartId: cart.cartId, expectedVersion: cart.version })
+		expect(quote.state).toBe('ready')
+		const hold = await r.createMixedHold(f.c.s.id, randomUUID(), { quoteId: quote.quoteId })
+		await drain()
+		const held = async () => (await r.vendorAnalytics(f.owner.s.id, f.v.id, {})).metrics.filter((x) => ['goods_held', 'booking_held'].includes(x.kind))
+		expect(await held()).toEqual(
+			expect.arrayContaining([expect.objectContaining({ kind: 'goods_held', count: 1 }), expect.objectContaining({ kind: 'booking_held', count: 2 })]),
+		)
+		const before = await held(),
+			payment = await r.startMixedPayment(f.c.s.id, randomUUID(), { holdId: hold.holdId })
+		const p = await r.db.mixedPaymentAttempt.findUniqueOrThrow({ where: { id: payment.paymentId } })
+		const raw = Buffer.from(
+			JSON.stringify({
+				eventId: randomUUID(),
+				paymentId: p.id,
+				workspaceId: p.workspaceId,
+				reference: p.providerReference,
+				merchant: 'junction',
+				environment: 'local-controlled',
+				amount: { minorUnits: Number(p.amountMinorUnits), currency: p.currency },
+				outcome: 'succeeded',
+				occurredAt: new Date().toISOString(),
+			}),
+		)
+		await r.receiveMixedPaymentWebhook(raw, adapter.sign(raw, new Date()))
+		expect((await r.readMixedPayment(f.c.s.id, p.id)).purchaseId).not.toBeNull()
+		const projected = await r.db.mixedCheckoutHold.findUniqueOrThrow({
+			where: { id: hold.holdId },
+			include: { goodsProjection: true, bookingIntents: { include: { bookingProjection: true } } },
+		})
+		async function emit(type: 'HoldCreated' | 'BookingHoldCreated', aggregateId: string) {
+			const eventId = randomUUID(),
+				occurredAt = new Date().toISOString(),
+				event = DomainEventSchema.parse({
+					eventId,
+					type,
+					aggregateId,
+					aggregateVersion: 1,
+					workspaceId: f.c.w.id,
+					idempotencyKey: null,
+					causationId: eventId,
+					correlationId: eventId,
+					occurredAt,
+					schemaVersion: 1,
+					payload: {},
+				})
+			await r.db.outboxEvent.create({ data: { eventId, type, workspaceId: f.c.w.id, payload: goodsJson(event), occurredAt: new Date(occurredAt) } })
+		}
+		await emit('HoldCreated', projected.goodsProjection!.id)
+		for (const intent of projected.bookingIntents) await emit('BookingHoldCreated', intent.bookingProjection!.id)
+		await drain()
+		expect(await held()).toEqual(before)
+		const after = await r.vendorAnalytics(f.owner.s.id, f.v.id, {})
+		await r.db.analyticsEvent.deleteMany()
+		await r.db.analyticsProjection.deleteMany()
+		await drain()
+		expect(await r.vendorAnalytics(f.owner.s.id, f.v.id, {})).toEqual(after)
+	}, 30000)
 })

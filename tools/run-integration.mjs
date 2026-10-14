@@ -20,7 +20,10 @@ const env = {
 	JUNCTION_BOOKING_ATTENDANCE_SECRET: randomBytes(32).toString('hex'),
 	TS_NODE_COMPILER_OPTIONS: '{"moduleResolution":"node10","module":"commonjs","customConditions":null}',
 }
+const httpOnly = process.env.FOUNDATION_HTTP_ONLY === '1'
 const focusedTestName = process.env.FOUNDATION_TEST_NAME
+if (httpOnly && (focusedTestName || process.env.FOUNDATION_TEST_FILE || process.env.FOUNDATION_AUTH_PROBE))
+	throw new Error('HTTP-only regression requires the complete unfocused HTTP matrix.')
 const authProbe = process.env.FOUNDATION_AUTH_PROBE
 if (authProbe && (authProbe !== 'google-linking' || focusedTestName)) throw new Error('Use FOUNDATION_AUTH_PROBE=google-linking without FOUNDATION_TEST_NAME.')
 function run(args, overrides = {}) {
@@ -53,7 +56,7 @@ try {
 		run(['db:lock:measure'])
 	}
 	// Generic fixtures use local policy; strict-policy cases explicitly select their runtime.
-	if (!authProbe) {
+	if (!authProbe && !httpOnly) {
 		const jestArgs = ['exec', 'jest', '--config', 'libs/platform-core/jest.config.cts', '--testMatch', '**/*.integration.ts', '--runInBand']
 		{
 			// Public discovery, media ownership and commerce suites intentionally
@@ -91,6 +94,8 @@ try {
 			MIXED_PAYMENT_HTTP_CHECK: '1',
 			MIXED_PURCHASE_HTTP_CHECK: '1',
 		})
+	if (!authProbe && focusedTestName && /Phase 05 data rights/i.test(focusedTestName))
+		run(['exec', 'node', 'tools/check-promotions-commission.mjs'], { JUNCTION_RUNTIME_MODE: 'local', RIGHTS_HTTP_CHECK: '1' })
 	if (!authProbe && focusedTestName && /Phase 05 notifications/i.test(focusedTestName))
 		run(['exec', 'node', 'tools/check-promotions-commission.mjs'], { JUNCTION_RUNTIME_MODE: 'local', NOTIFICATION_HTTP_CHECK: '1' })
 	if (!authProbe && focusedTestName && /Phase 05 engagement content/i.test(focusedTestName))
@@ -112,6 +117,7 @@ try {
 	)
 		run(['exec', 'node', 'tools/check-promotions-commission.mjs'], {
 			JUNCTION_RUNTIME_MODE: 'local',
+			RIGHTS_HTTP_CHECK: !focusedTestName ? '1' : '0',
 			NOTIFICATION_HTTP_CHECK: !focusedTestName ? '1' : '0',
 			ANALYTICS_HTTP_CHECK: !focusedTestName ? '1' : '0',
 			TRUST_HTTP_CHECK: !focusedTestName ? '1' : '0',

@@ -1,0 +1,64 @@
+{
+	"date": "2026-10-14",
+	"chunk": "P05-C08",
+	"status": "complete_locally",
+	"implementationBranch": "codex/p05-c08-data-rights",
+	"baseline": "local main 09fd28823",
+	"checks": {
+		"focusedPostgreSQL": {
+			"status": "passed",
+			"cases": 14,
+			"log": "focused-http.log"
+		},
+		"httpWorker": {
+			"status": "passed",
+			"scope": "built signed-cookie scoped request/export, no-store, cross-owner denial, conflicts/cancel/normal policy blocking and actual local worker"
+		},
+		"workspace": {
+			"status": "passed",
+			"unitTests": 142,
+			"workerSkipped": 1,
+			"log": "workspace.log"
+		},
+		"build": {
+			"status": "passed",
+			"scope": "five projects, final source",
+			"log": "build.log"
+		},
+		"database": {
+			"status": "passed",
+			"migrations": 58,
+			"logs": ["compatibility.log", "upgrade.log", "restore.log", "local-migration.log"],
+			"scope": "final 58-migration compatibility, populated upgrade and populated rights/holds/closed-identity/analytics restore within HTTP-only matrix; local migration",
+			"actualState": "local-state.json"
+		},
+		"fullRegression": {
+			"status": "passed_with_final_affected_suite_and_http_supplements",
+			"postgresqlCases": 480,
+			"isolatedSuites": 33,
+			"log": "regression.log",
+			"note": "All 480 broad PostgreSQL cases passed before final analytics repair and added privileged-export case. Final fourteen rights and nine analytics cases supplement the broad matrix; final complete built HTTP/actual-worker matrix and compatibility/populated upgrade/restore passed separately. Initial overlapping goods-return timeouts did not recur in serialized run. Broad HTTP uncovered pre-capture metric collision, subsequently fixed and reverified.",
+			"finalHttpLog": "http-matrix.log"
+		},
+		"presentation": {
+			"status": "passed",
+			"scope": "three UI cases; desktop/390px mobile anonymous local entry inspected; authenticated behavior signed-cookie HTTP",
+			"images": ["desktop.png", "mobile.png"]
+		},
+		"analyticsRegression": {
+			"status": "passed",
+			"cases": 9,
+			"log": "analytics-regression.log",
+			"scope": "same-Vendor goods/two Booking pre-capture, actual controlled capture, legacy alias and rebuild stability; metric-specific fact-key primary identity"
+		}
+	},
+	"gates": [
+		"governing retention-policy adoption",
+		"full real-account field/store and historical export completeness",
+		"real-content/media/provider/processor disposal",
+		"independent stale-backup journal and target recovery",
+		"independent accessibility",
+		"live providers and formal phase/public release"
+	],
+	"integrationTarget": "local main"
+}

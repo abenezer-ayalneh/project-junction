@@ -142,3 +142,7 @@ Complete the following record in a reviewed policy version; all fields are curre
 | Owner/reviewer approvers, signed decision reference, effective date and next review date                    | Pending        |
 
 Release only the data classes whose schedules, legal requirements and controls are approved and evidenced. The broader [commercial launch gates](../future/DIRE-DAWA-COMMERCIAL-LAUNCH-GATES.md) still apply. This draft completes policy preparation; adoption and implementation remain separate outstanding work.
+
+## Local C08 control evidence — 2026-10-14
+
+The [local rights control map](./LOCAL-DATA-RIGHTS-WORKFLOW.md) adds executable self-service intake/export, current-authenticated download, durable immutable request evidence, independent Trust/MFA subject holds and conservative obligation preflight. Normal deletion is blocked because this draft is unadopted. The internal disposal proof is restricted to disposable loopback fixtures; it does not approve a real-account schedule or complete field/store/processor/archive disposal. Hold reference/classes/operator/review date are recorded; approved field/store specificity, operational review scheduling and owner adoption remain pending. No approval entry above is changed by this implementation evidence.

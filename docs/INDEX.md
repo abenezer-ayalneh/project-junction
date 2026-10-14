@@ -9,6 +9,7 @@
 - **Find a decision:** [Decision register](./governance/DECISION-REGISTER.md) and [traceability matrix](./governance/TRACEABILITY-MATRIX.md).
 - **Understand business rules:** the [policy catalog](./domain/POLICY-CATALOG-AND-SNAPSHOTS.md), [invariants](./domain/CROSS-CONTEXT-INVARIANTS.md), and [state-machine index](./state-machines/STATE-MACHINE-INDEX.md).
 - **Review retention governance:** the [governing retention policy draft](./data/GOVERNING-RETENTION-POLICY.md) for proposed schedules, holds, backup limits and adoption gates; jurisdiction and owner approval remain pending.
+- **Use local account data rights:** the [local rights workflow](./data/LOCAL-DATA-RIGHTS-WORKFLOW.md) for scoped exports, request recovery, Trust holds and policy-blocked deletion; disposable proofs do not approve real-account erasure.
 - **Run local media backups:** the [media backup lifecycle](./data/MEDIA-BACKUP-LIFECYCLE.md) for encrypted scheduling, archive expiry, holds, failure recovery and fenced restores.
 - **Understand the target technical design:** [target system](./architecture/TARGET-SYSTEM-DESCRIPTION.md), [production system](./architecture/PRODUCTION-SYSTEM-DESCRIPTION.md), and [public interfaces](./interfaces/API-CONVENTIONS.md).
 - **Prepare a future team:** [local development setup](./environments/LOCAL-DEVELOPMENT-SETUP.md), [staging deployment](./deployment/STAGING-DEPLOYMENT.md), and [portfolio production deployment](./deployment/PORTFOLIO-PRODUCTION-DEPLOYMENT.md).

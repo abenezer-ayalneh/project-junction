@@ -1,6 +1,6 @@
 # Privacy, Data Rights, and Data Lifecycle
 
-> **Status:** Planned privacy behavior. No personal data store, retention job, export, or deletion workflow exists.
+> **Status:** Local privacy slices exist: Phase 01 rejected-media retention, C07 consent/analytics and C08 scoped rights/export. Governing adoption and real-account erasure remain unapproved.
 
 ## Data-minimization principle
 
@@ -109,3 +109,7 @@ Exact retention periods for messages, evidence, reviews, audit, provider events,
 Personalization consent defaults off independently for each User/workspace. Explicit withdrawal is ordered with recommendation reads under the engagement lock, retains deliberately saved listings/follows, and clears displayed recommendations. Only currently published in-scope saves and followed Vendors supply explainable reasons; anonymous/default/withdrawn discovery uses public publication rules. Consent changes are audited with purpose and policy version; unknown tracking fields are rejected.
 
 First-party analytics projects committed facts into daily UTC Vendor metrics. Projection rows contain source event/fact identity, Vendor, typed metric and day; no Customer/User/session/device identifiers, searches, location coordinates, private messages, evidence or provider payloads. Owner reads require the current Vendor membership; Platform reads require current review capability and stay within the authorized workspace. The 1–90-day query bound does not authorize retention or deletion. Projection receipt/fact deduplication and rebuilds cannot change business truth. No browser-view collection, session replay, fingerprinting, advertising or third-party behavioral tracker is introduced. Rights/retention remain C08 and governing-policy gates.
+
+## Local P05-C08 rights — 2026-10-14
+
+See the [implemented control map](../data/LOCAL-DATA-RIGHTS-WORKFLOW.md) for scoped export, recent authentication, conflicting requests, current Trust/MFA holds, expiry/retries and retained/deleted fixture evidence. Normal deletion remains blocked by the unadopted governing policy. Immutable economic/case/security history is preserved; disposable-schema pseudonymization is not anonymity or all-copy erasure. Formal retention, real-content/provider/archive disposal and target acceptance remain gates.

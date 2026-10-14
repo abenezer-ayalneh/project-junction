@@ -1,0 +1,14 @@
+> project-junction@0.0.0 db:upgrade:check /Users/abeni/Documents/projects/misc/project-junction
+> node tools/check-populated-upgrade.mjs
+
+(node:74477) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:74520) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `pnpm --trace-warnings ...` to show where the warning was created)
+Loaded Prisma config from prisma.config.ts.
+
+No difference detected.
+
+Populated supported-foundation upgrade check passed.
+(node:74624) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `pnpm --trace-warnings ...` to show where the warning was created)
