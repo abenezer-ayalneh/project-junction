@@ -46,11 +46,11 @@ Start by importing your Prisma Client (See: https://pris.ly/d/importing-client)
 (node:87766) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
 (Use `node --trace-warnings ...` to show where the warning was created)
 
-[1mTest Suites: [22m[1m[32m4 passed[39m[22m, 4 total
-[1mTests:       [22m[1m[32m12 passed[39m[22m, 12 total
-[1mSnapshots:   [22m0 total
-[1mTime:[22m        0.63 s, estimated 1 s
-[2mRan all test suites[22m[2m.[22m
+Test Suites: 4 passed, 4 total
+Tests:       12 passed, 12 total
+Snapshots:   0 total
+Time:        0.63 s, estimated 1 s
+Ran all test suites.
 
 > nx run contracts:typecheck  [local cache]
 
@@ -92,11 +92,11 @@ Start by importing your Prisma Client (See: https://pris.ly/d/importing-client)
 (node:95723) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
 (Use `node --trace-warnings ...` to show where the warning was created)
 
-[1mTest Suites: [22m[1m[32m15 passed[39m[22m, 15 total
-[1mTests:       [22m[1m[32m59 passed[39m[22m, 59 total
-[1mSnapshots:   [22m0 total
-[1mTime:[22m        2.009 s
-[2mRan all test suites[22m[2m.[22m
+Test Suites: 15 passed, 15 total
+Tests:       59 passed, 59 total
+Snapshots:   0 total
+Time:        2.009 s
+Ran all test suites.
 
 > nx run web:lint
 
@@ -115,24 +115,24 @@ Start by importing your Prisma Client (See: https://pris.ly/d/importing-client)
 (Use `node --trace-warnings ...` to show where the warning was created)
 (node:95622) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
 (Use `node --trace-warnings ...` to show where the warning was created)
-[0m[0m
-[0m[4m/Users/abeni/Documents/projects/misc/project-junction/libs/platform-core/src/lib/local-mixed-payment.spec.ts[24m[0m
-[0m  [2m14:48[22m  [33mwarning[39m  Forbidden non-null assertion  [2m@typescript-eslint/no-non-null-assertion[22m[0m
-[0m  [2m15:21[22m  [33mwarning[39m  Forbidden non-null assertion  [2m@typescript-eslint/no-non-null-assertion[22m[0m
-[0m[0m
-[0m[4m/Users/abeni/Documents/projects/misc/project-junction/libs/platform-core/src/lib/mixed-payments.ts[24m[0m
-[0m  [2m139:25[22m  [33mwarning[39m  Forbidden non-null assertion  [2m@typescript-eslint/no-non-null-assertion[22m[0m
-[0m  [2m142:63[22m  [33mwarning[39m  Forbidden non-null assertion  [2m@typescript-eslint/no-non-null-assertion[22m[0m
-[0m  [2m437:7[22m   [33mwarning[39m  Forbidden non-null assertion  [2m@typescript-eslint/no-non-null-assertion[22m[0m
-[0m[0m
-[0m[4m/Users/abeni/Documents/projects/misc/project-junction/libs/platform-core/src/lib/mixed-refunds.ts[24m[0m
-[0m  [2m103:25[22m  [33mwarning[39m  Forbidden non-null assertion  [2m@typescript-eslint/no-non-null-assertion[22m[0m
-[0m  [2m113:19[22m  [33mwarning[39m  Forbidden non-null assertion  [2m@typescript-eslint/no-non-null-assertion[22m[0m
-[0m  [2m230:55[22m  [33mwarning[39m  Forbidden non-null assertion  [2m@typescript-eslint/no-non-null-assertion[22m[0m
-[0m  [2m273:78[22m  [33mwarning[39m  Forbidden non-null assertion  [2m@typescript-eslint/no-non-null-assertion[22m[0m
-[0m[0m
-[0m[33m[1m✖ 9 problems (0 errors, 9 warnings)[22m[39m[0m
-[0m[33m[1m[22m[39m[0m
+
+/Users/abeni/Documents/projects/misc/project-junction/libs/platform-core/src/lib/local-mixed-payment.spec.ts
+  14:48  warning  Forbidden non-null assertion  @typescript-eslint/no-non-null-assertion
+  15:21  warning  Forbidden non-null assertion  @typescript-eslint/no-non-null-assertion
+
+/Users/abeni/Documents/projects/misc/project-junction/libs/platform-core/src/lib/mixed-payments.ts
+  139:25  warning  Forbidden non-null assertion  @typescript-eslint/no-non-null-assertion
+  142:63  warning  Forbidden non-null assertion  @typescript-eslint/no-non-null-assertion
+  437:7   warning  Forbidden non-null assertion  @typescript-eslint/no-non-null-assertion
+
+/Users/abeni/Documents/projects/misc/project-junction/libs/platform-core/src/lib/mixed-refunds.ts
+  103:25  warning  Forbidden non-null assertion  @typescript-eslint/no-non-null-assertion
+  113:19  warning  Forbidden non-null assertion  @typescript-eslint/no-non-null-assertion
+  230:55  warning  Forbidden non-null assertion  @typescript-eslint/no-non-null-assertion
+  273:78  warning  Forbidden non-null assertion  @typescript-eslint/no-non-null-assertion
+
+✖ 9 problems (0 errors, 9 warnings)
+
 
 > nx run api:typecheck
 
@@ -182,11 +182,11 @@ Start by importing your Prisma Client (See: https://pris.ly/d/importing-client)
 (node:96033) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
 (Use `node --trace-warnings ...` to show where the warning was created)
 
-[1mTest Suites: [22m[1m[32m11 passed[39m[22m, 11 total
-[1mTests:       [22m[1m[32m50 passed[39m[22m, 50 total
-[1mSnapshots:   [22m0 total
-[1mTime:[22m        [1m[33m6.285 s[39m[22m
-[2mRan all test suites[22m[2m.[22m
+Test Suites: 11 passed, 11 total
+Tests:       50 passed, 50 total
+Snapshots:   0 total
+Time:        6.285 s
+Ran all test suites.
 
 > nx run worker:test
 
@@ -194,11 +194,11 @@ Start by importing your Prisma Client (See: https://pris.ly/d/importing-client)
 
 (node:96092) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
 (Use `node --trace-warnings ...` to show where the warning was created)
-[1mTest Suites: [22m[1m[33m1 skipped[39m[22m, 0 of 1 total
-[1mTests:       [22m[1m[33m1 skipped[39m[22m, 1 total
-[1mSnapshots:   [22m0 total
-[1mTime:[22m        0.814 s
-[2mRan all test suites[22m[2m.[22m
+Test Suites: 1 skipped, 0 of 1 total
+Tests:       1 skipped, 1 total
+Snapshots:   0 total
+Time:        0.814 s
+Ran all test suites.
 
 > nx run api:test
 
@@ -221,11 +221,11 @@ Start by importing your Prisma Client (See: https://pris.ly/d/importing-client)
 (node:95983) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
 (Use `node --trace-warnings ...` to show where the warning was created)
 
-[1mTest Suites: [22m[1m[32m7 passed[39m[22m, 7 total
-[1mTests:       [22m[1m[32m21 passed[39m[22m, 21 total
-[1mSnapshots:   [22m[1m[32m1 passed[39m[22m, 1 total
-[1mTime:[22m        [1m[33m8.425 s[39m[22m
-[2mRan all test suites[22m[2m.[22m
+Test Suites: 7 passed, 7 total
+Tests:       21 passed, 21 total
+Snapshots:   1 passed, 1 total
+Time:        8.425 s
+Ran all test suites.
 
 > nx run web:typecheck
 

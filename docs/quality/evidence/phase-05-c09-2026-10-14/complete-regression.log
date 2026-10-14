@@ -33,28 +33,28 @@ Start by importing your Prisma Client (See: https://pris.ly/d/importing-client)
 
 (node:89590) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
 (Use `node --trace-warnings ...` to show where the warning was created)
-[1m[33mWARNING[39m[22m in [1m../../node_modules/.pnpm/pg@8.23.0/node_modules/pg/lib/native/client.js[39m[22m [1m[32m7:11-31[39m[22m
-[1mModule [1m[31mnot found[39m[22m[1m: [1m[31mError[39m[22m[1m: Can't resolve 'pg-native' in '/Users/abeni/Documents/projects/misc/project-junction/node_modules/.pnpm/pg@8.23.0/node_modules/pg/lib/native'[39m[22m
+WARNING in ../../node_modules/.pnpm/pg@8.23.0/node_modules/pg/lib/native/client.js 7:11-31
+Module not found: Error: Can't resolve 'pg-native' in '/Users/abeni/Documents/projects/misc/project-junction/node_modules/.pnpm/pg@8.23.0/node_modules/pg/lib/native'
 
-[1m[33mWARNING[39m[22m in [1m../../node_modules/.pnpm/standardwebhooks@1.1.1/node_modules/standardwebhooks/dist/index.js[39m[22m
-[1mModule Warning (from ../../node_modules/.pnpm/source-map-loader@5.0.0_webpack@5.110.2/node_modules/source-map-loader/dist/cjs.js):
-[1m[31mFailed[39m[22m[1m to parse source map from '/Users/abeni/Documents/projects/misc/project-junction/node_modules/.pnpm/standardwebhooks@1.1.1/node_modules/standardwebhooks/src/index.ts' file: [1m[31mError[39m[22m[1m: ENOENT: no such file or directory, open '/Users/abeni/Documents/projects/misc/project-junction/node_modules/.pnpm/standardwebhooks@1.1.1/node_modules/standardwebhooks/src/index.ts'[39m[22m
+WARNING in ../../node_modules/.pnpm/standardwebhooks@1.1.1/node_modules/standardwebhooks/dist/index.js
+Module Warning (from ../../node_modules/.pnpm/source-map-loader@5.0.0_webpack@5.110.2/node_modules/source-map-loader/dist/cjs.js):
+Failed to parse source map from '/Users/abeni/Documents/projects/misc/project-junction/node_modules/.pnpm/standardwebhooks@1.1.1/node_modules/standardwebhooks/src/index.ts' file: Error: ENOENT: no such file or directory, open '/Users/abeni/Documents/projects/misc/project-junction/node_modules/.pnpm/standardwebhooks@1.1.1/node_modules/standardwebhooks/src/index.ts'
 
-[1m[33mWARNING[39m[22m in [1m../../node_modules/.pnpm/standardwebhooks@1.1.1/node_modules/standardwebhooks/dist/timing_safe_equal.js[39m[22m
-[1mModule Warning (from ../../node_modules/.pnpm/source-map-loader@5.0.0_webpack@5.110.2/node_modules/source-map-loader/dist/cjs.js):
-[1m[31mFailed[39m[22m[1m to parse source map from '/Users/abeni/Documents/projects/misc/project-junction/node_modules/.pnpm/standardwebhooks@1.1.1/node_modules/standardwebhooks/src/timing_safe_equal.ts' file: [1m[31mError[39m[22m[1m: ENOENT: no such file or directory, open '/Users/abeni/Documents/projects/misc/project-junction/node_modules/.pnpm/standardwebhooks@1.1.1/node_modules/standardwebhooks/src/timing_safe_equal.ts'[39m[22m
+WARNING in ../../node_modules/.pnpm/standardwebhooks@1.1.1/node_modules/standardwebhooks/dist/timing_safe_equal.js
+Module Warning (from ../../node_modules/.pnpm/source-map-loader@5.0.0_webpack@5.110.2/node_modules/source-map-loader/dist/cjs.js):
+Failed to parse source map from '/Users/abeni/Documents/projects/misc/project-junction/node_modules/.pnpm/standardwebhooks@1.1.1/node_modules/standardwebhooks/src/timing_safe_equal.ts' file: Error: ENOENT: no such file or directory, open '/Users/abeni/Documents/projects/misc/project-junction/node_modules/.pnpm/standardwebhooks@1.1.1/node_modules/standardwebhooks/src/timing_safe_equal.ts'
 
-[1m[33mWARNING[39m[22m in [1m../../libs/platform-core/generated/prisma/runtime/client.js[39m[22m
-[1mModule Warning (from ../../node_modules/.pnpm/source-map-loader@5.0.0_webpack@5.110.2/node_modules/source-map-loader/dist/cjs.js):
-[1m[31mFailed[39m[22m[1m to parse source map from '/Users/abeni/Documents/projects/misc/project-junction/libs/platform-core/generated/prisma/runtime/client.js.map' file: [1m[31mError[39m[22m[1m: ENOENT: no such file or directory, open '/Users/abeni/Documents/projects/misc/project-junction/libs/platform-core/generated/prisma/runtime/client.js.map'[39m[22m
+WARNING in ../../libs/platform-core/generated/prisma/runtime/client.js
+Module Warning (from ../../node_modules/.pnpm/source-map-loader@5.0.0_webpack@5.110.2/node_modules/source-map-loader/dist/cjs.js):
+Failed to parse source map from '/Users/abeni/Documents/projects/misc/project-junction/libs/platform-core/generated/prisma/runtime/client.js.map' file: Error: ENOENT: no such file or directory, open '/Users/abeni/Documents/projects/misc/project-junction/libs/platform-core/generated/prisma/runtime/client.js.map'
 
-[1m[33mWARNING[39m[22m in [1m../../node_modules/.pnpm/resend@6.29.0/node_modules/resend/dist/index.cjs[39m[22m [1m[32m246:20-49[39m[22m
-[1mModule [1m[31mnot found[39m[22m[1m: [1m[31mError[39m[22m[1m: Can't resolve '@react-email/render' in '/Users/abeni/Documents/projects/misc/project-junction/node_modules/.pnpm/resend@6.29.0/node_modules/resend/dist'[39m[22m
+WARNING in ../../node_modules/.pnpm/resend@6.29.0/node_modules/resend/dist/index.cjs 246:20-49
+Module not found: Error: Can't resolve '@react-email/render' in '/Users/abeni/Documents/projects/misc/project-junction/node_modules/.pnpm/resend@6.29.0/node_modules/resend/dist'
 
-[1m[33mWARNING[39m[22m in [1m../../node_modules/.pnpm/@better-auth+core@1.7.6_@better-auth+utils@0.4.2_@better-fetch+fetch@1.3.2_better-call@_0d2bc7a1df00020935f55bce76238bfa/node_modules/@better-auth/core/dist/instrumentation/api.mjs[39m[22m [1m[32m7:27-55[39m[22m
-[1mModule [1m[31mnot found[39m[22m[1m: [1m[31mError[39m[22m[1m: Can't resolve '@opentelemetry/api' in '/Users/abeni/Documents/projects/misc/project-junction/node_modules/.pnpm/@better-auth+core@1.7.6_@better-auth+utils@0.4.2_@better-fetch+fetch@1.3.2_better-call@_0d2bc7a1df00020935f55bce76238bfa/node_modules/@better-auth/core/dist/instrumentation'[39m[22m
+WARNING in ../../node_modules/.pnpm/@better-auth+core@1.7.6_@better-auth+utils@0.4.2_@better-fetch+fetch@1.3.2_better-call@_0d2bc7a1df00020935f55bce76238bfa/node_modules/@better-auth/core/dist/instrumentation/api.mjs 7:27-55
+Module not found: Error: Can't resolve '@opentelemetry/api' in '/Users/abeni/Documents/projects/misc/project-junction/node_modules/.pnpm/@better-auth+core@1.7.6_@better-auth+utils@0.4.2_@better-fetch+fetch@1.3.2_better-call@_0d2bc7a1df00020935f55bce76238bfa/node_modules/@better-auth/core/dist/instrumentation'
 
-webpack compiled with [1m[33m6 warnings[39m[22m (d91c36ca585a820d)
+webpack compiled with 6 warnings (d91c36ca585a820d)
 
 > nx run worker:build:production
 
@@ -278,9 +278,9 @@ No pending migrations to apply.
 (Use `pnpm --trace-warnings ...` to show where the warning was created)
 (node:89870) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
 (Use `node --trace-warnings ...` to show where the warning was created)
-[2m2026-10-14T14:40:49.218Z[0m [31mERROR[0m [1m[Better Auth]:[0m account_not_linked
-[2m2026-10-14T14:40:49.291Z[0m [31mERROR[0m [1m[Better Auth]:[0m account_not_linked
-[2m2026-10-14T14:40:49.297Z[0m [31mERROR[0m [1m[Better Auth]:[0m  { error: [32m'invalid_grant'[39m, status: [33m400[39m, statusText: [32m''[39m }
+2026-10-14T14:40:49.218Z ERROR [Better Auth]: account_not_linked
+2026-10-14T14:40:49.291Z ERROR [Better Auth]: account_not_linked
+2026-10-14T14:40:49.297Z ERROR [Better Auth]:  { error: 'invalid_grant', status: 400, statusText: '' }
 Google callback probe passed: email-first linking preserves User ID, Owner membership, locations and catalog access; repeat login, cross-Vendor denial, different-email separation, both verification gates and fresh retry after invalid_code passed. Google responses were controlled local fixtures.
 (node:89913) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
 (Use `pnpm --trace-warnings ...` to show where the warning was created)
@@ -914,11 +914,11 @@ All migrations have been successfully applied.
 (node:90944) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
 (Use `node --trace-warnings ...` to show where the warning was created)
 (node:90944) DeprecationWarning: Calling client.query() when the client is already executing a query is deprecated and will be removed in pg@9.0. Use async/await or an external async flow control mechanism instead.
-[1mTest Suites: [22m[1m[32m1 passed[39m[22m, 1 total
-[1mTests:       [22m[1m[32m10 passed[39m[22m, 10 total
-[1mSnapshots:   [22m0 total
-[1mTime:[22m        12.999 s
-[2mRan all test suites[22m[2m within paths[22m "libs/platform-core/src/lib/booking-amendments.integration.ts"[2m.[22m
+Test Suites: 1 passed, 1 total
+Tests:       10 passed, 10 total
+Snapshots:   0 total
+Time:        12.999 s
+Ran all test suites within paths "libs/platform-core/src/lib/booking-amendments.integration.ts".
 (node:91024) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
 (Use `pnpm --trace-warnings ...` to show where the warning was created)
 Loaded Prisma config from prisma.config.ts.
@@ -1116,11 +1116,11 @@ All migrations have been successfully applied.
 (node:91119) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
 (Use `node --trace-warnings ...` to show where the warning was created)
 (node:91119) DeprecationWarning: Calling client.query() when the client is already executing a query is deprecated and will be removed in pg@9.0. Use async/await or an external async flow control mechanism instead.
-[1mTest Suites: [22m[1m[32m1 passed[39m[22m, 1 total
-[1mTests:       [22m[1m[32m12 passed[39m[22m, 12 total
-[1mSnapshots:   [22m0 total
-[1mTime:[22m        16.896 s, estimated 17 s
-[2mRan all test suites[22m[2m within paths[22m "libs/platform-core/src/lib/booking-attendance.integration.ts"[2m.[22m
+Test Suites: 1 passed, 1 total
+Tests:       12 passed, 12 total
+Snapshots:   0 total
+Time:        16.896 s, estimated 17 s
+Ran all test suites within paths "libs/platform-core/src/lib/booking-attendance.integration.ts".
 (node:91287) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
 (Use `pnpm --trace-warnings ...` to show where the warning was created)
 Loaded Prisma config from prisma.config.ts.
@@ -1318,11 +1318,11 @@ All migrations have been successfully applied.
 (node:91399) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
 (Use `node --trace-warnings ...` to show where the warning was created)
 (node:91399) DeprecationWarning: Calling client.query() when the client is already executing a query is deprecated and will be removed in pg@9.0. Use async/await or an external async flow control mechanism instead.
-[1mTest Suites: [22m[1m[32m1 passed[39m[22m, 1 total
-[1mTests:       [22m[1m[32m13 passed[39m[22m, 13 total
-[1mSnapshots:   [22m0 total
-[1mTime:[22m        [1m[33m28.122 s[39m[22m
-[2mRan all test suites[22m[2m within paths[22m "libs/platform-core/src/lib/booking-cancellations.integration.ts"[2m.[22m
+Test Suites: 1 passed, 1 total
+Tests:       13 passed, 13 total
+Snapshots:   0 total
+Time:        28.122 s
+Ran all test suites within paths "libs/platform-core/src/lib/booking-cancellations.integration.ts".
 (node:91823) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
 (Use `pnpm --trace-warnings ...` to show where the warning was created)
 Loaded Prisma config from prisma.config.ts.
@@ -1520,11 +1520,11 @@ All migrations have been successfully applied.
 (node:92035) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
 (Use `node --trace-warnings ...` to show where the warning was created)
 (node:92035) DeprecationWarning: Calling client.query() when the client is already executing a query is deprecated and will be removed in pg@9.0. Use async/await or an external async flow control mechanism instead.
-[1mTest Suites: [22m[1m[32m1 passed[39m[22m, 1 total
-[1mTests:       [22m[1m[32m10 passed[39m[22m, 10 total
-[1mSnapshots:   [22m0 total
-[1mTime:[22m        12.889 s, estimated 13 s
-[2mRan all test suites[22m[2m within paths[22m "libs/platform-core/src/lib/booking-changes.integration.ts"[2m.[22m
+Test Suites: 1 passed, 1 total
+Tests:       10 passed, 10 total
+Snapshots:   0 total
+Time:        12.889 s, estimated 13 s
+Ran all test suites within paths "libs/platform-core/src/lib/booking-changes.integration.ts".
 (node:92155) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
 (Use `pnpm --trace-warnings ...` to show where the warning was created)
 Loaded Prisma config from prisma.config.ts.
@@ -1721,11 +1721,11 @@ All migrations have been successfully applied.
 (Use `pnpm --trace-warnings ...` to show where the warning was created)
 (node:92282) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
 (Use `node --trace-warnings ...` to show where the warning was created)
-[1mTest Suites: [22m[1m[32m1 passed[39m[22m, 1 total
-[1mTests:       [22m[1m[32m18 passed[39m[22m, 18 total
-[1mSnapshots:   [22m0 total
-[1mTime:[22m        19.658 s
-[2mRan all test suites[22m[2m within paths[22m "libs/platform-core/src/lib/booking-holds.integration.ts"[2m.[22m
+Test Suites: 1 passed, 1 total
+Tests:       18 passed, 18 total
+Snapshots:   0 total
+Time:        19.658 s
+Ran all test suites within paths "libs/platform-core/src/lib/booking-holds.integration.ts".
 (node:92406) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
 (Use `pnpm --trace-warnings ...` to show where the warning was created)
 Loaded Prisma config from prisma.config.ts.
@@ -1923,11 +1923,11 @@ All migrations have been successfully applied.
 (node:92502) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
 (Use `node --trace-warnings ...` to show where the warning was created)
 (node:92502) DeprecationWarning: Calling client.query() when the client is already executing a query is deprecated and will be removed in pg@9.0. Use async/await or an external async flow control mechanism instead.
-[1mTest Suites: [22m[1m[32m1 passed[39m[22m, 1 total
-[1mTests:       [22m[1m[32m12 passed[39m[22m, 12 total
-[1mSnapshots:   [22m0 total
-[1mTime:[22m        16.43 s, estimated 17 s
-[2mRan all test suites[22m[2m within paths[22m "libs/platform-core/src/lib/booking-meetings.integration.ts"[2m.[22m
+Test Suites: 1 passed, 1 total
+Tests:       12 passed, 12 total
+Snapshots:   0 total
+Time:        16.43 s, estimated 17 s
+Ran all test suites within paths "libs/platform-core/src/lib/booking-meetings.integration.ts".
 (node:92582) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
 (Use `pnpm --trace-warnings ...` to show where the warning was created)
 Loaded Prisma config from prisma.config.ts.
@@ -2125,11 +2125,11 @@ All migrations have been successfully applied.
 (node:92679) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
 (Use `node --trace-warnings ...` to show where the warning was created)
 (node:92679) DeprecationWarning: Calling client.query() when the client is already executing a query is deprecated and will be removed in pg@9.0. Use async/await or an external async flow control mechanism instead.
-[1mTest Suites: [22m[1m[32m1 passed[39m[22m, 1 total
-[1mTests:       [22m[1m[32m9 passed[39m[22m, 9 total
-[1mSnapshots:   [22m0 total
-[1mTime:[22m        9.657 s, estimated 11 s
-[2mRan all test suites[22m[2m within paths[22m "libs/platform-core/src/lib/bookings.integration.ts"[2m.[22m
+Test Suites: 1 passed, 1 total
+Tests:       9 passed, 9 total
+Snapshots:   0 total
+Time:        9.657 s, estimated 11 s
+Ran all test suites within paths "libs/platform-core/src/lib/bookings.integration.ts".
 (node:92763) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
 (Use `pnpm --trace-warnings ...` to show where the warning was created)
 Loaded Prisma config from prisma.config.ts.
@@ -2327,11 +2327,11 @@ All migrations have been successfully applied.
 (node:92862) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
 (Use `node --trace-warnings ...` to show where the warning was created)
 (node:92862) DeprecationWarning: Calling client.query() when the client is already executing a query is deprecated and will be removed in pg@9.0. Use async/await or an external async flow control mechanism instead.
-[1mTest Suites: [22m[1m[32m1 passed[39m[22m, 1 total
-[1mTests:       [22m[1m[32m22 passed[39m[22m, 22 total
-[1mSnapshots:   [22m0 total
-[1mTime:[22m        42.377 s, estimated 46 s
-[2mRan all test suites[22m[2m within paths[22m "libs/platform-core/src/lib/case-operations.integration.ts"[2m.[22m
+Test Suites: 1 passed, 1 total
+Tests:       22 passed, 22 total
+Snapshots:   0 total
+Time:        42.377 s, estimated 46 s
+Ran all test suites within paths "libs/platform-core/src/lib/case-operations.integration.ts".
 (node:92971) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
 (Use `pnpm --trace-warnings ...` to show where the warning was created)
 Loaded Prisma config from prisma.config.ts.
@@ -2528,11 +2528,11 @@ All migrations have been successfully applied.
 (Use `pnpm --trace-warnings ...` to show where the warning was created)
 (node:93068) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
 (Use `node --trace-warnings ...` to show where the warning was created)
-[1mTest Suites: [22m[1m[32m1 passed[39m[22m, 1 total
-[1mTests:       [22m[1m[32m14 passed[39m[22m, 14 total
-[1mSnapshots:   [22m0 total
-[1mTime:[22m        8.524 s, estimated 9 s
-[2mRan all test suites[22m[2m within paths[22m "libs/platform-core/src/lib/data-rights.integration.ts"[2m.[22m
+Test Suites: 1 passed, 1 total
+Tests:       14 passed, 14 total
+Snapshots:   0 total
+Time:        8.524 s, estimated 9 s
+Ran all test suites within paths "libs/platform-core/src/lib/data-rights.integration.ts".
 (node:93140) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
 (Use `pnpm --trace-warnings ...` to show where the warning was created)
 Loaded Prisma config from prisma.config.ts.
@@ -2730,11 +2730,11 @@ All migrations have been successfully applied.
 (node:93251) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
 (Use `node --trace-warnings ...` to show where the warning was created)
 (node:93251) DeprecationWarning: Calling client.query() when the client is already executing a query is deprecated and will be removed in pg@9.0. Use async/await or an external async flow control mechanism instead.
-[1mTest Suites: [22m[1m[32m1 passed[39m[22m, 1 total
-[1mTests:       [22m[1m[32m19 passed[39m[22m, 19 total
-[1mSnapshots:   [22m0 total
-[1mTime:[22m        32.968 s, estimated 34 s
-[2mRan all test suites[22m[2m within paths[22m "libs/platform-core/src/lib/earnings.integration.ts"[2m.[22m
+Test Suites: 1 passed, 1 total
+Tests:       19 passed, 19 total
+Snapshots:   0 total
+Time:        32.968 s, estimated 34 s
+Ran all test suites within paths "libs/platform-core/src/lib/earnings.integration.ts".
 (node:93402) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
 (Use `pnpm --trace-warnings ...` to show where the warning was created)
 Loaded Prisma config from prisma.config.ts.
@@ -2931,11 +2931,11 @@ All migrations have been successfully applied.
 (Use `pnpm --trace-warnings ...` to show where the warning was created)
 (node:93503) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
 (Use `node --trace-warnings ...` to show where the warning was created)
-[1mTest Suites: [22m[1m[32m1 passed[39m[22m, 1 total
-[1mTests:       [22m[1m[32m14 passed[39m[22m, 14 total
-[1mSnapshots:   [22m0 total
-[1mTime:[22m        10.585 s
-[2mRan all test suites[22m[2m within paths[22m "libs/platform-core/src/lib/engagement-content.integration.ts"[2m.[22m
+Test Suites: 1 passed, 1 total
+Tests:       14 passed, 14 total
+Snapshots:   0 total
+Time:        10.585 s
+Ran all test suites within paths "libs/platform-core/src/lib/engagement-content.integration.ts".
 (node:93644) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
 (Use `pnpm --trace-warnings ...` to show where the warning was created)
 Loaded Prisma config from prisma.config.ts.
@@ -3133,11 +3133,11 @@ All migrations have been successfully applied.
 (node:93739) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
 (Use `node --trace-warnings ...` to show where the warning was created)
 (node:93739) DeprecationWarning: Calling client.query() when the client is already executing a query is deprecated and will be removed in pg@9.0. Use async/await or an external async flow control mechanism instead.
-[1mTest Suites: [22m[1m[32m1 passed[39m[22m, 1 total
-[1mTests:       [22m[1m[32m51 passed[39m[22m, 51 total
-[1mSnapshots:   [22m0 total
-[1mTime:[22m        84.74 s, estimated 89 s
-[2mRan all test suites[22m[2m within paths[22m "libs/platform-core/src/lib/goods-checkout.integration.ts"[2m.[22m
+Test Suites: 1 passed, 1 total
+Tests:       51 passed, 51 total
+Snapshots:   0 total
+Time:        84.74 s, estimated 89 s
+Ran all test suites within paths "libs/platform-core/src/lib/goods-checkout.integration.ts".
 (node:93949) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
 (Use `pnpm --trace-warnings ...` to show where the warning was created)
 Loaded Prisma config from prisma.config.ts.
@@ -3334,11 +3334,11 @@ All migrations have been successfully applied.
 (Use `pnpm --trace-warnings ...` to show where the warning was created)
 (node:94084) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
 (Use `node --trace-warnings ...` to show where the warning was created)
-[1mTest Suites: [22m[1m[32m1 passed[39m[22m, 1 total
-[1mTests:       [22m[1m[32m10 passed[39m[22m, 10 total
-[1mSnapshots:   [22m0 total
-[1mTime:[22m        2.133 s, estimated 3 s
-[2mRan all test suites[22m[2m within paths[22m "libs/platform-core/src/lib/ledger.integration.ts"[2m.[22m
+Test Suites: 1 passed, 1 total
+Tests:       10 passed, 10 total
+Snapshots:   0 total
+Time:        2.133 s, estimated 3 s
+Ran all test suites within paths "libs/platform-core/src/lib/ledger.integration.ts".
 (node:94153) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
 (Use `pnpm --trace-warnings ...` to show where the warning was created)
 Loaded Prisma config from prisma.config.ts.
@@ -3535,11 +3535,11 @@ All migrations have been successfully applied.
 (Use `pnpm --trace-warnings ...` to show where the warning was created)
 (node:94262) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
 (Use `node --trace-warnings ...` to show where the warning was created)
-[1mTest Suites: [22m[1m[32m1 passed[39m[22m, 1 total
-[1mTests:       [22m[1m[32m8 passed[39m[22m, 8 total
-[1mSnapshots:   [22m0 total
-[1mTime:[22m        10.245 s, estimated 11 s
-[2mRan all test suites[22m[2m within paths[22m "libs/platform-core/src/lib/media-backup-lifecycle.integration.ts"[2m.[22m
+Test Suites: 1 passed, 1 total
+Tests:       8 passed, 8 total
+Snapshots:   0 total
+Time:        10.245 s, estimated 11 s
+Ran all test suites within paths "libs/platform-core/src/lib/media-backup-lifecycle.integration.ts".
 (node:94341) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
 (Use `pnpm --trace-warnings ...` to show where the warning was created)
 Loaded Prisma config from prisma.config.ts.
@@ -3736,11 +3736,11 @@ All migrations have been successfully applied.
 (Use `pnpm --trace-warnings ...` to show where the warning was created)
 (node:94438) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
 (Use `node --trace-warnings ...` to show where the warning was created)
-[1mTest Suites: [22m[1m[32m1 passed[39m[22m, 1 total
-[1mTests:       [22m[1m[32m2 passed[39m[22m, 2 total
-[1mSnapshots:   [22m0 total
-[1mTime:[22m        0.85 s, estimated 1 s
-[2mRan all test suites[22m[2m within paths[22m "libs/platform-core/src/lib/media-retention.integration.ts"[2m.[22m
+Test Suites: 1 passed, 1 total
+Tests:       2 passed, 2 total
+Snapshots:   0 total
+Time:        0.85 s, estimated 1 s
+Ran all test suites within paths "libs/platform-core/src/lib/media-retention.integration.ts".
 (node:94504) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
 (Use `pnpm --trace-warnings ...` to show where the warning was created)
 Loaded Prisma config from prisma.config.ts.
@@ -3937,11 +3937,11 @@ All migrations have been successfully applied.
 (Use `pnpm --trace-warnings ...` to show where the warning was created)
 (node:94599) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
 (Use `node --trace-warnings ...` to show where the warning was created)
-[1mTest Suites: [22m[1m[32m1 passed[39m[22m, 1 total
-[1mTests:       [22m[1m[32m1 passed[39m[22m, 1 total
-[1mSnapshots:   [22m0 total
-[1mTime:[22m        0.559 s, estimated 1 s
-[2mRan all test suites[22m[2m within paths[22m "libs/platform-core/src/lib/media-store.integration.ts"[2m.[22m
+Test Suites: 1 passed, 1 total
+Tests:       1 passed, 1 total
+Snapshots:   0 total
+Time:        0.559 s, estimated 1 s
+Ran all test suites within paths "libs/platform-core/src/lib/media-store.integration.ts".
 (node:94665) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
 (Use `pnpm --trace-warnings ...` to show where the warning was created)
 Loaded Prisma config from prisma.config.ts.
@@ -4138,14 +4138,14 @@ All migrations have been successfully applied.
 (Use `pnpm --trace-warnings ...` to show where the warning was created)
 (node:94770) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
 (Use `node --trace-warnings ...` to show where the warning was created)
-[1mTest Suites: [22m[1m[32m1 passed[39m[22m, 1 total
-[1mTests:       [22m[1m[32m1 passed[39m[22m, 1 total
-[1mSnapshots:   [22m0 total
-[1mTime:[22m        2.407 s, estimated 3 s
-[2mRan all test suites[22m[2m within paths[22m "libs/platform-core/src/lib/media-workflow.integration.ts"[2m.[22m
-[33m[1mJest did not exit one second after the test run has completed.[22m[39m
-[33m[1m[22m[39m
-[33m[1m'[22m[39m[33mThis usually means that there are asynchronous operations that weren't stopped in your tests. Consider running Jest with `--detectOpenHandles` to troubleshoot this issue.[39m
+Test Suites: 1 passed, 1 total
+Tests:       1 passed, 1 total
+Snapshots:   0 total
+Time:        2.407 s, estimated 3 s
+Ran all test suites within paths "libs/platform-core/src/lib/media-workflow.integration.ts".
+Jest did not exit one second after the test run has completed.
+
+'This usually means that there are asynchronous operations that weren't stopped in your tests. Consider running Jest with `--detectOpenHandles` to troubleshoot this issue.
 (node:95001) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
 (Use `pnpm --trace-warnings ...` to show where the warning was created)
 Loaded Prisma config from prisma.config.ts.
@@ -4342,11 +4342,11 @@ All migrations have been successfully applied.
 (Use `pnpm --trace-warnings ...` to show where the warning was created)
 (node:95105) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
 (Use `node --trace-warnings ...` to show where the warning was created)
-[1mTest Suites: [22m[1m[32m1 passed[39m[22m, 1 total
-[1mTests:       [22m[1m[32m20 passed[39m[22m, 20 total
-[1mSnapshots:   [22m0 total
-[1mTime:[22m        21.229 s, estimated 22 s
-[2mRan all test suites[22m[2m within paths[22m "libs/platform-core/src/lib/mixed-cart.integration.ts"[2m.[22m
+Test Suites: 1 passed, 1 total
+Tests:       20 passed, 20 total
+Snapshots:   0 total
+Time:        21.229 s, estimated 22 s
+Ran all test suites within paths "libs/platform-core/src/lib/mixed-cart.integration.ts".
 (node:95194) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
 (Use `pnpm --trace-warnings ...` to show where the warning was created)
 Loaded Prisma config from prisma.config.ts.
@@ -4543,11 +4543,11 @@ All migrations have been successfully applied.
 (Use `pnpm --trace-warnings ...` to show where the warning was created)
 (node:95289) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
 (Use `node --trace-warnings ...` to show where the warning was created)
-[1mTest Suites: [22m[1m[32m1 passed[39m[22m, 1 total
-[1mTests:       [22m[1m[32m18 passed[39m[22m, 18 total
-[1mSnapshots:   [22m0 total
-[1mTime:[22m        26.659 s
-[2mRan all test suites[22m[2m within paths[22m "libs/platform-core/src/lib/mixed-holds.integration.ts"[2m.[22m
+Test Suites: 1 passed, 1 total
+Tests:       18 passed, 18 total
+Snapshots:   0 total
+Time:        26.659 s
+Ran all test suites within paths "libs/platform-core/src/lib/mixed-holds.integration.ts".
 (node:95398) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
 (Use `pnpm --trace-warnings ...` to show where the warning was created)
 Loaded Prisma config from prisma.config.ts.
@@ -4745,11 +4745,11 @@ All migrations have been successfully applied.
 (node:95493) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
 (Use `node --trace-warnings ...` to show where the warning was created)
 (node:95493) DeprecationWarning: Calling client.query() when the client is already executing a query is deprecated and will be removed in pg@9.0. Use async/await or an external async flow control mechanism instead.
-[1mTest Suites: [22m[1m[32m1 passed[39m[22m, 1 total
-[1mTests:       [22m[1m[32m26 passed[39m[22m, 26 total
-[1mSnapshots:   [22m0 total
-[1mTime:[22m        43.027 s
-[2mRan all test suites[22m[2m within paths[22m "libs/platform-core/src/lib/mixed-payments.integration.ts"[2m.[22m
+Test Suites: 1 passed, 1 total
+Tests:       26 passed, 26 total
+Snapshots:   0 total
+Time:        43.027 s
+Ran all test suites within paths "libs/platform-core/src/lib/mixed-payments.integration.ts".
 (node:95765) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
 (Use `pnpm --trace-warnings ...` to show where the warning was created)
 Loaded Prisma config from prisma.config.ts.
@@ -4947,43 +4947,43 @@ All migrations have been successfully applied.
 (node:95871) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
 (Use `node --trace-warnings ...` to show where the warning was created)
 (node:95871) DeprecationWarning: Calling client.query() when the client is already executing a query is deprecated and will be removed in pg@9.0. Use async/await or an external async flow control mechanism instead.
-[0m[7m[1m[31m FAIL [39m[22m[27m[0m [0m[7m[37m platform-core [39m[27m[0m [2mlibs/platform-core/src/lib/[22m[1mmixed-purchases.integration.ts[22m ([0m[1m[41m37.23 s[49m[22m[0m)
-[1m[31m  [1m● [22m[1mPhase 04 mixed Purchase split PostgreSQL › verified payment creates one mixed Purchase, independent Orders/Bookings and balanced scoped postings[39m[22m
+ FAIL   platform-core  libs/platform-core/src/lib/mixed-purchases.integration.ts (37.23 s)
+  ● Phase 04 mixed Purchase split PostgreSQL › verified payment creates one mixed Purchase, independent Orders/Bookings and balanced scoped postings
 
     thrown: "Exceeded timeout of 5000 ms for a test.
     Add a timeout value to this test to increase the timeout, if this is a long-running test. See https://jestjs.io/docs/api#testname-fn-timeout."
 
-[2m      [2mat _getError ([22m[2m../../node_modules/.pnpm/jest-circus@30.5.2_babel-plugin-macros@3.1.0/node_modules/jest-circus/build/jestAdapterInit.js[2m:1985:12)[22m[2m[22m
-[2m          at Array.map (<anonymous>)[22m
+      at _getError (../../node_modules/.pnpm/jest-circus@30.5.2_babel-plugin-macros@3.1.0/node_modules/jest-circus/build/jestAdapterInit.js:1985:12)
+          at Array.map (<anonymous>)
 
     Cause:
         thrown: "Exceeded timeout of 5000 ms for a test.
         Add a timeout value to this test to increase the timeout, if this is a long-running test. See https://jestjs.io/docs/api#testname-fn-timeout."
 
-    [2m      253 | 		return repository.db.ledgerTransaction.findMany({ where: { sourceId: id }, include: { postings: true }, orderBy: { createdAt: 'asc' } })[22m
-    [2m      254 | 	}[22m
-    [2m    > 255 | 	test('verified payment creates one mixed Purchase, independent Orders/Bookings and balanced scoped postings', async () => {[22m
-    [2m          | 	^[22m
-    [2m      256 | 		const c = await customer(),[22m
-    [2m      257 | 			a = await vendor(),[22m
-    [2m      258 | 			b = await vendor(),[22m
+          253 | 		return repository.db.ledgerTransaction.findMany({ where: { sourceId: id }, include: { postings: true }, orderBy: { createdAt: 'asc' } })
+          254 | 	}
+        > 255 | 	test('verified payment creates one mixed Purchase, independent Orders/Bookings and balanced scoped postings', async () => {
+              | 	^
+          256 | 		const c = await customer(),
+          257 | 			a = await vendor(),
+          258 | 			b = await vendor(),
 
-    [2m      [2mat test ([22m[2m[0m[36msrc/lib/mixed-purchases.integration.ts[39m[0m[2m:255:2)[22m[2m[22m
-    [2m      [2mat Object.suite ([22m[2m[0m[36msrc/lib/mixed-purchases.integration.ts[39m[0m[2m:12:1)[22m[2m[22m
+          at test (src/lib/mixed-purchases.integration.ts:255:2)
+          at Object.suite (src/lib/mixed-purchases.integration.ts:12:1)
 
-[1mTest Suites: [22m[1m[31m1 failed[39m[22m, 1 total
-[1mTests:       [22m[1m[31m1 failed[39m[22m, [1m[32m19 passed[39m[22m, 20 total
-[1mSnapshots:   [22m0 total
-[1mTime:[22m        37.409 s
-[2mRan all test suites[22m[2m within paths[22m "libs/platform-core/src/lib/mixed-purchases.integration.ts"[2m.[22m
+Test Suites: 1 failed, 1 total
+Tests:       1 failed, 19 passed, 20 total
+Snapshots:   0 total
+Time:        37.409 s
+Ran all test suites within paths "libs/platform-core/src/lib/mixed-purchases.integration.ts".
 file:///Users/abeni/Documents/projects/misc/project-junction/tools/run-integration.mjs:31
 	if (result.status !== 0) throw new Error('Integration command failed.')
 	                               ^
 
 Error: Integration command failed.
-    at run [90m(file:///Users/abeni/Documents/projects/misc/project-junction/[39mtools/run-integration.mjs:31:33[90m)[39m
-    at [90mfile:///Users/abeni/Documents/projects/misc/project-junction/[39mtools/run-integration.mjs:72:5
-[90m    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)[39m
+    at run (file:///Users/abeni/Documents/projects/misc/project-junction/tools/run-integration.mjs:31:33)
+    at file:///Users/abeni/Documents/projects/misc/project-junction/tools/run-integration.mjs:72:5
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
 
 Node.js v24.21.0
 Warning: command "node tools/run-integration.mjs" exited with non-zero status code

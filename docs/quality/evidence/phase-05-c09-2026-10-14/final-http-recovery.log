@@ -250,9 +250,9 @@ No pending migrations to apply.
 (Use `pnpm --trace-warnings ...` to show where the warning was created)
 (node:99902) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
 (Use `node --trace-warnings ...` to show where the warning was created)
-[2m2026-10-14T14:57:18.170Z[0m [31mERROR[0m [1m[Better Auth]:[0m account_not_linked
-[2m2026-10-14T14:57:18.242Z[0m [31mERROR[0m [1m[Better Auth]:[0m account_not_linked
-[2m2026-10-14T14:57:18.248Z[0m [31mERROR[0m [1m[Better Auth]:[0m  { error: [32m'invalid_grant'[39m, status: [33m400[39m, statusText: [32m''[39m }
+2026-10-14T14:57:18.170Z ERROR [Better Auth]: account_not_linked
+2026-10-14T14:57:18.242Z ERROR [Better Auth]: account_not_linked
+2026-10-14T14:57:18.248Z ERROR [Better Auth]:  { error: 'invalid_grant', status: 400, statusText: '' }
 Google callback probe passed: email-first linking preserves User ID, Owner membership, locations and catalog access; repeat login, cross-Vendor denial, different-email separation, both verification gates and fresh retry after invalid_code passed. Google responses were controlled local fixtures.
 (node:99948) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
 (Use `pnpm --trace-warnings ...` to show where the warning was created)
