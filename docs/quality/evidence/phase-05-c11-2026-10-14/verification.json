@@ -1,0 +1,94 @@
+{
+	"date": "2026-10-14",
+	"local": true,
+	"chunk": "P05-C11",
+	"baseline": "07ca57a6e",
+	"requirements": [
+		"REQ-P05-CASE-001",
+		"REQ-P05-RET-001",
+		"REQ-P05-TRUST-001",
+		"REQ-P05-REV-001",
+		"REQ-P05-ENG-001",
+		"REQ-P05-PRV-001",
+		"REQ-P05-OPS-001",
+		"REQ-P05-UX-001"
+	],
+	"acceptance": ["TST-P05-001", "TST-P05-002", "TST-P05-003", "TST-P05-004", "TST-P05-005"],
+	"checks": {
+		"postgres": {
+			"status": "passed",
+			"cases": 489,
+			"isolatedSuites": 33,
+			"suiteCases": {
+				"libs/platform-core/src/lib/booking-amendments.integration.ts": 10,
+				"libs/platform-core/src/lib/booking-attendance.integration.ts": 12,
+				"libs/platform-core/src/lib/booking-cancellations.integration.ts": 13,
+				"libs/platform-core/src/lib/booking-changes.integration.ts": 10,
+				"libs/platform-core/src/lib/booking-holds.integration.ts": 18,
+				"libs/platform-core/src/lib/booking-meetings.integration.ts": 12,
+				"libs/platform-core/src/lib/bookings.integration.ts": 9,
+				"libs/platform-core/src/lib/case-operations.integration.ts": 22,
+				"libs/platform-core/src/lib/data-rights.integration.ts": 14,
+				"libs/platform-core/src/lib/earnings.integration.ts": 19,
+				"libs/platform-core/src/lib/engagement-content.integration.ts": 14,
+				"libs/platform-core/src/lib/goods-checkout.integration.ts": 51,
+				"libs/platform-core/src/lib/ledger.integration.ts": 10,
+				"libs/platform-core/src/lib/media-backup-lifecycle.integration.ts": 8,
+				"libs/platform-core/src/lib/media-retention.integration.ts": 2,
+				"libs/platform-core/src/lib/media-store.integration.ts": 1,
+				"libs/platform-core/src/lib/media-workflow.integration.ts": 1,
+				"libs/platform-core/src/lib/mixed-cart.integration.ts": 20,
+				"libs/platform-core/src/lib/mixed-holds.integration.ts": 18,
+				"libs/platform-core/src/lib/mixed-payments.integration.ts": 26,
+				"libs/platform-core/src/lib/mixed-purchases.integration.ts": 21,
+				"libs/platform-core/src/lib/notifications.integration.ts": 8,
+				"libs/platform-core/src/lib/personalization-analytics.integration.ts": 9,
+				"libs/platform-core/src/lib/postgres-foundation.integration.ts": 43,
+				"libs/platform-core/src/lib/promotions.integration.ts": 21,
+				"libs/platform-core/src/lib/saved-engagement.integration.ts": 4,
+				"libs/platform-core/src/lib/service-definitions.integration.ts": 11,
+				"libs/platform-core/src/lib/service-scheduling.integration.ts": 13,
+				"libs/platform-core/src/lib/settlement.integration.ts": 21,
+				"libs/platform-core/src/lib/support-cases.integration.ts": 11,
+				"libs/platform-core/src/lib/trust-enforcement.integration.ts": 24,
+				"libs/platform-core/src/lib/verified-reviews.integration.ts": 11,
+				"libs/platform-core/src/lib/video-processor.integration.ts": 2
+			},
+			"log": "full-integration.log",
+			"note": "All PostgreSQL suites passed. The subsequent filled-form browser locator failed; explicit accessible textarea naming was fixed and the final complete HTTP/worker/browser matrix rerun. Backend source is unchanged after this full PostgreSQL pass."
+		},
+		"workspace": {
+			"unitTests": 147,
+			"existingWorkerSkipped": 1,
+			"logs": ["checks.log", "final-web-checks.log"]
+		},
+		"build": {
+			"logs": ["build.log", "final-web-build.log"]
+		},
+		"httpWorkerAndRecovery": {
+			"log": "final-http-recovery.log",
+			"scope": "complete signed-cookie HTTP/actual loopback worker, compatibility/populated upgrade/populated restore and served mixed aftercare"
+		},
+		"browser": {
+			"current": "browser/browser.json",
+			"reviewConsent": "../phase-05-c10-2026-10-14/browser/published.json"
+		},
+		"localDatabase": {
+			"migrations": 59,
+			"checksumMatches": true,
+			"state": "local-state.json"
+		},
+		"staticAudits": ["docs-check.log", "contracts-check.log"]
+	},
+	"gates": [
+		"governing retention and full real-account disposal/export completeness",
+		"live provider/bank/notification acceptance",
+		"commercial risk thresholds",
+		"independent accessibility/native screen-reader/security review",
+		"target object/clean-host recovery and performance/provider controls",
+		"formal phase entry/exit and public release"
+	],
+	"integrationTarget": "local main",
+	"nextCandidate": "P06-C01, subject to Phase 06 entry dependencies",
+	"formalGatesClosed": false
+}

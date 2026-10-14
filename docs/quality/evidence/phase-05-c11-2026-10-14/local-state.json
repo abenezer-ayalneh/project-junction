@@ -1,0 +1,20 @@
+{
+	"date": "2026-10-14",
+	"local": true,
+	"migrations": 59,
+	"checksumMatches": true,
+	"newMigrations": 0,
+	"records": {
+		"support_cases": 0,
+		"case_operations": 0,
+		"trust_records": 0,
+		"verified_reviews": 0,
+		"rights_requests": 0,
+		"finance_records": 0
+	},
+	"activeGrants": {
+		"support_grants": 0,
+		"trust_grants": 0,
+		"platform_finance_grants": 0
+	}
+}

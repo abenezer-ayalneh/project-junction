@@ -1,0 +1,18 @@
+{
+	"browser": "Microsoft Edge",
+	"viewports": [1440, 390],
+	"checks": [
+		"anonymous authorization",
+		"explicit merge with existing quantity",
+		"two Vendors and independent appointment",
+		"repricing acknowledgment",
+		"lost hold response and reload recovery",
+		"unverified identity payment disabled",
+		"offline unknown payment and refresh recovery",
+		"one authoritative payment and Purchase",
+		"two Orders and one Booking receipt",
+		"no horizontal overflow",
+		"served exact Booking help and original-policy cancellation preserve two independent Orders and original receipt; current Booking action entitlement matches API"
+	],
+	"passed": true
+}

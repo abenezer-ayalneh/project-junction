@@ -22,3 +22,7 @@ export async function aftercareRequest<T>(path: string, parse: (value: unknown) 
 		)
 	return parse(await response.json())
 }
+
+export function formatAftercareMoney(minorUnits: number): string {
+	return new Intl.NumberFormat('en-ET', { style: 'currency', currency: 'ETB', minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(minorUnits / 100)
+}

@@ -5,9 +5,9 @@ import { PublicListingDetailSchema } from 'contracts'
 import Link from 'next/link'
 import { useEffect, useState } from 'react'
 
+import { formatAftercareMoney as formatPrice } from '@/lib/aftercare'
 import { appointmentDate, appointmentTime } from '@/lib/appointment-intents'
 import { goodsRequest } from '@/lib/goods-cart'
-import { formatPrice } from '@/lib/marketplace'
 
 export function CheckoutReview({ snapshot }: { snapshot: MixedQuoteSnapshot }) {
 	const [names, setNames] = useState<Record<string, { title: string; vendor: string }>>({})

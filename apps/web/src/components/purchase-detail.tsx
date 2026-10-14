@@ -8,9 +8,8 @@ import { z } from 'zod'
 import { CheckoutReview } from '@/components/checkout-review'
 import { ComponentAftercare } from '@/components/component-aftercare'
 import { Button } from '@/components/ui/button'
-import { aftercareRequest } from '@/lib/aftercare'
+import { aftercareRequest, formatAftercareMoney } from '@/lib/aftercare'
 import { appointmentDate, appointmentTime } from '@/lib/appointment-intents'
-import { formatPrice } from '@/lib/marketplace'
 
 export function PurchaseDetail({ purchaseId }: { purchaseId: string }) {
 	const [purchase, setPurchase] = useState<z.infer<typeof MixedPurchaseReadSchema> | null>(null)
@@ -51,15 +50,15 @@ export function PurchaseDetail({ purchaseId }: { purchaseId: string }) {
 					<dl className="space-y-3">
 						<div>
 							<dt>Captured</dt>
-							<dd>{formatPrice(purchase.capturedMinorUnits)}</dd>
+							<dd>{formatAftercareMoney(purchase.capturedMinorUnits)}</dd>
 						</div>
 						<div>
 							<dt>Refunded</dt>
-							<dd>{formatPrice(purchase.refundedMinorUnits)}</dd>
+							<dd>{formatAftercareMoney(purchase.refundedMinorUnits)}</dd>
 						</div>
 						<div>
 							<dt>Refund pending</dt>
-							<dd>{formatPrice(purchase.pendingRefundMinorUnits)}</dd>
+							<dd>{formatAftercareMoney(purchase.pendingRefundMinorUnits)}</dd>
 						</div>
 					</dl>
 					<h2 className="text-xl font-semibold">Orders and Bookings</h2>
@@ -111,7 +110,7 @@ export function PurchaseDetail({ purchaseId }: { purchaseId: string }) {
 					))}
 					{purchase.addenda.map((a) => (
 						<p key={a.additionId}>
-							Appointment adjustment: {formatPrice(a.customerMinorUnits)} · {new Date(a.createdAt).toLocaleString()}
+							Appointment adjustment: {formatAftercareMoney(a.customerMinorUnits)} · {new Date(a.createdAt).toLocaleString()}
 						</p>
 					))}
 					<h2 className="text-xl font-semibold">Original non-tax receipt</h2>

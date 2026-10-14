@@ -2,6 +2,7 @@ import { fireEvent, render, screen, waitFor } from '@testing-library/react'
 
 import { ComponentAftercare } from '../src/components/component-aftercare'
 import { PublicReputation } from '../src/components/public-reputation'
+import { formatAftercareMoney } from '../src/lib/aftercare'
 const id = (n: number) => `00000000-0000-4000-8000-${String(n).padStart(12, '0')}`
 const line = {
 	lineId: id(1),
@@ -37,6 +38,9 @@ it('shows only eligible Customer actions and preserves exact component evidence'
 		target: { type: 'goods_line', lineId: id(1), quantity: 1 },
 		evidence: [{ category: 'customer_statement' }],
 	})
+	fireEvent.click(screen.getByRole('button', { name: 'Close form' }))
+	fireEvent.click(screen.getByRole('button', { name: 'Get help' }))
+	expect((screen.getByLabelText('Reason') as globalThis.HTMLTextAreaElement).value).toBe('This exact Product arrived damaged.')
 })
 it('blocks offline commands with recovery', async () => {
 	Object.defineProperty(navigator, 'onLine', { value: false, configurable: true })
@@ -59,4 +63,9 @@ it('offers reviews only on server entitlement and keeps Staff feedback off goods
 	fireEvent.click(screen.getByRole('button', { name: 'Leave a review' }))
 	await waitFor(() => expect(screen.getByLabelText('Offering quality')).toBeTruthy())
 	expect(screen.queryByLabelText('Private Staff feedback (optional)')).toBeNull()
+})
+
+it('keeps fractional minor-unit refund effects legible', () => {
+	expect(formatAftercareMoney(750)).toMatch(/7\.50/)
+	expect(formatAftercareMoney(751)).toMatch(/7\.51/)
 })

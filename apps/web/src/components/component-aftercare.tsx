@@ -25,8 +25,7 @@ import { z } from 'zod'
 
 import { ServiceSelection } from '@/components/service-selection'
 import { Button } from '@/components/ui/button'
-import { aftercareRequest } from '@/lib/aftercare'
-import { formatPrice } from '@/lib/marketplace'
+import { aftercareRequest, formatAftercareMoney } from '@/lib/aftercare'
 
 type Target = z.infer<typeof ReviewTargetSchema>
 type Aftercare = z.infer<typeof PurchaseAftercareSchema>
@@ -126,7 +125,7 @@ export function ComponentAftercare({
 					{ expectedVersion: booking.version, reason: text },
 					key,
 				)
-				setMessage(`Booking cancelled. Refund ${formatPrice(result.refundCents)}; refresh for settlement status.`)
+				setMessage(`Booking cancelled. Refund ${formatAftercareMoney(result.refundCents)}; refresh for settlement status.`)
 			}
 			setAction('')
 			await refresh()
@@ -259,7 +258,7 @@ export function ComponentAftercare({
 					{action === 'cancel' && (
 						<p>
 							This cancels only this Booking and releases its appointment. Current original-policy refund:{' '}
-							{formatPrice(eligibility?.cancellationRefundCents ?? 0)}. Other Orders and Bookings remain unchanged.
+							{formatAftercareMoney(eligibility?.cancellationRefundCents ?? 0)}. Other Orders and Bookings remain unchanged.
 						</p>
 					)}
 					{line && ['help', 'dispute', 'return'].includes(action) && (
@@ -297,6 +296,7 @@ export function ComponentAftercare({
 						<label className="block">
 							{action === 'review' ? 'Review text' : 'Reason'}
 							<textarea
+								aria-label={action === 'review' ? 'Review text' : 'Reason'}
 								className={field}
 								value={text}
 								onChange={(e) => setText(e.target.value)}
@@ -359,7 +359,7 @@ export function ComponentAftercare({
 				<>
 					<p>
 						Choose the replacement appointment. The original policy allows {booking.snapshot.policy.amendmentLimit} amendments. Current price:{' '}
-						{formatPrice(booking.snapshot.priceCents)}.
+						{formatAftercareMoney(booking.snapshot.priceCents)}.
 					</p>
 					<ServiceSelection
 						listing={listing}
@@ -419,7 +419,7 @@ export function ComponentAftercare({
 					))}
 					{returned.refund && (
 						<p>
-							Refund {formatPrice(returned.refund.amountCents)}: {returned.refund.state}
+							Refund {formatAftercareMoney(returned.refund.amountCents)}: {returned.refund.state}
 						</p>
 					)}
 					{returned.state === 'approved' && (

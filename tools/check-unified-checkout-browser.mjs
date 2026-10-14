@@ -238,6 +238,42 @@ export async function checkUnifiedCheckoutBrowser({ repository, identity, origin
 		assert.equal(commands.filter((c) => c.path.endsWith('/checkout/payments') && c.method === 'POST').length, 1)
 		assert.deepEqual(errors, [])
 		const extraChecks = []
+		if (process.env.AFTERCARE_ACCEPTANCE_CHECK === '1') {
+			await page.getByRole('button', { name: 'View Booking' }).waitFor()
+			const eligible = await repository.readPurchaseAftercare(buyer.session.id, purchase.purchaseId)
+			assert.equal(await page.getByRole('button', { name: 'Cancel Booking' }).count(), eligible.bookings.filter((b) => b.canCancel).length)
+			assert.equal(await page.getByRole('button', { name: 'Amend Booking' }).count(), eligible.bookings.filter((b) => b.canAmend).length)
+			assert.equal(await page.getByRole('button', { name: 'Join appointment' }).count(), eligible.bookings.filter((b) => b.canJoin).length)
+			await page.getByRole('button', { name: 'Get help' }).last().click()
+			await page.getByLabel('Reason', { exact: true }).fill('Help with this exact independent Booking.')
+			await page.getByLabel('Private evidence').fill('This private evidence belongs only to the paid Booking.')
+			await page.getByRole('button', { name: 'Submit', exact: true }).click()
+			await page.getByText(/Case .*: open/).waitFor()
+			const cases = await repository.listCases(buyer.session.id)
+			assert.ok(cases.cases.some((c) => c.target.type === 'booking' && c.target.bookingId === purchase.bookings[0].bookingId))
+			await page.getByRole('button', { name: 'Cancel Booking' }).click()
+			await page.getByLabel('Reason', { exact: true }).fill('Cancel this Booking while preserving both Orders.')
+			await page.getByRole('button', { name: 'Confirm cancellation', exact: true }).click()
+			await page.getByText(/Booking cancelled. Refund/).waitFor()
+			const changed = await repository.readMixedPurchase(buyer.session.id, purchase.purchaseId)
+			assert.equal(changed.bookings[0].state, 'cancelled')
+			assert.deepEqual(changed.orders, purchase.orders)
+			assert.deepEqual(changed.receipt, purchase.receipt)
+			assert.equal(await page.getByRole('button', { name: 'Cancel Booking' }).count(), 0)
+			for (const [name, width, height] of [
+				['desktop', 1440, 1000],
+				['mobile', 390, 844],
+			]) {
+				await page.setViewportSize({ width, height })
+				assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true)
+				if (name === 'mobile') await page.getByText(/Booking cancelled. Refund/).scrollIntoViewIfNeeded()
+				await page.screenshot({ path: `${evidence}/aftercare-cancel-${name}.png`, fullPage: name === 'desktop' })
+			}
+			extraChecks.push(
+				'served exact Booking help and original-policy cancellation preserve two independent Orders and original receipt; current Booking action entitlement matches API',
+			)
+		}
+
 		if (process.env.MIXED_CHECKOUT_ACCEPTANCE_CHECK === '1') {
 			const { PostgresFoundation } = await import('../libs/platform-core/dist/lib/postgres-foundation.js')
 			const { LocalMixedPaymentAdapter } = await import('../libs/platform-core/dist/lib/local-mixed-payment.js')
