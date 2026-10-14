@@ -1,0 +1,97 @@
+
+ NX   Running target lint for 5 projects:
+
+- contracts
+- platform-core
+- api
+- worker
+- web
+
+With additional flags:
+  --fix=true
+
+
+
+> nx run contracts:lint --fix
+
+> eslint . --fix
+
+(node:24708) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:24708) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+> nx run web:lint --fix
+
+> eslint . --fix
+
+(node:24739) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:24739) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+/Users/abeni/Documents/projects/misc/project-junction/apps/web/specs/notification-center.spec.tsx
+   7:30  error  'RequestInit' is not defined       no-undef
+   8:50  error  'RequestInit' is not defined       no-undef
+  35:58  error  'HTMLInputElement' is not defined  no-undef
+
+✖ 3 problems (3 errors, 0 warnings)
+
+Warning: command "eslint . --fix" exited with non-zero status code
+> nx run api:lint --fix
+
+> eslint . --fix
+
+(node:24710) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:24710) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+> nx run worker:lint --fix
+
+> eslint . --fix
+
+(node:24854) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:24854) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+> nx run platform-core:lint --fix
+
+> eslint . --fix
+
+(node:24709) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:24709) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+/Users/abeni/Documents/projects/misc/project-junction/libs/platform-core/src/lib/local-mixed-payment.spec.ts
+  14:48  warning  Forbidden non-null assertion  @typescript-eslint/no-non-null-assertion
+  15:21  warning  Forbidden non-null assertion  @typescript-eslint/no-non-null-assertion
+
+/Users/abeni/Documents/projects/misc/project-junction/libs/platform-core/src/lib/mixed-payments.ts
+  139:25  warning  Forbidden non-null assertion  @typescript-eslint/no-non-null-assertion
+  142:63  warning  Forbidden non-null assertion  @typescript-eslint/no-non-null-assertion
+  437:7   warning  Forbidden non-null assertion  @typescript-eslint/no-non-null-assertion
+
+/Users/abeni/Documents/projects/misc/project-junction/libs/platform-core/src/lib/mixed-refunds.ts
+  103:25  warning  Forbidden non-null assertion  @typescript-eslint/no-non-null-assertion
+  113:19  warning  Forbidden non-null assertion  @typescript-eslint/no-non-null-assertion
+  230:55  warning  Forbidden non-null assertion  @typescript-eslint/no-non-null-assertion
+  273:78  warning  Forbidden non-null assertion  @typescript-eslint/no-non-null-assertion
+
+✖ 9 problems (0 errors, 9 warnings)
+
+
+
+
+ NX   Running target lint for 5 projects failed
+
+Failed tasks:
+
+- web:lint
+
+  Run duration:      28.3s
+  Cache:             0/4 hit (0%)
+  Critical path:     27.7s (1 task)
+  Recoverable time:  650ms (2% of the run)

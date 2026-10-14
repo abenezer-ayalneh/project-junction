@@ -1,0 +1,18 @@
+{
+	"date": "2026-10-14",
+	"chunk": "P05-C06",
+	"status": "complete_locally",
+	"implementationBranch": "codex/p05-c06-notifications",
+	"checks": {
+		"postgresqlCases": 8,
+		"workspace": "five-project lint/typecheck/unit/build passed; two notification UI tests included",
+		"database": "56 migrations; compatibility, populated upgrade, populated notification restore and local deploy passed",
+		"presentation": "local desktop and 390px mobile page inspected; failure recovery covered by component tests",
+		"httpWorker": "built signed-cookie notification HTTP and actual local worker passed"
+	},
+	"limitations": [
+		"Live Resend/Web Push/SMS delivery, provider callbacks and suppression reconciliation remain unaccepted; optional external channels fail closed.",
+		"In-app is authoritative. Email is optional, local runtime uses a labeled deterministic sink.",
+		"Formal provider/accessibility/retention/recovery/phase/public-release gates remain open."
+	]
+}

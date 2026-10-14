@@ -363,6 +363,16 @@ export class FoundationService {
 		return this.durable.recommendPublicListings(sessionId)
 	}
 
+	notificationPreference(s: string | undefined, input?: unknown) {
+		return this.durable.notificationPreference(s, input)
+	}
+	notificationHistory(s: string | undefined) {
+		return this.durable.notificationHistory(s)
+	}
+	notificationCommand(s: string | undefined, id: string, input: unknown) {
+		return this.durable.notificationCommand(s, id, input)
+	}
+
 	setDiscoveryPreference(sessionId: string | undefined, body: unknown) {
 		DiscoveryPreferenceUpdateSchema.parse(body)
 		return this.durable.setDiscoveryPreference(sessionId, body)

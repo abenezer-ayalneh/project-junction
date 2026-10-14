@@ -351,6 +351,34 @@ export class AppController {
 		return this.foundation.readCustomerDiscoveryState(sessionId)
 	}
 
+	@Get('notifications')
+	@ApiOkResponse({ schema: OpenApiSchemaRefs.notificationHistory })
+	@Header('Cache-Control', 'private, no-store')
+	@ApiSecurity('junction-auth-cookie')
+	notificationHistory(@AuthenticatedSession() s: string | undefined) {
+		return this.foundation.notificationHistory(s)
+	}
+	@Get('notifications/preference')
+	@ApiOkResponse({ schema: OpenApiSchemaRefs.notificationPreference })
+	@Header('Cache-Control', 'private, no-store')
+	@ApiSecurity('junction-auth-cookie')
+	notificationPreference(@AuthenticatedSession() s: string | undefined) {
+		return this.foundation.notificationPreference(s)
+	}
+	@Put('notifications/preference')
+	@ApiBody({ schema: OpenApiSchemaRefs.notificationPreference })
+	@ApiOkResponse({ schema: OpenApiSchemaRefs.notificationPreference })
+	@ApiSecurity('junction-auth-cookie')
+	updateNotificationPreference(@AuthenticatedSession() s: string | undefined, @Body() input: unknown) {
+		return this.foundation.notificationPreference(s, input)
+	}
+	@Post('notifications/:notificationId/commands')
+	@ApiBody({ schema: OpenApiSchemaRefs.notificationCommand })
+	@ApiSecurity('junction-auth-cookie')
+	notificationCommand(@AuthenticatedSession() s: string | undefined, @Param('notificationId') id: string, @Body() input: unknown) {
+		return this.foundation.notificationCommand(s, id, input)
+	}
+
 	@Post('discovery/preference')
 	@ApiOperation({ summary: 'Set an explicit, revocable personalization preference.' })
 	@ApiSecurity('junction-auth-cookie')

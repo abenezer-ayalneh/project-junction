@@ -1,6 +1,6 @@
 import { randomUUID } from 'node:crypto'
 
-import { assertApplicationRuntimeConfiguration, DiditSandboxAdapter, PostgresFoundation } from 'platform-core'
+import { assertApplicationRuntimeConfiguration, DiditSandboxAdapter, LocalNotificationSink, PostgresFoundation } from 'platform-core'
 import { createClient } from 'redis'
 
 import { RedisEventStreamAdapter } from './redis-event-stream'
@@ -48,6 +48,8 @@ async function tick() {
 		await repository.reconcileBookingMeetings()
 		await repository.reconcileBookingRefunds()
 		await repository.completeCaseRefunds()
+		await repository.projectNotifications()
+		await repository.deliverNotification(runtimeMode === 'local' ? new LocalNotificationSink() : undefined)
 		await repository.releaseEarnings()
 		await repository.runWeeklyPayouts()
 		await repository.expirePendingVideoUploads()

@@ -1144,3 +1144,24 @@ export const GoodsReturnReadSchema = z
 	})
 	.strict()
 export const GoodsReturnResultSchema = GoodsReturnReadSchema.extend({ replayed: z.boolean() })
+
+export const NotificationPreferenceUpdateSchema = z.object({ emailOptIn: z.boolean(), updatesOptIn: z.boolean() }).strict()
+export const NotificationCommandSchema = z.object({ action: z.enum(['seen', 'retry']) }).strict()
+export const NotificationHistorySchema = z.object({
+	notifications: z.array(
+		z.object({
+			id: z.string().uuid(),
+			kind: z.string(),
+			resourceId: z.string().uuid(),
+			optional: z.boolean(),
+			state: z.enum(['pending', 'accepted', 'failed', 'suppressed']),
+			deliveryTarget: z.enum(['local_sink', 'provider']).nullable().default(null),
+			attempts: z.number().int(),
+			seenAt: z.string().datetime().nullable(),
+			createdAt: z.string().datetime(),
+			deliveries: z.array(
+				z.object({ attempt: z.number().int(), outcome: z.enum(['accepted', 'failed', 'suppressed']), occurredAt: z.string().datetime() }),
+			),
+		}),
+	),
+})

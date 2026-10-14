@@ -1,0 +1,19 @@
+
+> nx run web:lint
+
+> eslint .
+
+(node:26788) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:26788) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+
+ NX   Successfully ran target lint for project web
+
+
+  Run duration:      7.6s
+  Cache:             0/1 hit (0%)
+  Critical path:     7.5s (1 task)
+  Recoverable time:  <1ms

@@ -92,3 +92,7 @@ Vendor updates are the only planned broadcast-style social content. They are fol
 - WebSocket cursor gap recovers through REST; `[DEC-124]`
 - moderation decision and appeal are human, reasoned, and audited; `[DEC-063]`
 - no channel becomes general social chat, SMS marketing, or source-of-truth mutation.
+
+## Local P05-C06 delivery policy — 2026-10-14
+
+Transactional in-app notices are always retained for the owning User/workspace; default-off email and followed-Vendor-update preferences are independent, prospective and explicitly revocable. Email has no mandatory exception and uses one generic authenticated-record template without secrets, private text or codes. Three total attempts use a stable provider key, one-minute automatic backoff and eligible immediate manual retry. Withdrawal suppresses queued delivery and does not resurrect old notices. Quiet-hour profiles are not collected; disabling email stops delivery. The newest 100 notices expose pending/accepted/failed/suppressed email state, immutable attempt outcomes and explicit seen acknowledgement, never delivered/read. Local sink acceptance is labeled. Delivery cannot replay or undo business effects. Live Resend/webhooks/suppression, optional VAPID Push/SMS, governing retention and formal target/provider gates remain open. See the [local audit](../quality/evidence/phase-05-c06-2026-10-14/acceptance-audit.md).

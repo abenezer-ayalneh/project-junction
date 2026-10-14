@@ -8,6 +8,8 @@ datasource db {
 }
 
 model User {
+ notificationPreferences NotificationPreference[]
+ notifications Notification[]
  vendorUpdates VendorUpdate[]
  vendorUpdateEvents VendorUpdateEvent[]
  inquiries OfferingInquiry[]
@@ -45,6 +47,8 @@ model User {
 }
 
 model Workspace {
+ notificationPreferences NotificationPreference[]
+ notifications Notification[]
  inquiries OfferingInquiry[]
  customerReviews VerifiedReview[] @relation("ReviewCustomerWorkspace")
  vendorReviews VerifiedReview[] @relation("ReviewVendorWorkspace")
@@ -462,6 +466,8 @@ model IdempotencyRecord {
 }
 
 model OutboxEvent {
+ notifications Notification[]
+ notificationProjection NotificationProjection?
   id          String    @id @default(dbgenerated("uuidv7()")) @db.Uuid
   eventId     String    @unique @map("event_id") @db.Uuid
   workspaceId String    @map("workspace_id") @db.Uuid
@@ -1817,4 +1823,56 @@ model InquiryEvent {
  occurredAt DateTime @map("occurred_at") @db.Timestamptz(6)
  @@unique([inquiryId,version])
  @@map("inquiry_events")
+}
+
+model NotificationPreference {
+ user User @relation(fields:[userId],references:[id],onDelete:NoAction,onUpdate:NoAction)
+ workspace Workspace @relation(fields:[workspaceId],references:[id],onDelete:NoAction,onUpdate:NoAction)
+ userId String @map("user_id") @db.Uuid
+ workspaceId String @map("workspace_id") @db.Uuid
+ emailOptIn Boolean @default(false) @map("email_opt_in")
+ updatesOptIn Boolean @default(false) @map("updates_opt_in")
+ updatedAt DateTime @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(6)
+ @@id([userId,workspaceId])
+ @@map("notification_preferences")
+}
+model NotificationProjection {
+ source OutboxEvent @relation(fields:[eventId],references:[eventId],onDelete:NoAction,onUpdate:NoAction)
+ eventId String @id @map("event_id") @db.Uuid
+ createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+ @@map("notification_projections")
+}
+model Notification {
+ source OutboxEvent @relation(fields:[eventId],references:[eventId],onDelete:NoAction,onUpdate:NoAction)
+ user User @relation(fields:[userId],references:[id],onDelete:NoAction,onUpdate:NoAction)
+ workspace Workspace @relation(fields:[workspaceId],references:[id],onDelete:NoAction,onUpdate:NoAction)
+ id String @id @default(dbgenerated("uuidv7()")) @db.Uuid
+ eventId String @map("event_id") @db.Uuid
+ userId String @map("user_id") @db.Uuid
+ workspaceId String @map("workspace_id") @db.Uuid
+ kind String
+ resourceId String @map("resource_id") @db.Uuid
+ optional Boolean @default(false)
+ state String @default("pending")
+ attempts Int @default(0)
+ availableAt DateTime @default(now()) @map("available_at") @db.Timestamptz(6)
+ providerReference String? @map("provider_reference")
+ seenAt DateTime? @map("seen_at") @db.Timestamptz(6)
+ createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+ deliveries NotificationDelivery[]
+ @@unique([eventId,userId,workspaceId])
+ @@index([userId,workspaceId,createdAt], map:"notifications_owner")
+ @@index([state,availableAt], map:"notifications_delivery")
+ @@map("notifications")
+}
+model NotificationDelivery {
+ id String @id @default(dbgenerated("uuidv7()")) @db.Uuid
+ notificationId String @map("notification_id") @db.Uuid
+ notification Notification @relation(fields:[notificationId],references:[id],onDelete:NoAction,onUpdate:NoAction)
+ attempt Int
+ outcome String
+ providerReference String? @map("provider_reference")
+ occurredAt DateTime @default(now()) @map("occurred_at") @db.Timestamptz(6)
+ @@unique([notificationId,attempt])
+ @@map("notification_deliveries")
 }

@@ -626,6 +626,10 @@ try {
 		await checkCaseOperations({ repository, identity, request, owner, vendor, location, product, secret })
 	}
 
+	if (process.env.NOTIFICATION_HTTP_CHECK === '1') {
+		const { checkNotifications } = await import('./check-notifications.mjs')
+		await checkNotifications({ repository, identity, request, owner, product })
+	}
 	if (process.env.ENGAGEMENT_HTTP_CHECK === '1') {
 		const { checkEngagementContent } = await import('./check-engagement-content.mjs')
 		await checkEngagementContent({ repository, identity, request, owner, vendor, product, service })

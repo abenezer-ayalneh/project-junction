@@ -51,7 +51,10 @@ async function fixtureCounts() {
  (SELECT jsonb_agg(to_jsonb(r) ORDER BY r.id) FROM offering_inquiries r) AS "inquiries",
  (SELECT jsonb_agg(to_jsonb(e) ORDER BY e.inquiry_id,e.version) FROM inquiry_events e) AS "inquiryHistory",
  (SELECT jsonb_agg(to_jsonb(r) ORDER BY r.id) FROM media_assets r WHERE kind='inquiry_image') AS "inquiryMedia",
- (SELECT jsonb_agg(to_jsonb(r) ORDER BY r.id) FROM saved_searches r) AS "savedSearches"
+ (SELECT jsonb_agg(to_jsonb(r) ORDER BY r.id) FROM saved_searches r) AS "savedSearches",
+ (SELECT jsonb_agg(to_jsonb(r) ORDER BY r.id) FROM notifications r) AS "notifications",
+ (SELECT jsonb_agg(to_jsonb(r) ORDER BY r.id) FROM notification_deliveries r) AS "notificationDeliveries",
+ (SELECT jsonb_agg(to_jsonb(r) ORDER BY r.user_id,r.workspace_id) FROM notification_preferences r) AS "notificationPreferences"
 	`)
 	return result.rows[0]
 }
@@ -94,6 +97,13 @@ try {
 		[ids.workspace, ids.user, 'restore.fixture', ids.event, JSON.stringify({ fixture: true })],
 	)
 
+	await pool.query('INSERT INTO notification_preferences(user_id,workspace_id,email_opt_in) VALUES($1,$2,true)', [ids.user, ids.workspace])
+	const notification = randomUUID()
+	await pool.query(
+		"INSERT INTO notifications(id,event_id,user_id,workspace_id,kind,resource_id,state,attempts) VALUES($1,$2,$3,$4,'InquiryRecorded',$5,'failed',1)",
+		[notification, ids.event, ids.user, ids.workspace, ids.vendor],
+	)
+	await pool.query("INSERT INTO notification_deliveries(notification_id,attempt,outcome) VALUES($1,1,'failed')", [notification])
 	// Restore a populated immutable Trust history, not only empty new tables.
 	await pool.query('BEGIN')
 	try {
@@ -165,6 +175,8 @@ try {
 		dumpPath,
 	])
 	assert.deepEqual(await fixtureCounts(), expected)
+	await assert.rejects(pool.query("UPDATE notification_deliveries SET outcome='accepted'"), /immutable/)
+	await assert.rejects(pool.query('UPDATE notifications SET user_id=$1', [randomUUID()]), /immutable/)
 	await assert.rejects(pool.query("UPDATE vendor_updates SET text='Forged restored Vendor update'"), /immutable/)
 	await assert.rejects(pool.query('DELETE FROM inquiry_events'), /immutable/)
 	await assert.rejects(pool.query('UPDATE offering_inquiries SET version=version+1'), /complete/)

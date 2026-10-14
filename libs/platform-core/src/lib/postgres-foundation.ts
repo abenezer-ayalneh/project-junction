@@ -103,6 +103,7 @@ import { MixedCheckoutHolds } from './mixed-holds.js'
 import { MixedCheckoutPayments } from './mixed-payments.js'
 import { MixedPurchases } from './mixed-purchases.js'
 import { MixedComponentRefunds } from './mixed-refunds.js'
+import { type NotificationProvider, Notifications } from './notifications.js'
 import { OfferingInquiries } from './offering-inquiries.js'
 import { PromotionBudget } from './promotion-budget.js'
 import { applicationRuntimeMode } from './runtime.js'
@@ -176,6 +177,7 @@ export class PostgresFoundation {
 	private readonly caseOperations: CaseOperations
 	private readonly cases: ScopedSupportCases
 	private readonly vendorUpdates: VendorUpdates
+	private readonly notifications: Notifications
 	private readonly inquiries: OfferingInquiries
 	private readonly engagement: SavedEngagement
 	private readonly reviews: VerifiedReviews
@@ -353,6 +355,7 @@ export class PostgresFoundation {
 			mixedRefunds: this.mixedRefunds,
 		}
 		this.vendorUpdates = new VendorUpdates(caseDeps)
+		this.notifications = new Notifications(caseDeps)
 		this.inquiries = new OfferingInquiries(caseDeps)
 		this.engagement = new SavedEngagement(caseDeps)
 		this.reviews = new VerifiedReviews(caseDeps)
@@ -2972,6 +2975,22 @@ export class PostgresFoundation {
 		])
 		const items = documents.slice(0, query.limit).map(({ listing }) => this.publicListingResult(listing))
 		return PublicListingPageSchema.parse({ items, nextCursor: documents.length > query.limit ? (items.at(-1)?.id ?? null) : null, total })
+	}
+
+	notificationPreference(s: string | undefined, input?: unknown) {
+		return this.notifications.preference(s, input)
+	}
+	notificationHistory(s: string | undefined) {
+		return this.notifications.history(s)
+	}
+	notificationCommand(s: string | undefined, id: string, input: unknown) {
+		return this.notifications.command(s, id, input)
+	}
+	projectNotifications() {
+		return this.notifications.project()
+	}
+	deliverNotification(provider?: NotificationProvider) {
+		return this.notifications.deliver(provider)
 	}
 
 	async setDiscoveryPreference(sessionId: string | undefined, input: unknown) {

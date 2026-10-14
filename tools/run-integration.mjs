@@ -83,6 +83,8 @@ try {
 			))
 	)
 		run(['exec', 'node', 'tools/check-booking-holds.mjs'], { JUNCTION_RUNTIME_MODE: 'local' })
+	if (!authProbe && focusedTestName && /Phase 05 notifications/i.test(focusedTestName))
+		run(['exec', 'node', 'tools/check-promotions-commission.mjs'], { JUNCTION_RUNTIME_MODE: 'local', NOTIFICATION_HTTP_CHECK: '1' })
 	if (!authProbe && focusedTestName && /Phase 05 engagement content/i.test(focusedTestName))
 		run(['exec', 'node', 'tools/check-promotions-commission.mjs'], { JUNCTION_RUNTIME_MODE: 'local', ENGAGEMENT_HTTP_CHECK: '1' })
 	if (!authProbe && focusedTestName && /Phase 05 verified reviews/i.test(focusedTestName))
