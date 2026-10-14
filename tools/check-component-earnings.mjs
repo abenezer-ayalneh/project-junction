@@ -160,6 +160,33 @@ export async function checkComponentEarnings({ repository, identity, request, ow
 			const transferId = transfer.id
 			assert.equal(transfer.payload.amount, 1000)
 			assert.equal((await operation(finance, { action: 'simulate_result', transferId, outcome: 'unknown' })).status, 201)
+			await operation(finance, { action: 'reconcile' })
+			const exception = await repository.db.financeRecord.findFirstOrThrow({ where: { workspaceId, kind: 'exception', sourceId: transferId } })
+			const investigation = await operation(finance, {
+				action: 'investigate_exception',
+				exceptionId: exception.id,
+				classification: 'missing_confirmation',
+				evidence: 'Original unknown provider observation retained.',
+			})
+			assert.equal(investigation.status, 201)
+			assert.equal(
+				(
+					await operation(owner, {
+						action: 'investigate_exception',
+						exceptionId: exception.id,
+						classification: 'timing',
+						evidence: 'Owner cannot investigate Finance records.',
+					})
+				).status,
+				403,
+			)
+			const resolutionInput = {
+				action: 'propose_resolution',
+				exceptionId: exception.id,
+				investigationId: investigation.body.records[0].id,
+				evidence: 'Verified terminal result and named ledger postings.',
+			}
+			assert.equal((await operation(finance, resolutionInput)).status, 409)
 			const key = randomUUID(),
 				completed = await operation(finance, { action: 'simulate_result', transferId, outcome: 'succeeded' }, key)
 			assert.equal(completed.status, 201)
@@ -168,6 +195,16 @@ export async function checkComponentEarnings({ repository, identity, request, ow
 				completed.body.records[0].id,
 			)
 			assert.equal((await operation(finance, { action: 'simulate_result', transferId, outcome: 'failed' })).status, 409)
+			const resolutionProposal = await operation(finance, resolutionInput)
+			assert.equal(resolutionProposal.status, 201)
+			const checkedClosure = { action: 'approve', proposalId: resolutionProposal.body.records[0].id }
+			assert.equal((await operation(finance, checkedClosure)).status, 403)
+			assert.equal((await operation(approver, checkedClosure)).status, 201)
+			assert.equal((await operation(approver, checkedClosure)).status, 201)
+			assert.equal(await repository.db.financeRecord.count({ where: { kind: 'exception_resolution', sourceId: exception.id } }), 1)
+			const deniedPolicy = await operation(finance, { action: 'propose_policy', minimumMinorUnits: 2 })
+			assert.equal((await operation(approver, { action: 'deny', proposalId: deniedPolicy.body.records[0].id })).status, 201)
+			assert.equal((await operation(approver, { action: 'approve', proposalId: deniedPolicy.body.records[0].id })).status, 409)
 			const reconciled = await operation(finance, { action: 'reconcile' })
 			assert.equal(reconciled.status, 201)
 			assert.equal(reconciled.body.records[0].payload.matched, true)

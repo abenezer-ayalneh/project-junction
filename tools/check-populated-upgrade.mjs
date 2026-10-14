@@ -76,6 +76,7 @@ const migrations = [
 	'prisma/migrations/20261014060000_notifications/migration.sql',
 	'prisma/migrations/20261014070000_personalization_analytics/migration.sql',
 	'prisma/migrations/20261014080000_data_rights/migration.sql',
+	'prisma/migrations/20261014090000_finance_operations/migration.sql',
 ]
 
 try {
@@ -142,6 +143,14 @@ try {
 				[inventoryMovement, ids.location, inventoryListing, 'received', 'user', ids.user],
 			)
 		}
+		if (migration.endsWith('20261014090000_finance_operations/migration.sql')) {
+			await client.query(
+				`INSERT INTO finance_records(workspace_id,kind,operation_key,actor_id,payload,created_at)
+    VALUES($1,'policy_proposal','legacy-policy',$2,'{"minimumMinorUnits":1}',now()),
+    ($1,'exception','legacy-exception',$2,'{"code":"historical_mismatch"}',now())`,
+				[ids.workspace, ids.user],
+			)
+		}
 		await client.query(await readFile(migration, 'utf8'))
 	}
 	assert.deepEqual(
@@ -190,6 +199,12 @@ try {
 	assert.deepEqual((await client.query('SELECT kind,query,filters FROM saved_searches WHERE user_id=$1', [ids.user])).rows, [
 		{ kind: 'product', query: 'historical desk', filters: null },
 	])
+	assert.deepEqual((await client.query('SELECT kind,payload FROM finance_records ORDER BY operation_key')).rows, [
+		{ kind: 'exception', payload: { code: 'historical_mismatch' } },
+		{ kind: 'policy_proposal', payload: { minimumMinorUnits: 1 } },
+	])
+	await assert.rejects(client.query("UPDATE finance_records SET payload='{}' WHERE operation_key='legacy-exception'"), /immutable/)
+
 	const result = spawnSync('pnpm', ['exec', 'prisma', 'migrate', 'diff', '--exit-code', '--from-config-datasource', '--to-schema', 'prisma/schema.prisma'], {
 		env: { ...process.env, DATABASE_URL: databaseUrl.toString() },
 		stdio: 'inherit',

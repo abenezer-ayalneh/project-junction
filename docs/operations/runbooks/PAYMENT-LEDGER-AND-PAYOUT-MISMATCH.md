@@ -34,3 +34,7 @@ Create restricted `EVD-OPS-*` evidence with case ID, affected component/value (w
 - [Payments, ledger, promotions, and payouts](../../domain/PAYMENTS-LEDGER-PROMOTIONS-AND-PAYOUTS.md)
 - [Money and double-entry ledger](../../data/MONEY-AND-DOUBLE-ENTRY-LEDGER.md)
 - [Reconciliation and financial operations](../RECONCILIATION-AND-FINANCIAL-OPERATIONS.md)
+
+## Local C09 execution seam
+
+On the user's local machine, use the scoped Finance operation API to reconcile, investigate immutable exception IDs with classification/reason/private evidence, propose source-verified closure or a named fee correction, then obtain a distinct recent-MFA checker decision before the fixed expiry. Denial has no financial side effect. Pending/unknown source outcomes cannot close. Completed goods refunds may receive an independent post-action review; escalation preserves sources and opens affected funding exceptions. Weekly allocation excludes only correlated unresolved source lots, with database protection against stale/forged release. The full command/control map is [Local Finance operations](../LOCAL-FINANCE-OPERATIONS.md). This local seam does not authorize remote development or live transfers.
