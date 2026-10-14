@@ -130,7 +130,7 @@ export const BookingAttendanceProofSchema = z.object({
 export const BookingAttendanceReadSchema = z.object({
 	bookingId: id,
 	bookingVersion: z.number().int().positive(),
-	state: z.enum(['confirmed', 'attendance_pending', 'completed', 'no_show_reported', 'no_show_final', 'contested', 'cancelled']),
+	state: z.enum(['confirmed', 'attendance_pending', 'completed', 'no_show_reported', 'no_show_final', 'contested', 'case_decided', 'cancelled']),
 	mode: z.enum(['in_person', 'online']),
 	joinedAt: z.string().datetime().nullable(),
 	completedAt: z.string().datetime().nullable(),

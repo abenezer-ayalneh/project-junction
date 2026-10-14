@@ -40,7 +40,10 @@ import {
 	CaseCommandSchema,
 	CaseIntakeSchema,
 	CaseListSchema,
+	CaseOperationsReadSchema,
+	CaseOperationsResultSchema,
 	CaseReadSchema,
+	CaseResolutionCommandSchema,
 	CaseResultSchema,
 	CatalogHealthSchema,
 	CatalogImportCommandSchema,
@@ -183,6 +186,9 @@ function schemaFor(schema: z.ZodType): SchemaObject {
 }
 
 export const OpenApiSchemaRefs = {
+	caseResolution: { $ref: '#/components/schemas/CaseResolutionCommand' },
+	caseOperations: { $ref: '#/components/schemas/CaseOperations' },
+	caseOperationResult: { $ref: '#/components/schemas/CaseOperationResult' },
 	caseList: { $ref: '#/components/schemas/CaseList' },
 	caseIntake: { $ref: '#/components/schemas/CaseIntake' },
 	caseCommand: { $ref: '#/components/schemas/CaseCommand' },
@@ -381,6 +387,9 @@ function publicSchemas(): Record<string, SchemaObject> {
 		VendorPayouts: schemaFor(VendorPayoutsSchema),
 		CaseList: schemaFor(CaseListSchema),
 		CaseIntake: schemaFor(CaseIntakeSchema),
+		CaseResolutionCommand: schemaFor(CaseResolutionCommandSchema),
+		CaseOperations: schemaFor(CaseOperationsReadSchema),
+		CaseOperationResult: schemaFor(CaseOperationsResultSchema),
 		CaseCommand: schemaFor(CaseCommandSchema),
 		CaseRead: schemaFor(CaseReadSchema),
 		CaseResult: schemaFor(CaseResultSchema),

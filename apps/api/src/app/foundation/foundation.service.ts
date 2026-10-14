@@ -438,6 +438,13 @@ export class FoundationService {
 	readVendorPayouts(sessionId: string | undefined) {
 		return this.durable.readVendorPayouts(sessionId)
 	}
+	caseResolution(s: string | undefined, k: string | undefined, id: string, input: unknown) {
+		return this.durable.caseResolution(s, k, id, input)
+	}
+	readCaseOperations(s: string | undefined, id: string) {
+		return this.durable.readCaseOperations(s, id)
+	}
+
 	listCases(s: string | undefined) {
 		return this.durable.listCases(s)
 	}

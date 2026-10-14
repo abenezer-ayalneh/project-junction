@@ -2,6 +2,8 @@ import { randomUUID } from 'node:crypto'
 
 import {
 	type AccessContext,
+	CaseResolutionCommandSchema,
+	CaseTargetSchema,
 	GoodsOrderCancellationCommandSchema,
 	GoodsOrderCancellationResultSchema,
 	GoodsQuoteSnapshotSchema,
@@ -12,7 +14,11 @@ import { z } from 'zod'
 
 import { type Prisma } from '../../generated/prisma/index.js'
 import { AccessDeniedError, assertRequiredMfa, assertScope } from './access.js'
+import { assertCaseFinance } from './case-authority.js'
+import { caseOutcomeFraction } from './case-policy.js'
 import { goodsAudit, GoodsCheckoutConflictError, type GoodsDependencies, goodsEmit } from './goods-support.js'
+import { GoodsUnitAccounting } from './goods-unit-accounting.js'
+import { scaleGoodsRanges } from './goods-unit-funding.js'
 
 type Transaction = Prisma.TransactionClient
 type Order = Prisma.GoodsVendorOrderGetPayload<{ include: { lines: { include: { cancellationLines: true } }; cancellations: { include: { refund: true } } } }>
@@ -84,6 +90,7 @@ export class GoodsCancellation {
 		actor: 'vendor' | 'platform',
 		origin: 'pre_fulfillment' | 'pickup_expiry' | 'delivery_failure' | 'return_inspection',
 		refundDeliveryFee = true,
+		options: { returnId?: string; caseApprovalId?: string } = {},
 	) {
 		const order = await tx.goodsVendorOrder.findUnique({
 			where: { id: orderId },
@@ -95,7 +102,33 @@ export class GoodsCancellation {
 			},
 		})
 		if (!order) throw new AccessDeniedError()
-		this.authorize(context, order, actor)
+
+		let fraction = { numerator: 1, denominator: 1 },
+			exceptCaseId: string | undefined
+		if (options.caseApprovalId) {
+			const approval = await tx.caseOperation.findUnique({ where: { id: options.caseApprovalId }, include: { case: true, source: true } })
+			if (!approval || approval.kind !== 'approval' || approval.actorId !== context.actor.userId || !approval.source || origin !== 'return_inspection')
+				throw new AccessDeniedError()
+			await assertCaseFinance(tx, context, approval.case, this.dependencies.now())
+			const target = CaseTargetSchema.parse(approval.case.target),
+				proposal = CaseResolutionCommandSchema.parse((approval.source.payload as { command: unknown }).command)
+			if (
+				target.type !== 'goods_line' ||
+				proposal.action !== 'propose' ||
+				command.lines.length !== 1 ||
+				command.lines[0].lineId !== target.lineId ||
+				command.lines[0].quantity !== target.quantity ||
+				!options.returnId ||
+				approval.case.returnId !== options.returnId ||
+				approval.case.vendorId !== order.vendorId ||
+				approval.case.vendorWorkspaceId !== order.vendorWorkspaceId ||
+				approval.case.customerId !== order.purchase.customerId
+			)
+				throw new AccessDeniedError()
+			fraction = caseOutcomeFraction(proposal.outcome)
+			if (fraction.numerator === 0) throw new GoodsCheckoutConflictError('No-refund decisions cannot create a cancellation refund.')
+			exceptCaseId = approval.caseId
+		} else this.authorize(context, order, actor)
 		await this.dependencies.lockWorkspace(tx, order.vendorWorkspaceId)
 		const replay = await this.dependencies.replay(
 			tx,
@@ -120,7 +153,7 @@ export class GoodsCancellation {
 					throw new GoodsCheckoutConflictError('Delivery must enter inspection before recovery.')
 				if (origin === 'return_inspection' && order.fulfillment?.state !== 'collected' && order.fulfillment?.delivery?.state !== 'delivered')
 					throw new GoodsCheckoutConflictError('Returns require completed verified handoff.')
-				const group = GoodsQuoteSnapshotSchema.shape.groups.element.parse(order.snapshot)
+				GoodsQuoteSnapshotSchema.shape.groups.element.parse(order.snapshot)
 				let itemRefundCents = 0
 				const selected = await Promise.all(
 					command.lines.map(async (selection) => {
@@ -132,10 +165,34 @@ export class GoodsCancellation {
 							throw new GoodsCheckoutConflictError(
 								'Selected cancellation quantity exceeds the remaining purchased quantity. Read the Order and choose a remaining quantity.',
 							)
-						const funding = await this.dependencies.mixedRefunds?.goodsValue(tx, line.id, already, selection.quantity)
-						const refundCents = funding?.customer ?? snapshot.unitPriceCents * selection.quantity
+
+						const ret = options.returnId ? await tx.goodsReturnCase.findUniqueOrThrow({ where: { id: options.returnId } }) : null
+						if (ret && (ret.orderLineId !== line.id || ret.quantity !== selection.quantity)) throw new AccessDeniedError()
+						const unitOptions = {
+							exceptCaseId,
+							exceptReturnId: options.returnId,
+							...(ret?.unitRanges ? { preferred: ret.unitRanges as { offset: number; quantity: number }[] } : {}),
+						}
+						const unitSource = await new GoodsUnitAccounting().select(tx, line.id, selection.quantity, unitOptions)
+						const pieces = scaleGoodsRanges(unitSource.selected, fraction.numerator, fraction.denominator)
+						const allocationId = unitSource.allocation?.id
+						const funding = allocationId
+							? pieces.map((p) => ({
+									allocationId,
+									offset: p.offset,
+									quantity: p.quantity,
+									numerator: p.numerator,
+									denominator: p.denominator,
+									unitFunding: p.unitFunding,
+									customer: p.customer,
+									subsidy: p.subsidy,
+									commission: p.commission,
+									vendor: p.vendor,
+								}))
+							: null
+						const refundCents = pieces.reduce((sum, p) => sum + p.customer, 0)
 						itemRefundCents += refundCents
-						return { selection, line, snapshot, refundCents, funding }
+						return { selection, line, snapshot, refundCents, funding, legacyPieces: unitSource.allocation ? null : pieces }
 					}),
 				)
 				const remainingQuantity = order.lines.reduce(
@@ -147,12 +204,11 @@ export class GoodsCancellation {
 					0,
 				)
 				const state = remainingQuantity === 0 ? 'cancelled' : 'partially_cancelled'
-				const previousDeliveryRefund = order.cancellations.reduce((total, cancellation) => total + cancellation.deliveryRefundCents, 0)
 				const deliveryRefundCents =
 					remainingQuantity === 0 &&
 					refundDeliveryFee &&
 					!(origin === 'return_inspection' && order.cancellations.some((prior) => prior.returnCase?.reason === 'change_of_mind'))
-						? group.deliveryFeeCents - previousDeliveryRefund
+						? (await new GoodsUnitAccounting().remainingDelivery(tx, order.id)).customer
 						: 0
 				const cancellationId = randomUUID()
 				const refund = await tx.goodsRefundOperation.create({
@@ -166,8 +222,24 @@ export class GoodsCancellation {
 						createdAt: this.dependencies.now(),
 					},
 				})
+				if (!order.purchase.mixedPurchaseId)
+					for (const item of selected)
+						for (const part of item.legacyPieces ?? [])
+							await tx.legacyGoodsUnitRefund.create({
+								data: {
+									refundId: refund.id,
+									lineId: item.line.id,
+									kind: 'goods',
+									unitIndex: part.offset,
+									quantity: part.quantity,
+									amountCents: part.customer,
+									createdAt: this.dependencies.now(),
+								},
+							})
+
 				if (order.purchase.mixedPurchaseId) {
-					for (const item of selected) if (item.funding) await this.dependencies.mixedRefunds?.stage(tx, item.funding, { goodsRefundId: refund.id })
+					for (const item of selected)
+						if (item.funding) for (const part of item.funding) await this.dependencies.mixedRefunds?.stage(tx, part, { goodsRefundId: refund.id })
 					if (deliveryRefundCents > 0) {
 						const funding = await this.dependencies.mixedRefunds?.deliveryValue(tx, order.id)
 						if (funding) await this.dependencies.mixedRefunds?.stage(tx, funding, { goodsRefundId: refund.id })

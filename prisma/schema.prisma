@@ -8,6 +8,7 @@ datasource db {
 }
 
 model User {
+ caseEconomicOperations CaseOperation[] @relation("CaseEconomicActor")
  supportGrants SupportGrant[] @relation("SupportOperator")
  supportCases SupportCase[] @relation("CaseCustomer")
  supportEvents SupportCaseEvent[] @relation("CaseActor")
@@ -649,6 +650,7 @@ model GoodsVendorOrder {
 }
 
 model GoodsOrderLine {
+ legacyUnitRefunds LegacyGoodsUnitRefund[]
  mixedFunding MixedCommerceAllocation?
   returns           GoodsReturnCase[]
   cancellationLines GoodsCancellationLine[]
@@ -665,6 +667,8 @@ model GoodsOrderLine {
 }
 
 model GoodsRefundOperation {
+ legacyUnits LegacyGoodsUnitRefund[]
+ caseRefund CaseRefund?
  mixedPaymentId String? @map("mixed_payment_id") @db.Uuid
  mixedPayment MixedPaymentAttempt? @relation(fields:[mixedPaymentId],references:[id],onDelete:NoAction,onUpdate:NoAction)
  funding MixedRefundFunding[]
@@ -892,6 +896,7 @@ model GoodsDeliveryInspection {
 }
 
 model GoodsReturnCase {
+ unitRanges Json? @map("unit_ranges")
  supportCases SupportCase[]
   id                String                  @id @default(dbgenerated("uuidv7()")) @db.Uuid
   orderLineId       String                  @map("order_line_id") @db.Uuid
@@ -1144,6 +1149,7 @@ model BookingMeeting {
 }
 
 model BookingRefund {
+ caseRefund CaseRefund?
  mixedPaymentId String? @map("mixed_payment_id") @db.Uuid
  mixedPayment MixedPaymentAttempt? @relation(fields:[mixedPaymentId],references:[id],onDelete:NoAction,onUpdate:NoAction)
  funding MixedRefundFunding[]
@@ -1415,6 +1421,7 @@ model MixedPurchase {
  @@map("mixed_purchases")
 }
 model MixedCommerceAllocation {
+ caseReservations CaseReservation[]
  earningRevisions EarningRevision[]
  additionalCaptures MixedAdditionalCapture[]
  refunds MixedRefundFunding[]
@@ -1448,6 +1455,7 @@ model MixedExternalInvoice {
 }
 
 model MixedRefundFunding {
+ unitFunding Json? @map("unit_funding")
  additionalCaptureId String? @map("additional_capture_id") @db.Uuid
  additionalCapture MixedAdditionalCapture? @relation(fields:[additionalCaptureId],references:[id],onDelete:NoAction,onUpdate:NoAction)
  providerReference String? @map("provider_reference")
@@ -1531,6 +1539,8 @@ model SupportGrant {
 }
 
 model SupportCase {
+ reservation CaseReservation?
+ economicOperations CaseOperation[]
   customer            User               @relation("CaseCustomer", fields: [customerId], references: [id], onDelete: NoAction, onUpdate: NoAction)
   customerWorkspace   Workspace          @relation("CaseCustomerWorkspace", fields: [customerWorkspaceId], references: [id], onDelete: NoAction, onUpdate: NoAction)
   vendor              Vendor             @relation(fields: [vendorId], references: [id], onDelete: NoAction, onUpdate: NoAction)
@@ -1571,4 +1581,63 @@ model SupportCaseEvent {
 
   @@unique([caseId, version])
   @@map("support_case_events")
+}
+
+model CaseReservation {
+ id String @id @default(dbgenerated("uuidv7()")) @db.Uuid
+ caseId String @unique @map("case_id") @db.Uuid
+ case SupportCase @relation(fields:[caseId],references:[id],onDelete:NoAction,onUpdate:NoAction)
+ allocationId String? @map("allocation_id") @db.Uuid
+ allocation MixedCommerceAllocation? @relation(fields:[allocationId],references:[id],onDelete:NoAction,onUpdate:NoAction)
+ offset Int
+ quantity Int
+ funding Json
+ createdAt DateTime @map("created_at") @db.Timestamptz(6)
+ @@index([allocationId])
+ @@map("case_reservations")
+}
+model CaseOperation {
+ source CaseOperation? @relation("CaseOperationSource",fields:[sourceId],references:[id],onDelete:NoAction,onUpdate:NoAction)
+ children CaseOperation[] @relation("CaseOperationSource")
+ id String @id @default(dbgenerated("uuidv7()")) @db.Uuid
+ caseId String @map("case_id") @db.Uuid
+ case SupportCase @relation(fields:[caseId],references:[id],onDelete:NoAction,onUpdate:NoAction)
+ kind String
+ operationKey String @map("operation_key")
+ actorId String @map("actor_id") @db.Uuid
+ actor User @relation("CaseEconomicActor",fields:[actorId],references:[id],onDelete:NoAction,onUpdate:NoAction)
+ sourceId String? @map("source_id") @db.Uuid
+ payload Json
+ createdAt DateTime @map("created_at") @db.Timestamptz(6)
+ refund CaseRefund?
+ @@unique([caseId,operationKey])
+ @@index([caseId,createdAt])
+ @@map("case_operations")
+}
+model CaseRefund {
+ id String @id @default(dbgenerated("uuidv7()")) @db.Uuid
+ operationId String @unique @map("operation_id") @db.Uuid
+ operation CaseOperation @relation(fields:[operationId],references:[id],onDelete:NoAction,onUpdate:NoAction)
+ goodsRefundId String? @unique @map("goods_refund_id") @db.Uuid
+ goodsRefund GoodsRefundOperation? @relation(fields:[goodsRefundId],references:[id],onDelete:NoAction,onUpdate:NoAction)
+ bookingRefundId String? @unique @map("booking_refund_id") @db.Uuid
+ bookingRefund BookingRefund? @relation(fields:[bookingRefundId],references:[id],onDelete:NoAction,onUpdate:NoAction)
+ createdAt DateTime @map("created_at") @db.Timestamptz(6)
+ @@map("case_refunds")
+}
+
+model LegacyGoodsUnitRefund {
+ quantity Int
+ id String @id @default(dbgenerated("uuidv7()")) @db.Uuid
+ refundId String @map("refund_id") @db.Uuid
+ refund GoodsRefundOperation @relation(fields:[refundId],references:[id],onDelete:NoAction,onUpdate:NoAction)
+ lineId String @map("line_id") @db.Uuid
+ line GoodsOrderLine @relation(fields:[lineId],references:[id],onDelete:NoAction,onUpdate:NoAction)
+ kind String
+ unitIndex Int @map("unit_index")
+ amountCents Int @map("amount_cents")
+ createdAt DateTime @map("created_at") @db.Timestamptz(6)
+ @@unique([refundId,lineId,kind,unitIndex])
+ @@index([lineId,kind,unitIndex])
+ @@map("legacy_goods_unit_refunds")
 }

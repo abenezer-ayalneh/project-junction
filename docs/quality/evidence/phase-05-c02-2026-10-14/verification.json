@@ -1,0 +1,83 @@
+{
+	"date": "2026-10-14",
+	"chunk": "P05-C02",
+	"status": "complete_locally",
+	"implementationBranch": "codex/p05-c02-dispute-operations",
+	"integrationBaseline": "local main a6f490c097c4fdfdb64038538347ae912be1bfde",
+	"checks": {
+		"postgresqlRegression": {
+			"status": "passed",
+			"command": "pnpm nx run platform-core:test-integration",
+			"log": "regression-final.log",
+			"exitCode": 0,
+			"passedCases": 396,
+			"isolatedSuites": 26,
+			"includes": [
+				"all built Booking/goods/mixed/Finance/earning/C01/C02 HTTP and actual-worker checks",
+				"local controlled Google/MFA probes",
+				"52-migration compatibility/populated upgrade/restore"
+			],
+			"note": "The broad run contains 20 C02 cases. Final focused run covers all 22 after adding no-show and standalone Booking assertions; no production behavior changed after the broad C02 suite."
+		},
+		"focusedCaseOperations": {
+			"status": "passed",
+			"command": "FOUNDATION_TEST_NAME='Phase 05 return and dispute operations' FOUNDATION_TEST_FILE=libs/platform-core/src/lib/case-operations.integration.ts pnpm nx run platform-core:test-integration",
+			"log": "focused-final.log",
+			"exitCode": 0,
+			"caseScenarios": 22,
+			"includes": ["built signed-cookie Finance/participant isolation", "actual local worker refund recovery"]
+		},
+		"workspace": {
+			"exitCode": 0,
+			"command": "pnpm nx run-many -t lint typecheck test -p contracts platform-core api worker web",
+			"unitTests": 134,
+			"workerTestsSkipped": 1,
+			"log": "workspace-final.log",
+			"finalSourceChecks": "source-checks-final.log"
+		},
+		"builds": ["web-build.log", "focused-final.log"],
+		"database": {
+			"migrations": 52,
+			"cases": 0,
+			"operations": 0,
+			"caseRefunds": 0,
+			"activeSupportGrants": 0,
+			"activeFinanceGrants": 0,
+			"logs": ["compatibility-final.log", "upgrade-final.log", "restore-final.log", "local-migration.log"]
+		},
+		"audits": ["docs-check.log", "contracts-check.log", "format-final.log", "git diff --check"]
+	},
+	"scope": [
+		"Exact owned goods ranges or Booking and original policy/private evidence",
+		"Current scoped Finance, recent MFA, distinct maker/checker, immutable exact proposal, fixed expiry/version/replay",
+		"Affected earning freezes, full/partial/no-refund, pending original source recovery and actual once-only worker closure",
+		"Original 7/14/30-day return policy, physical receipt/inspection, original fee responsibility, fresh-Purchase exchange",
+		"Compact aggregate-fraction source accounting, repeated residual refund, original/additional Booking captures, standalone cash sources"
+	],
+	"derivedControls": [
+		"Distinct maker/checker for every mediated outcome",
+		"Fixed fifteen-minute proposal expiry and MFA recency",
+		"Aggregate cash/subsidy fraction floors with bounded weighted per-unit allocation",
+		"Financial case_decided preserves attendance/contest history and uses completion/final-no-show or decision plus 48-hour earning eligibility"
+	],
+	"boundaries": [
+		"All development/testing on user local machine; no staging/remote host or deployment",
+		"No operational grants or commerce seeded; no live funds/provider acceptance",
+		"C10 aftercare UI, C06 notifications, C08 rights/retention and C09 wider Finance operations retain their own scope",
+		"Formal provider/accessibility/governing retention/target recovery/phase/public-release gates remain open"
+	],
+	"diagnostics": [
+		"Initial full run found fixture outage isolation and clock-reset leakage; corrected and focused 16 passed",
+		"Explicit delivery proof found strict snapshot parser rejecting original quantity; corrected",
+		"Exact approved-source guard was adjusted to accept equivalent native fractions such as 100/100 and 1/1 while preserving exact money and vectors",
+		"Final source lint eliminated an unused parsed quantity; nine existing lint warnings and six existing API build warnings remain"
+	],
+	"sourceChecksums": {
+		"prisma/migrations/20261013200000_case_resolution_operations/migration.sql": "4ad91095cffdb617be329a39e795d2a1f6a14385e509a292e3f16dbcb7242a1a",
+		"libs/platform-core/src/lib/case-operations.ts": "6cd7da3f72ea43620b0df95fd3a487e205a7231b77d702f13ff0f256f4ef8bda",
+		"libs/platform-core/src/lib/case-economic-source.ts": "3777c7fb5cb65efce6f012b1df566dac3545035a0b054514545337b2832814fd",
+		"libs/platform-core/src/lib/case-operations.integration.ts": "72126d1ffb94b49eb0c6efd88eff06aee7987bcefc902698f053347b522840ef",
+		"libs/contracts/src/lib/case-operations.ts": "3292af70ed86c4663773c1e01e1646bb00c9c1dc75efe48b4a3ac085efe5cf7d"
+	},
+	"logFormat": "Terminal color escapes, carriage returns and trailing whitespace normalized; original results retained."
+}

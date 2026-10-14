@@ -621,6 +621,11 @@ try {
 		await checkSupportCases({ repository, identity, request, owner, finance, vendor, location, product, secret })
 	}
 
+	if (process.env.CASE_OPERATIONS_HTTP_CHECK === '1') {
+		const { checkCaseOperations } = await import('./check-support-cases.mjs')
+		await checkCaseOperations({ repository, identity, request, owner, vendor, location, product, secret })
+	}
+
 	cli('revoke')
 	assert.equal(
 		(

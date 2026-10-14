@@ -47,6 +47,7 @@ async function tick() {
 		await repository.finalizeBookingNoShows()
 		await repository.reconcileBookingMeetings()
 		await repository.reconcileBookingRefunds()
+		await repository.completeCaseRefunds()
 		await repository.releaseEarnings()
 		await repository.runWeeklyPayouts()
 		await repository.expirePendingVideoUploads()

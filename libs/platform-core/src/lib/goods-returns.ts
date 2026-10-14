@@ -15,6 +15,7 @@ import { type Prisma } from '../../generated/prisma/index.js'
 import { AccessDeniedError, assertRequiredMfa, assertScope } from './access.js'
 import { GoodsCancellation } from './goods-cancellation.js'
 import { goodsAudit, GoodsCheckoutConflictError, type GoodsDependencies, goodsEmit, goodsJson } from './goods-support.js'
+import { GoodsUnitAccounting } from './goods-unit-accounting.js'
 
 type Transaction = Prisma.TransactionClient
 const loaded = {
@@ -126,9 +127,11 @@ export class GoodsReturns {
 							.reduce((sum, item) => sum + item.quantity, 0)
 						if (command.quantity > snapshot.quantity - allocated - reserved)
 							throw new GoodsCheckoutConflictError('Return quantity exceeds the remaining unclaimed paid quantity.')
+						const units = await new GoodsUnitAccounting().select(tx, line.id, command.quantity)
 						const row = await tx.goodsReturnCase.create({
 							data: {
 								id: randomUUID(),
+								unitRanges: goodsJson(units.selected.map(({ offset, quantity }) => ({ offset, quantity }))),
 								orderLineId: line.id,
 								customerId: context.actor.userId,
 								quantity: command.quantity,
@@ -205,6 +208,7 @@ export class GoodsReturns {
 								'vendor',
 								'return_inspection',
 								row.reason !== 'change_of_mind',
+								{ returnId: row.id },
 							)
 							cancellationId = cancellation.cancellationId
 						}

@@ -1,0 +1,58 @@
+
+ NX   Running target test for project api and 3 tasks it depends on:
+
+
+
+> nx run platform-core:generate-client  [existing outputs match the cache, left as is]
+
+
+> nx run contracts:build
+
+> tsc --build tsconfig.lib.json
+
+
+> nx run platform-core:build
+
+> tsc --build tsconfig.lib.json
+
+
+> nx run api:test --updateSnapshot
+
+> jest --passWithNoTests=true --updateSnapshot
+
+(node:39558) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:39620) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:39617) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:39616) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:39614) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:39615) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:39618) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:39619) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+Snapshot Summary
+ › 1 snapshot updated from 1 test suite.
+
+Test Suites: 7 passed, 7 total
+Tests:       21 passed, 21 total
+Snapshots:   1 updated, 1 total
+Time:        7.523 s
+Ran all test suites.
+
+
+
+ NX   Successfully ran target test for project api and 3 tasks it depends on
+
+Nx read the output from the cache instead of running the command for 1 out of 4 tasks.
+
+  Run duration:      20.6s
+  Cache:             1/4 hit (25%)
+  Critical path:     18.6s (3 tasks)
+  Recoverable time:  <1ms

@@ -58,3 +58,7 @@ All development and verification are local. [C06 evidence](../quality/PHASE-04-L
 ## Local Phase 05 C01 case events — 2026-10-13
 
 `SupportCaseRecorded` carries only case ID/action and aggregate version. Customer, Vendor and acting Support workspaces receive scoped durable references, never evidence text or financial commands. Original intake, subsequent communication and triage are append-only private `SupportCaseEvent` records with actor/role, time and monotonically increasing version. Case, event, audit and outbox persist in one transaction; failure rolls them all back. Financial/dispute outcomes and notification delivery remain subsequent chunks.
+
+## Local Phase 05 C02 financial case events — 2026-10-14
+
+`SupportCaseRecorded` also signals proposal, approval, denial, refund request and verified completion through opaque scoped references. Private `CaseOperation` and `SupportCaseEvent` retain original evidence, actor/role and immutable outcome; the outbox never includes evidence or provider payloads. Actual worker completion uses a system audit actor with original approval provenance, never a fabricated Finance session. Commerce refund and ledger events remain their original source facts. Availability changes derive only from affected-component reservations and refunds. Refund intent and approval history commit together or roll back together.

@@ -80,12 +80,16 @@ import { BookingChanges } from './booking-changes.js'
 import { BookingHolds } from './booking-holds.js'
 import { BookingMeetings } from './booking-meetings.js'
 import { Bookings } from './bookings.js'
+import { CaseSourceCompensation } from './case-economic-source.js'
+import { CaseOperations } from './case-operations.js'
+import { CaseReservations } from './case-reservations.js'
 import { CATALOG_CSV_HEADER, decodeCatalogCsvText, encodeCatalogCsvField, parseCatalogCsv } from './catalog-csv.js'
 import { CheckoutFinanceConfiguration } from './checkout-finance-config.js'
 import { CheckoutPricing } from './checkout-pricing.js'
 import { DiditSandboxAdapter } from './didit.js'
-import { ComponentEarnings } from './earnings.js'
+import { ComponentEarnings, refreshEarnings } from './earnings.js'
 import { type ExternalEffectAdapter, UnconfiguredExternalEffectAdapter } from './external-effects.js'
+import { GoodsCancellation } from './goods-cancellation.js'
 import { GoodsCheckout } from './goods-checkout.js'
 import { IdempotencyConflictError, stableHash } from './idempotency.js'
 import { LocalGoodsPaymentAdapter } from './local-goods-payment.js'
@@ -163,6 +167,7 @@ export class PostgresFoundation {
 	private readonly scheduling: ServiceScheduling
 	private readonly services: ServiceDefinitions
 	private readonly checkoutFinance: CheckoutFinanceConfiguration
+	private readonly caseOperations: CaseOperations
 	private readonly cases: ScopedSupportCases
 	private readonly settlement: FinanceSettlement
 	private readonly earnings: ComponentEarnings
@@ -328,13 +333,26 @@ export class PostgresFoundation {
 			replay: (tx, c, k, m, r, f) => this.replayOrCreate(tx, c, k, m, r, f),
 			now: goodsClock,
 		})
-		this.cases = new ScopedSupportCases({
+		const caseDeps = {
 			db: this.db,
-			derive: (tx, s, o) => this.derive(tx, s, o),
-			lockWorkspace: (tx, id) => this.workspaceLock(tx, id),
-			replay: (tx, c, k, m, r, f) => this.replayOrCreate(tx, c, k, m, r, f),
+			derive: (tx: Transaction, sessionId: string | undefined, options?: { allowRestrictedVendor?: boolean }) => this.derive(tx, sessionId, options),
+			lockWorkspace: (tx: Transaction, id: string) => this.workspaceLock(tx, id),
+			replay: <T>(tx: Transaction, c: AccessContext, k: string, m: string, r: unknown, f: () => Promise<T>) => this.replayOrCreate(tx, c, k, m, r, f),
 			now: goodsClock,
+			mixedRefunds: this.mixedRefunds,
+		}
+		const caseReservations = new CaseReservations(this.mixedRefunds, goodsClock)
+		this.cases = new ScopedSupportCases(caseDeps, async (tx, row) => {
+			await caseReservations.reserve(tx, row)
+			await refreshEarnings(tx, goodsClock(), row.vendorWorkspaceId)
 		})
+		this.caseOperations = new CaseOperations(
+			caseDeps,
+			this.cases,
+			caseReservations,
+			new CaseSourceCompensation(caseDeps, this.mixedRefunds, new GoodsCancellation(caseDeps), this.bookings),
+		)
+
 		this.settlement = new FinanceSettlement({
 			db: this.db,
 			derive: (tx, s, o) => this.derive(tx, s, o),
@@ -529,6 +547,16 @@ export class PostgresFoundation {
 	readVendorPayouts(sessionId: string | undefined) {
 		return this.settlement.vendorRead(sessionId)
 	}
+	caseResolution(s: string | undefined, k: string | undefined, id: string, input: unknown) {
+		return this.caseOperations.command(s, k, id, input)
+	}
+	readCaseOperations(s: string | undefined, id: string) {
+		return this.caseOperations.read(s, id)
+	}
+	completeCaseRefunds() {
+		return this.caseOperations.complete()
+	}
+
 	listCases(s: string | undefined) {
 		return this.cases.list(s)
 	}

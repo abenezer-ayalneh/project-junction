@@ -694,6 +694,7 @@ exports[`OpenAPI v1 contract publishes a stable, persistence-free public contrac
               "no_show_reported",
               "no_show_final",
               "contested",
+              "case_decided",
               "cancelled",
             ],
             "type": "string",
@@ -1714,6 +1715,7 @@ exports[`OpenAPI v1 contract publishes a stable, persistence-free public contrac
               "no_show_reported",
               "no_show_final",
               "contested",
+              "case_decided",
               "cancelled",
             ],
             "type": "string",
@@ -3160,6 +3162,10 @@ exports[`OpenAPI v1 contract publishes a stable, persistence-free public contrac
                           "intake",
                           "message",
                           "triage",
+                          "proposal",
+                          "approval",
+                          "denial",
+                          "refund_completed",
                         ],
                         "type": "string",
                       },
@@ -3168,6 +3174,7 @@ exports[`OpenAPI v1 contract publishes a stable, persistence-free public contrac
                           "customer",
                           "vendor",
                           "support",
+                          "finance",
                         ],
                         "type": "string",
                       },
@@ -3215,6 +3222,8 @@ exports[`OpenAPI v1 contract publishes a stable, persistence-free public contrac
                     "in_review",
                     "awaiting_customer",
                     "awaiting_vendor",
+                    "decision_pending",
+                    "refund_pending",
                     "closed",
                   ],
                   "type": "string",
@@ -3299,6 +3308,516 @@ exports[`OpenAPI v1 contract publishes a stable, persistence-free public contrac
         ],
         "type": "object",
       },
+      "CaseOperationResult": {
+        "additionalProperties": false,
+        "properties": {
+          "case": {
+            "additionalProperties": false,
+            "properties": {
+              "events": {
+                "items": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "action": {
+                      "enum": [
+                        "intake",
+                        "message",
+                        "triage",
+                        "proposal",
+                        "approval",
+                        "denial",
+                        "refund_completed",
+                      ],
+                      "type": "string",
+                    },
+                    "actorRole": {
+                      "enum": [
+                        "customer",
+                        "vendor",
+                        "support",
+                        "finance",
+                      ],
+                      "type": "string",
+                    },
+                    "occurredAt": {
+                      "format": "date-time",
+                      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$",
+                      "type": "string",
+                    },
+                    "payload": {},
+                    "version": {
+                      "exclusiveMinimum": true,
+                      "maximum": 9007199254740991,
+                      "minimum": 0,
+                      "type": "integer",
+                    },
+                  },
+                  "required": [
+                    "version",
+                    "action",
+                    "actorRole",
+                    "payload",
+                    "occurredAt",
+                  ],
+                  "type": "object",
+                },
+                "type": "array",
+              },
+              "id": {
+                "format": "uuid",
+                "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+                "type": "string",
+              },
+              "kind": {
+                "enum": [
+                  "support",
+                  "return",
+                  "dispute",
+                ],
+                "type": "string",
+              },
+              "policySnapshot": {},
+              "state": {
+                "enum": [
+                  "open",
+                  "in_review",
+                  "awaiting_customer",
+                  "awaiting_vendor",
+                  "decision_pending",
+                  "refund_pending",
+                  "closed",
+                ],
+                "type": "string",
+              },
+              "target": {
+                "oneOf": [
+                  {
+                    "additionalProperties": false,
+                    "properties": {
+                      "lineId": {
+                        "format": "uuid",
+                        "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+                        "type": "string",
+                      },
+                      "quantity": {
+                        "exclusiveMinimum": true,
+                        "maximum": 9007199254740991,
+                        "minimum": 0,
+                        "type": "integer",
+                      },
+                      "type": {
+                        "enum": [
+                          "goods_line",
+                        ],
+                        "type": "string",
+                      },
+                    },
+                    "required": [
+                      "type",
+                      "lineId",
+                      "quantity",
+                    ],
+                    "type": "object",
+                  },
+                  {
+                    "additionalProperties": false,
+                    "properties": {
+                      "bookingId": {
+                        "format": "uuid",
+                        "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+                        "type": "string",
+                      },
+                      "type": {
+                        "enum": [
+                          "booking",
+                        ],
+                        "type": "string",
+                      },
+                    },
+                    "required": [
+                      "type",
+                      "bookingId",
+                    ],
+                    "type": "object",
+                  },
+                ],
+              },
+              "version": {
+                "exclusiveMinimum": true,
+                "maximum": 9007199254740991,
+                "minimum": 0,
+                "type": "integer",
+              },
+            },
+            "required": [
+              "id",
+              "kind",
+              "target",
+              "state",
+              "version",
+              "policySnapshot",
+              "events",
+            ],
+            "type": "object",
+          },
+          "currency": {
+            "enum": [
+              "ETB",
+            ],
+            "type": "string",
+          },
+          "operations": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "actorId": {
+                  "format": "uuid",
+                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+                  "type": "string",
+                },
+                "caseId": {
+                  "format": "uuid",
+                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+                  "type": "string",
+                },
+                "createdAt": {
+                  "format": "date-time",
+                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$",
+                  "type": "string",
+                },
+                "id": {
+                  "format": "uuid",
+                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+                  "type": "string",
+                },
+                "kind": {
+                  "enum": [
+                    "proposal",
+                    "approval",
+                    "denial",
+                    "refund_completed",
+                  ],
+                  "type": "string",
+                },
+                "payload": {
+                  "additionalProperties": {},
+                  "type": "object",
+                },
+                "sourceId": {
+                  "format": "uuid",
+                  "nullable": true,
+                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+                  "type": "string",
+                },
+              },
+              "required": [
+                "id",
+                "caseId",
+                "kind",
+                "actorId",
+                "sourceId",
+                "payload",
+                "createdAt",
+              ],
+              "type": "object",
+            },
+            "type": "array",
+          },
+          "refund": {
+            "additionalProperties": false,
+            "nullable": true,
+            "properties": {
+              "amountMinorUnits": {
+                "maximum": 9007199254740991,
+                "minimum": 0,
+                "type": "integer",
+              },
+              "id": {
+                "format": "uuid",
+                "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+                "type": "string",
+              },
+              "state": {
+                "enum": [
+                  "pending",
+                  "succeeded",
+                ],
+                "type": "string",
+              },
+            },
+            "required": [
+              "id",
+              "amountMinorUnits",
+              "state",
+            ],
+            "type": "object",
+          },
+          "replayed": {
+            "type": "boolean",
+          },
+        },
+        "required": [
+          "currency",
+          "case",
+          "operations",
+          "refund",
+          "replayed",
+        ],
+        "type": "object",
+      },
+      "CaseOperations": {
+        "additionalProperties": false,
+        "properties": {
+          "case": {
+            "additionalProperties": false,
+            "properties": {
+              "events": {
+                "items": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "action": {
+                      "enum": [
+                        "intake",
+                        "message",
+                        "triage",
+                        "proposal",
+                        "approval",
+                        "denial",
+                        "refund_completed",
+                      ],
+                      "type": "string",
+                    },
+                    "actorRole": {
+                      "enum": [
+                        "customer",
+                        "vendor",
+                        "support",
+                        "finance",
+                      ],
+                      "type": "string",
+                    },
+                    "occurredAt": {
+                      "format": "date-time",
+                      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$",
+                      "type": "string",
+                    },
+                    "payload": {},
+                    "version": {
+                      "exclusiveMinimum": true,
+                      "maximum": 9007199254740991,
+                      "minimum": 0,
+                      "type": "integer",
+                    },
+                  },
+                  "required": [
+                    "version",
+                    "action",
+                    "actorRole",
+                    "payload",
+                    "occurredAt",
+                  ],
+                  "type": "object",
+                },
+                "type": "array",
+              },
+              "id": {
+                "format": "uuid",
+                "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+                "type": "string",
+              },
+              "kind": {
+                "enum": [
+                  "support",
+                  "return",
+                  "dispute",
+                ],
+                "type": "string",
+              },
+              "policySnapshot": {},
+              "state": {
+                "enum": [
+                  "open",
+                  "in_review",
+                  "awaiting_customer",
+                  "awaiting_vendor",
+                  "decision_pending",
+                  "refund_pending",
+                  "closed",
+                ],
+                "type": "string",
+              },
+              "target": {
+                "oneOf": [
+                  {
+                    "additionalProperties": false,
+                    "properties": {
+                      "lineId": {
+                        "format": "uuid",
+                        "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+                        "type": "string",
+                      },
+                      "quantity": {
+                        "exclusiveMinimum": true,
+                        "maximum": 9007199254740991,
+                        "minimum": 0,
+                        "type": "integer",
+                      },
+                      "type": {
+                        "enum": [
+                          "goods_line",
+                        ],
+                        "type": "string",
+                      },
+                    },
+                    "required": [
+                      "type",
+                      "lineId",
+                      "quantity",
+                    ],
+                    "type": "object",
+                  },
+                  {
+                    "additionalProperties": false,
+                    "properties": {
+                      "bookingId": {
+                        "format": "uuid",
+                        "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+                        "type": "string",
+                      },
+                      "type": {
+                        "enum": [
+                          "booking",
+                        ],
+                        "type": "string",
+                      },
+                    },
+                    "required": [
+                      "type",
+                      "bookingId",
+                    ],
+                    "type": "object",
+                  },
+                ],
+              },
+              "version": {
+                "exclusiveMinimum": true,
+                "maximum": 9007199254740991,
+                "minimum": 0,
+                "type": "integer",
+              },
+            },
+            "required": [
+              "id",
+              "kind",
+              "target",
+              "state",
+              "version",
+              "policySnapshot",
+              "events",
+            ],
+            "type": "object",
+          },
+          "currency": {
+            "enum": [
+              "ETB",
+            ],
+            "type": "string",
+          },
+          "operations": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "actorId": {
+                  "format": "uuid",
+                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+                  "type": "string",
+                },
+                "caseId": {
+                  "format": "uuid",
+                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+                  "type": "string",
+                },
+                "createdAt": {
+                  "format": "date-time",
+                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$",
+                  "type": "string",
+                },
+                "id": {
+                  "format": "uuid",
+                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+                  "type": "string",
+                },
+                "kind": {
+                  "enum": [
+                    "proposal",
+                    "approval",
+                    "denial",
+                    "refund_completed",
+                  ],
+                  "type": "string",
+                },
+                "payload": {
+                  "additionalProperties": {},
+                  "type": "object",
+                },
+                "sourceId": {
+                  "format": "uuid",
+                  "nullable": true,
+                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+                  "type": "string",
+                },
+              },
+              "required": [
+                "id",
+                "caseId",
+                "kind",
+                "actorId",
+                "sourceId",
+                "payload",
+                "createdAt",
+              ],
+              "type": "object",
+            },
+            "type": "array",
+          },
+          "refund": {
+            "additionalProperties": false,
+            "nullable": true,
+            "properties": {
+              "amountMinorUnits": {
+                "maximum": 9007199254740991,
+                "minimum": 0,
+                "type": "integer",
+              },
+              "id": {
+                "format": "uuid",
+                "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+                "type": "string",
+              },
+              "state": {
+                "enum": [
+                  "pending",
+                  "succeeded",
+                ],
+                "type": "string",
+              },
+            },
+            "required": [
+              "id",
+              "amountMinorUnits",
+              "state",
+            ],
+            "type": "object",
+          },
+        },
+        "required": [
+          "currency",
+          "case",
+          "operations",
+          "refund",
+        ],
+        "type": "object",
+      },
       "CaseRead": {
         "additionalProperties": false,
         "properties": {
@@ -3311,6 +3830,10 @@ exports[`OpenAPI v1 contract publishes a stable, persistence-free public contrac
                     "intake",
                     "message",
                     "triage",
+                    "proposal",
+                    "approval",
+                    "denial",
+                    "refund_completed",
                   ],
                   "type": "string",
                 },
@@ -3319,6 +3842,7 @@ exports[`OpenAPI v1 contract publishes a stable, persistence-free public contrac
                     "customer",
                     "vendor",
                     "support",
+                    "finance",
                   ],
                   "type": "string",
                 },
@@ -3366,6 +3890,8 @@ exports[`OpenAPI v1 contract publishes a stable, persistence-free public contrac
               "in_review",
               "awaiting_customer",
               "awaiting_vendor",
+              "decision_pending",
+              "refund_pending",
               "closed",
             ],
             "type": "string",
@@ -3441,6 +3967,218 @@ exports[`OpenAPI v1 contract publishes a stable, persistence-free public contrac
         ],
         "type": "object",
       },
+      "CaseResolutionCommand": {
+        "oneOf": [
+          {
+            "additionalProperties": false,
+            "properties": {
+              "action": {
+                "enum": [
+                  "propose",
+                ],
+                "type": "string",
+              },
+              "basis": {
+                "enum": [
+                  "change_of_mind",
+                  "fault",
+                  "wrong_item",
+                  "material_misdescription",
+                  "booking_contest",
+                  "provider_failure",
+                ],
+                "type": "string",
+              },
+              "evidence": {
+                "items": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "category": {
+                      "enum": [
+                        "customer_statement",
+                        "vendor_statement",
+                        "fulfillment",
+                        "policy",
+                        "communication",
+                      ],
+                      "type": "string",
+                    },
+                    "statement": {
+                      "maxLength": 4000,
+                      "minLength": 10,
+                      "type": "string",
+                    },
+                  },
+                  "required": [
+                    "category",
+                    "statement",
+                  ],
+                  "type": "object",
+                },
+                "maxItems": 20,
+                "minItems": 1,
+                "type": "array",
+              },
+              "expectedVersion": {
+                "exclusiveMinimum": true,
+                "maximum": 9007199254740991,
+                "minimum": 0,
+                "type": "integer",
+              },
+              "lateFaultException": {
+                "maxLength": 2000,
+                "minLength": 10,
+                "type": "string",
+              },
+              "outcome": {
+                "oneOf": [
+                  {
+                    "additionalProperties": false,
+                    "properties": {
+                      "kind": {
+                        "enum": [
+                          "full_refund",
+                        ],
+                        "type": "string",
+                      },
+                    },
+                    "required": [
+                      "kind",
+                    ],
+                    "type": "object",
+                  },
+                  {
+                    "additionalProperties": false,
+                    "properties": {
+                      "denominator": {
+                        "exclusiveMinimum": true,
+                        "maximum": 10000,
+                        "minimum": 0,
+                        "type": "integer",
+                      },
+                      "kind": {
+                        "enum": [
+                          "partial_refund",
+                        ],
+                        "type": "string",
+                      },
+                      "numerator": {
+                        "exclusiveMinimum": true,
+                        "maximum": 10000,
+                        "minimum": 0,
+                        "type": "integer",
+                      },
+                    },
+                    "required": [
+                      "kind",
+                      "numerator",
+                      "denominator",
+                    ],
+                    "type": "object",
+                  },
+                  {
+                    "additionalProperties": false,
+                    "properties": {
+                      "kind": {
+                        "enum": [
+                          "no_refund",
+                        ],
+                        "type": "string",
+                      },
+                    },
+                    "required": [
+                      "kind",
+                    ],
+                    "type": "object",
+                  },
+                ],
+              },
+              "reason": {
+                "maxLength": 2000,
+                "minLength": 10,
+                "type": "string",
+              },
+            },
+            "required": [
+              "action",
+              "expectedVersion",
+              "outcome",
+              "basis",
+              "reason",
+              "evidence",
+            ],
+            "type": "object",
+          },
+          {
+            "additionalProperties": false,
+            "properties": {
+              "action": {
+                "enum": [
+                  "approve",
+                ],
+                "type": "string",
+              },
+              "expectedVersion": {
+                "exclusiveMinimum": true,
+                "maximum": 9007199254740991,
+                "minimum": 0,
+                "type": "integer",
+              },
+              "proposalId": {
+                "format": "uuid",
+                "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+                "type": "string",
+              },
+              "reason": {
+                "maxLength": 2000,
+                "minLength": 10,
+                "type": "string",
+              },
+            },
+            "required": [
+              "action",
+              "expectedVersion",
+              "proposalId",
+              "reason",
+            ],
+            "type": "object",
+          },
+          {
+            "additionalProperties": false,
+            "properties": {
+              "action": {
+                "enum": [
+                  "deny",
+                ],
+                "type": "string",
+              },
+              "expectedVersion": {
+                "exclusiveMinimum": true,
+                "maximum": 9007199254740991,
+                "minimum": 0,
+                "type": "integer",
+              },
+              "proposalId": {
+                "format": "uuid",
+                "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+                "type": "string",
+              },
+              "reason": {
+                "maxLength": 2000,
+                "minLength": 10,
+                "type": "string",
+              },
+            },
+            "required": [
+              "action",
+              "expectedVersion",
+              "proposalId",
+              "reason",
+            ],
+            "type": "object",
+          },
+        ],
+      },
       "CaseResult": {
         "additionalProperties": false,
         "properties": {
@@ -3453,6 +4191,10 @@ exports[`OpenAPI v1 contract publishes a stable, persistence-free public contrac
                     "intake",
                     "message",
                     "triage",
+                    "proposal",
+                    "approval",
+                    "denial",
+                    "refund_completed",
                   ],
                   "type": "string",
                 },
@@ -3461,6 +4203,7 @@ exports[`OpenAPI v1 contract publishes a stable, persistence-free public contrac
                     "customer",
                     "vendor",
                     "support",
+                    "finance",
                   ],
                   "type": "string",
                 },
@@ -3511,6 +4254,8 @@ exports[`OpenAPI v1 contract publishes a stable, persistence-free public contrac
               "in_review",
               "awaiting_customer",
               "awaiting_vendor",
+              "decision_pending",
+              "refund_pending",
               "closed",
             ],
             "type": "string",
@@ -31561,6 +32306,7 @@ exports[`OpenAPI v1 contract publishes a stable, persistence-free public contrac
                             "enum": [
                               "goods_return",
                               "booking_contest",
+                              "dispute",
                             ],
                             "type": "string",
                           },
@@ -32098,6 +32844,96 @@ exports[`OpenAPI v1 contract publishes a stable, persistence-free public contrac
           },
         ],
         "summary": "Append case communication or an authorized triage event.",
+        "tags": [
+          "foundation",
+        ],
+      },
+    },
+    "/v1/cases/{caseId}/operations": {
+      "get": {
+        "operationId": "AppController_readCaseOperations",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "caseId",
+            "required": true,
+            "schema": {
+              "type": "string",
+            },
+          },
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CaseOperations",
+                },
+              },
+            },
+            "description": "",
+          },
+        },
+        "security": [
+          {
+            "junction-auth-cookie": [],
+          },
+        ],
+        "summary": "Read owned case decisions and current refund recovery.",
+        "tags": [
+          "foundation",
+        ],
+      },
+    },
+    "/v1/cases/{caseId}/resolution": {
+      "post": {
+        "operationId": "AppController_caseResolution",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "caseId",
+            "required": true,
+            "schema": {
+              "type": "string",
+            },
+          },
+          {
+            "in": "header",
+            "name": "idempotency-key",
+            "required": true,
+            "schema": {
+              "type": "string",
+            },
+          },
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CaseResolutionCommand",
+              },
+            },
+          },
+          "required": true,
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CaseOperationResult",
+                },
+              },
+            },
+            "description": "",
+          },
+        },
+        "security": [
+          {
+            "junction-auth-cookie": [],
+          },
+        ],
+        "summary": "Propose or check a scoped financial outcome with fresh MFA and distinct approval.",
         "tags": [
           "foundation",
         ],

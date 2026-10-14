@@ -957,6 +957,30 @@ export class AppController {
 		return this.foundation.releaseMixedHold(sessionId, key, id)
 	}
 
+	@Get('cases/:caseId/operations')
+	@Header('Cache-Control', 'no-store')
+	@ApiSecurity('junction-auth-cookie')
+	@ApiOperation({ summary: 'Read owned case decisions and current refund recovery.' })
+	@ApiOkResponse({ schema: OpenApiSchemaRefs.caseOperations })
+	readCaseOperations(@AuthenticatedSession() s: string | undefined, @Param('caseId') id: string) {
+		return this.foundation.readCaseOperations(s, id)
+	}
+	@Post('cases/:caseId/resolution')
+	@Header('Cache-Control', 'no-store')
+	@ApiSecurity('junction-auth-cookie')
+	@ApiOperation({ summary: 'Propose or check a scoped financial outcome with fresh MFA and distinct approval.' })
+	@ApiHeader({ name: 'idempotency-key', required: true })
+	@ApiBody({ schema: OpenApiSchemaRefs.caseResolution })
+	@ApiCreatedResponse({ schema: OpenApiSchemaRefs.caseOperationResult })
+	caseResolution(
+		@AuthenticatedSession() s: string | undefined,
+		@Headers('idempotency-key') k: string | undefined,
+		@Param('caseId') id: string,
+		@Body() body: unknown,
+	) {
+		return this.foundation.caseResolution(s, k, id, body)
+	}
+
 	@Get('cases')
 	@Header('Cache-Control', 'no-store')
 	@ApiSecurity('junction-auth-cookie')

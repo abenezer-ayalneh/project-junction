@@ -4,6 +4,8 @@ import { EconomicAllocationSchema, type LedgerCommand } from 'contracts'
 
 import { type Prisma } from '../../generated/prisma/index.js'
 import { goodsAudit, GoodsCheckoutConflictError, type GoodsDependencies, goodsEmit } from './goods-support.js'
+import { GoodsUnitAccounting } from './goods-unit-accounting.js'
+import { type GoodsRange, scaleGoodsRanges } from './goods-unit-funding.js'
 import { ImmutableLedger } from './ledger.js'
 import { LocalMixedPaymentAdapter } from './local-mixed-payment.js'
 import { type FundingVector, originalFunding, proportionFunding } from './mixed-funding.js'
@@ -14,21 +16,43 @@ export class MixedComponentRefunds {
 		private readonly deps: GoodsDependencies,
 		private readonly adapter: LocalMixedPaymentAdapter,
 	) {}
-	async goodsValue(tx: Tx, lineId: string, offset: number, quantity: number) {
-		const row = await tx.mixedCommerceAllocation.findUnique({ where: { goodsOrderLineId: lineId } })
-		if (!row) return null
-		const vector = originalFunding(EconomicAllocationSchema.parse(row.snapshot), offset, quantity)
-		return { allocationId: row.id, offset, quantity, numerator: 1, denominator: 1, ...vector }
+	async goodsValue(
+		tx: Tx,
+		lineId: string,
+		quantity: number,
+		options: { exceptCaseId?: string; exceptReturnId?: string; preferred?: GoodsRange[]; numerator?: number; denominator?: number } = {},
+	) {
+		const source = await new GoodsUnitAccounting().select(tx, lineId, quantity, options)
+		if (!source.allocation) return null
+		const allocationId = source.allocation.id
+		const parts = scaleGoodsRanges(source.selected, options.numerator ?? 1, options.denominator ?? 1).map((part) => ({
+			allocationId,
+			offset: part.offset,
+			quantity: part.quantity,
+			numerator: part.numerator,
+			denominator: part.denominator,
+			unitFunding: part.unitFunding,
+			customer: part.customer,
+			subsidy: part.subsidy,
+			commission: part.commission,
+			vendor: part.vendor,
+		}))
+		return {
+			allocationId: source.allocation.id,
+			parts,
+			customer: parts.reduce((s, p) => s + p.customer, 0),
+			subsidy: parts.reduce((s, p) => s + p.subsidy, 0),
+			commission: parts.reduce((s, p) => s + p.commission, 0),
+			vendor: parts.reduce((s, p) => s + p.vendor, 0),
+		}
 	}
+
 	async deliveryValue(tx: Tx, orderId: string) {
-		const line = await tx.goodsOrderLine.findFirst({ where: { orderId }, include: { mixedFunding: true } })
-		if (!line?.mixedFunding) return null
-		const row = await tx.mixedCommerceAllocation.findUnique({
-			where: { purchaseId_key: { purchaseId: line.mixedFunding.purchaseId, key: `delivery:${line.mixedFunding.componentId}` } },
-		})
-		if (!row) return null
-		return { allocationId: row.id, offset: 0, quantity: 1, numerator: 1, denominator: 1, ...(row.snapshot as unknown as FundingVector) }
+		const value = await new GoodsUnitAccounting().remainingDelivery(tx, orderId)
+		if (!value.allocationId) return null
+		return { ...value, allocationId: value.allocationId, offset: 0, quantity: 1, numerator: 1, denominator: 1 }
 	}
+
 	async bookingValue(tx: Tx, bookingId: string, numerator: number, denominator: number) {
 		const row = await tx.mixedCommerceAllocation.findUnique({ where: { bookingId } })
 		if (!row) return null
@@ -124,6 +148,7 @@ export class MixedComponentRefunds {
 		value: {
 			allocationId: string
 			additionalCaptureId?: string | null
+			unitFunding?: FundingVector
 			quantity: number
 			offset: number
 			numerator: number
@@ -135,6 +160,7 @@ export class MixedComponentRefunds {
 			data: {
 				allocationId: value.allocationId,
 				additionalCaptureId: value.additionalCaptureId ?? null,
+				...(value.unitFunding ? { unitFunding: JSON.parse(JSON.stringify(value.unitFunding)) as Prisma.InputJsonValue } : {}),
 				...operation,
 				quantity: value.quantity,
 				offset: value.offset,

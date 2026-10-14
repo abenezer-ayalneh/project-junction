@@ -41,14 +41,14 @@ export const CaseReadSchema = z.object({
 	id,
 	kind: z.enum(['support', 'return', 'dispute']),
 	target: CaseTargetSchema,
-	state: z.enum(['open', 'in_review', 'awaiting_customer', 'awaiting_vendor', 'closed']),
+	state: z.enum(['open', 'in_review', 'awaiting_customer', 'awaiting_vendor', 'decision_pending', 'refund_pending', 'closed']),
 	version: z.number().int().positive(),
 	policySnapshot: z.unknown(),
 	events: z.array(
 		z.object({
 			version: z.number().int().positive(),
-			action: z.enum(['intake', 'message', 'triage']),
-			actorRole: z.enum(['customer', 'vendor', 'support']),
+			action: z.enum(['intake', 'message', 'triage', 'proposal', 'approval', 'denial', 'refund_completed']),
+			actorRole: z.enum(['customer', 'vendor', 'support', 'finance']),
 			payload: z.unknown(),
 			occurredAt: z.string().datetime(),
 		}),

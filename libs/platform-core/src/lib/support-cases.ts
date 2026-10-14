@@ -19,8 +19,12 @@ import { goodsAudit, GoodsCheckoutConflictError, type GoodsDependencies, goodsEm
 type Tx = Prisma.TransactionClient
 /** Case communication cannot invoke financial or enforcement commands. */
 export class ScopedSupportCases {
-	constructor(private readonly deps: GoodsDependencies) {}
+	constructor(
+		private readonly deps: GoodsDependencies,
+		private readonly onIntake?: (tx: Tx, row: SupportCase) => Promise<void>,
+	) {}
 	private async lock(tx: Tx) {
+		await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtextextended('junction:goods-checkout',0))`
 		await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtextextended('junction:support-cases',0))`
 	}
 	private async target(tx: Tx, target: CaseTarget) {
@@ -88,8 +92,8 @@ export class ScopedSupportCases {
 		tx: Tx,
 		c: AccessContext,
 		row: SupportCase,
-		role: 'customer' | 'vendor' | 'support',
-		action: 'intake' | 'message' | 'triage',
+		role: 'customer' | 'vendor' | 'support' | 'finance',
+		action: 'intake' | 'message' | 'triage' | 'proposal' | 'approval' | 'denial' | 'refund_completed',
 		payload: unknown,
 		key: string,
 	) {
@@ -109,6 +113,23 @@ export class ScopedSupportCases {
 			await goodsEmit(tx, () => this.deps.now(), workspaceId, 'SupportCaseRecorded', row.id, row.version, key, { caseId: row.id, action })
 		}
 	}
+	async economicEvent(
+		tx: Tx,
+		c: AccessContext,
+		row: SupportCase,
+		action: 'proposal' | 'approval' | 'denial' | 'refund_completed',
+		operationId: string,
+		key: string,
+	) {
+		return this.event(tx, c, row, 'finance', action, { operationId }, key)
+	}
+	async readInTransaction(tx: Tx, id: string) {
+		return this.view(tx, id)
+	}
+	async authorizeParticipant(tx: Tx, c: AccessContext, row: SupportCase) {
+		return this.role(tx, c, row)
+	}
+
 	async intake(sessionId: string | undefined, keyInput: string | undefined, input: unknown) {
 		const command = CaseIntakeSchema.parse(input),
 			key = IdempotencyKeySchema.parse(keyInput)
@@ -146,6 +167,7 @@ export class ScopedSupportCases {
 						createdAt: this.deps.now(),
 					},
 				})
+				await this.onIntake?.(tx, row)
 				await this.event(tx, c, row, role, 'intake', command, key)
 				return { id: row.id }
 			})
@@ -196,6 +218,8 @@ export class ScopedSupportCases {
 			if (!row) throw new AccessDeniedError()
 			const role = await this.role(tx, c, row)
 			if (command.action === 'triage' && role !== 'support') throw new AccessDeniedError()
+			if (command.action === 'triage' && (await tx.caseOperation.findFirst({ where: { caseId: id, kind: 'approval' } })))
+				throw new AccessDeniedError('Support triage cannot change an approved financial outcome.')
 			if (role === 'support') assertRecentMfa(c, this.deps.now())
 			const result = await this.deps.replay(tx, c, key, 'POST /v1/cases/:caseId/events', { id, command }, async () => {
 				if (row.version !== command.expectedVersion || row.state === 'closed')

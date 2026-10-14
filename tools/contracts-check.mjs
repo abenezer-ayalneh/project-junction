@@ -8,6 +8,7 @@ const contractFiles = [
 	'libs/contracts/src/lib/scheduling.ts',
 	'libs/contracts/src/lib/booking-holds.ts',
 	'libs/contracts/src/lib/support-cases.ts',
+	'libs/contracts/src/lib/case-operations.ts',
 ]
 
 const source = await Promise.all(contractFiles.map((file) => readFile(file, 'utf8')))

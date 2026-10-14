@@ -9,7 +9,7 @@ export const EarningAmountsSchema = z
 		refundPending: amount,
 		refunded: amount,
 		eligibleAt: z.string().datetime().nullable(),
-		freezes: z.array(z.strictObject({ kind: z.enum(['goods_return', 'booking_contest']), sourceId: z.string().uuid(), minorUnits: amount })),
+		freezes: z.array(z.strictObject({ kind: z.enum(['goods_return', 'booking_contest', 'dispute']), sourceId: z.string().uuid(), minorUnits: amount })),
 	})
 	.superRefine((value, ctx) => {
 		if (

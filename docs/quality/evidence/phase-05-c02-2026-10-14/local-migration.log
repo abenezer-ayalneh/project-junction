@@ -1,0 +1,22 @@
+
+> project-junction@0.0.0 db:migrate:local /Users/abeni/Documents/projects/misc/project-junction
+> node --env-file=.env node_modules/prisma/build/index.js migrate deploy
+
+Loaded Prisma config from prisma.config.ts.
+
+Prisma schema loaded from prisma/schema.prisma.
+Datasource "db": PostgreSQL database "junction", schema "public" at "127.0.0.1:55432"
+
+52 migrations found in prisma/migrations
+
+Applying migration `20261013200000_case_resolution_operations`
+
+The following migration(s) have been applied:
+
+migrations/
+  └─ 20261013200000_case_resolution_operations/
+    └─ migration.sql
+
+All migrations have been successfully applied.
+{"migrations":"52","cases":"0","operations":"0","case_refunds":"0","active_support_grants":"0","active_finance_grants":"0"}
+Applied local C02 migration matches final source checksum: 4ad91095cffdb617be329a39e795d2a1f6a14385e509a292e3f16dbcb7242a1a
