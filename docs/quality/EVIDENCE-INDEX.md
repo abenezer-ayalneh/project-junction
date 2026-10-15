@@ -5,7 +5,7 @@
 
 This future index records proof rather than treating specifications as proof.
 
-The [Phase 00–05 remaining formal exit tracker](./PHASE-00-05-REMAINING-FORMAL-EXIT-EVIDENCE.md) inventories open evidence, decisions and independent/target checks with a status column and one-task validation workflow. It is a plan, not executed acceptance evidence. First task: `FE-001`; all formal gate decisions remain open.
+The [Phase 00–05 remaining formal exit tracker](./PHASE-00-05-REMAINING-FORMAL-EXIT-EVIDENCE.md) inventories open evidence, decisions and independent/target checks with a status column and one-task validation workflow. FE-001 now has a [versioned local coverage baseline v1](./evidence/formal-exit/fe-001-2026-10-15/README.md), `EVD-REQ-FE001-20261015`: 58 requirements, 34 associated scenarios and source hashes, awaiting owner review. Other tasks remain unvalidated; all formal gate decisions remain open.
 
 | Evidence class                | ID format      | Required metadata                                                              |
 | ----------------------------- | -------------- | ------------------------------------------------------------------------------ |

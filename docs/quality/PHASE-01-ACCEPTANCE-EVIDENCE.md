@@ -190,3 +190,7 @@ The review found and repaired four defects: uncontrolled filter and sort control
 The screenshot and viewport evidence is stored under [`docs/quality/evidence/phase-01-edge-2026-10-12`](./evidence/phase-01-edge-2026-10-12/). The JSON matrix records viewport and document widths; screenshots include Light/Dark home, search, Listing gallery, and Storefront views, native 200%/400% zoom, keyboard gallery focus, outage recovery, saved state, and publication revocation.
 
 Local MinIO and recovery checks also passed. Focused integration covered signed upload byte enforcement, sealed/private access, real ClamAV and FFmpeg processing, moderation/publication/revocation, deletion propagation, encrypted backup generations, registered archive expiry, and actual PostgreSQL dump/restore reconciliation. Target TLS/CORS, separate target application credentials, provider IAM, offsite activation, matching database/media recovery points, pgBackRest dependency rotation, and total-host RPO/RTO cannot be established from the local-only environment and remain open.
+
+## Formal exit coverage reconciliation — 2026-10-15
+
+[FE-001 coverage baseline v1](./evidence/formal-exit/fe-001-2026-10-15/README.md) maps this phase's requirements and dated evidence to current scenario/control associations and remaining formal tasks. Later local finance/aftercare dependencies are reconciled there; earlier records above retain their historical scope. Owner review is pending. This documentation audit adds no runtime acceptance and closes no formal gate.

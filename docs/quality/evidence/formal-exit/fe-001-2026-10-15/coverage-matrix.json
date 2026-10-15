@@ -1,0 +1,1271 @@
+{
+	"evidence_id": "EVD-REQ-FE001-20261015",
+	"version": 1,
+	"date": "2026-10-15",
+	"source_commit": "055cdfd780bba58ef21f4966740129051345f384",
+	"environment": "Local static evidence review on user machine; no runtime/provider/remote acceptance executed",
+	"operator": "Codex",
+	"owner_review": "Pending; no signature or approval inferred",
+	"control_mapping_note": "Associations are review-time semantic mappings to normative IDs/families, not proof that each control passed. API ranges are catalog capability families, not endpoint IDs. Identity/docs/quality have no dedicated state/event or policy in some cases; only relevant controls are listed.",
+	"requirements": [
+		{
+			"id": "REQ-P00-IAM-001",
+			"source": "docs/requirements/PHASE-00-PLATFORM-FOUNDATION.md",
+			"wording": "derive `AccessContext` from revocable session, membership, active role, optional Location, and workspace\u2014not client claims.",
+			"scenarios": ["TST-P00-001"],
+			"profile": "auth",
+			"evidence": [
+				"docs/quality/PHASE-00-LOCAL-ACCEPTANCE-EVIDENCE.md",
+				"docs/quality/evidence/phase-05-c11-2026-10-14/acceptance-audit.md",
+				"docs/quality/evidence/phase-05-c11-2026-10-14/verification.json"
+			],
+			"controls": ["POL-ACCESS-001", "INV-ACCESS-001", "API-001..009", "EVT-001"],
+			"remaining_tasks": ["FE-012", "FE-029"],
+			"remaining_scope": "Current strict target roles, resource IDs, signed media/jobs and realtime scope matrix remains open.",
+			"formal_status": "Open; owner/phase acceptance not recorded"
+		},
+		{
+			"id": "REQ-P00-IAM-002",
+			"source": "docs/requirements/PHASE-00-PLATFORM-FOUNDATION.md",
+			"wording": "support verified adult accounts, public browsing, MFA/recent-auth for specified privileged roles/actions, and optional Staff/User linkage.",
+			"scenarios": ["TST-P00-001"],
+			"profile": "auth",
+			"evidence": [
+				"docs/quality/PHASE-00-LOCAL-ACCEPTANCE-EVIDENCE.md",
+				"docs/quality/evidence/phase-03-c11-2026-10-12/acceptance-audit.md",
+				"docs/quality/evidence/phase-03-c11-2026-10-12/verification.json",
+				"docs/quality/evidence/phase-05-c11-2026-10-14/acceptance-audit.md",
+				"docs/quality/evidence/phase-05-c11-2026-10-14/verification.json"
+			],
+			"controls": ["POL-ACCESS-001", "INV-ACCESS-001", "API-001..009", "EVT-001"],
+			"remaining_tasks": ["FE-010", "FE-011", "FE-012"],
+			"remaining_scope": "Local DEC-190 deferral persists; strict regression/Staff linkage does not accept Didit or complete target MFA.",
+			"formal_status": "Open; owner/phase acceptance not recorded"
+		},
+		{
+			"id": "REQ-P00-API-001",
+			"source": "docs/requirements/PHASE-00-PLATFORM-FOUNDATION.md",
+			"wording": "define versioned REST/OpenAPI/Zod public contracts and canonical errors/idempotency conventions.",
+			"scenarios": ["TST-P00-001", "TST-P00-003"],
+			"profile": "contract",
+			"evidence": [
+				"docs/quality/PHASE-00-LOCAL-ACCEPTANCE-EVIDENCE.md",
+				"docs/quality/evidence/phase-05-c11-2026-10-14/acceptance-audit.md",
+				"docs/quality/evidence/phase-05-c11-2026-10-14/verification.json"
+			],
+			"controls": ["INV-ACCESS-001", "INV-CHK-001", "API-001..009", "EVT-030"],
+			"remaining_tasks": ["FE-014", "FE-029"],
+			"remaining_scope": "Catalog associates scope plus compatibility; neither proves complete independent API security.",
+			"formal_status": "Open; owner/phase acceptance not recorded"
+		},
+		{
+			"id": "REQ-P00-DATA-001",
+			"source": "docs/requirements/PHASE-00-PLATFORM-FOUNDATION.md",
+			"wording": "establish context ownership, transactional PostgreSQL truth, audited SQL lane for locks, and migration compatibility strategy.",
+			"scenarios": ["TST-P00-003"],
+			"profile": "contract",
+			"evidence": [
+				"docs/quality/PHASE-00-LOCAL-ACCEPTANCE-EVIDENCE.md",
+				"docs/quality/evidence/phase-05-c11-2026-10-14/acceptance-audit.md",
+				"docs/quality/evidence/phase-05-c11-2026-10-14/verification.json"
+			],
+			"controls": ["INV-PAY-001", "INV-INV-001", "STATE-INV-001", "EVT-020"],
+			"remaining_tasks": ["FE-014", "FE-032"],
+			"remaining_scope": "59-migration final local evidence supersedes earlier counts; no off-host or complete mixed-version target acceptance.",
+			"formal_status": "Open; owner/phase acceptance not recorded"
+		},
+		{
+			"id": "REQ-P00-EVT-001",
+			"source": "docs/requirements/PHASE-00-PLATFORM-FOUNDATION.md",
+			"wording": "define transactional outbox, provider webhook inbox, worker retry/dead-letter/reconciliation behavior.",
+			"scenarios": ["TST-P00-004"],
+			"profile": "events",
+			"evidence": [
+				"docs/quality/PHASE-00-LOCAL-ACCEPTANCE-EVIDENCE.md",
+				"docs/quality/evidence/phase-04-c10-2026-10-13/acceptance-audit.md",
+				"docs/quality/evidence/phase-04-c10-2026-10-13/verification.json",
+				"docs/quality/evidence/phase-05-c11-2026-10-14/acceptance-audit.md",
+				"docs/quality/evidence/phase-05-c11-2026-10-14/verification.json"
+			],
+			"controls": ["INV-CHK-001", "STATE-PAY-001", "EVT-010", "EVT-030", "EVT-070"],
+			"remaining_tasks": ["FE-011", "FE-014", "FE-030"],
+			"remaining_scope": "Current end-to-end catalog trace and outage drill still required; historical synthetic receiver is not current proof.",
+			"formal_status": "Open; owner/phase acceptance not recorded"
+		},
+		{
+			"id": "REQ-P00-DEMO-001",
+			"source": "docs/requirements/PHASE-00-PLATFORM-FOUNDATION.md",
+			"wording": "retire the legacy synthetic HTTP boundary. Test fixtures may exercise isolated repository behavior, but no runtime may register synthetic account creation, no-signup persona switching, fake callbacks, or promotion of demo records.",
+			"scenarios": ["TST-P00-002"],
+			"profile": "retired",
+			"evidence": [
+				"docs/quality/PHASE-00-LOCAL-ACCEPTANCE-EVIDENCE.md",
+				"docs/quality/evidence/phase-05-c11-2026-10-14/acceptance-audit.md",
+				"docs/quality/evidence/phase-05-c11-2026-10-14/verification.json"
+			],
+			"controls": ["INV-DEMO-001", "STATE-DEMO-001", "API-070..079", "EVT-080"],
+			"remaining_tasks": ["FE-014", "FE-033"],
+			"remaining_scope": "Removal is current scope; creation/persona switch/purge belongs to Phase 06 and is not restored by fixtures.",
+			"formal_status": "Open; owner/phase acceptance not recorded"
+		},
+		{
+			"id": "REQ-P00-NFR-001",
+			"source": "docs/requirements/CROSS-PHASE-NONFUNCTIONAL-REQUIREMENTS.md",
+			"wording": "Each target statement labels planned/derived/validated status accurately; no doc claims implemented behavior.",
+			"scenarios": ["TST-P00-005"],
+			"profile": "audit",
+			"evidence": [
+				"docs/quality/PHASE-00-LOCAL-ACCEPTANCE-EVIDENCE.md",
+				"docs/quality/evidence/phase-05-c11-2026-10-14/acceptance-audit.md",
+				"docs/quality/evidence/phase-05-c11-2026-10-14/verification.json"
+			],
+			"controls": ["INV-ACCESS-001"],
+			"remaining_tasks": ["FE-001", "FE-034"],
+			"remaining_scope": "This coverage baseline awaits owner review; final signed coverage and current-status reconciliation remain FE-034.",
+			"formal_status": "Open; owner/phase acceptance not recorded"
+		},
+		{
+			"id": "REQ-P00-NFR-002",
+			"source": "docs/requirements/CROSS-PHASE-NONFUNCTIONAL-REQUIREMENTS.md",
+			"wording": "All authoritative commands derive access server-side and enforce Customer/Vendor/Location/workspace isolation.",
+			"scenarios": ["TST-P00-001"],
+			"profile": "auth",
+			"evidence": [
+				"docs/quality/PHASE-00-LOCAL-ACCEPTANCE-EVIDENCE.md",
+				"docs/quality/PHASE-02-LOCAL-ACCEPTANCE-EVIDENCE.md",
+				"docs/quality/evidence/phase-02-c12-2026-10-12/verification.json",
+				"docs/quality/evidence/phase-03-c11-2026-10-12/acceptance-audit.md",
+				"docs/quality/evidence/phase-03-c11-2026-10-12/verification.json",
+				"docs/quality/evidence/phase-05-c11-2026-10-14/acceptance-audit.md",
+				"docs/quality/evidence/phase-05-c11-2026-10-14/verification.json"
+			],
+			"controls": ["POL-ACCESS-001", "INV-ACCESS-001", "API-001..009", "EVT-001"],
+			"remaining_tasks": ["FE-012", "FE-029"],
+			"remaining_scope": "Local source authorization tests do not establish complete independent current-target isolation.",
+			"formal_status": "Open; owner/phase acceptance not recorded"
+		},
+		{
+			"id": "REQ-P00-NFR-003",
+			"source": "docs/requirements/CROSS-PHASE-NONFUNCTIONAL-REQUIREMENTS.md",
+			"wording": "Retryable state/money/provider work uses idempotency, durable event/inbox records, timeout/retry/compensation/reconciliation paths.",
+			"scenarios": ["TST-P00-004"],
+			"profile": "events",
+			"evidence": [
+				"docs/quality/PHASE-00-LOCAL-ACCEPTANCE-EVIDENCE.md",
+				"docs/quality/evidence/phase-04-c10-2026-10-13/acceptance-audit.md",
+				"docs/quality/evidence/phase-04-c10-2026-10-13/verification.json",
+				"docs/quality/evidence/phase-05-c11-2026-10-14/acceptance-audit.md",
+				"docs/quality/evidence/phase-05-c11-2026-10-14/verification.json"
+			],
+			"controls": ["INV-CHK-001", "INV-PAY-001", "STATE-CHK-001", "STATE-PAY-001", "EVT-030", "EVT-070"],
+			"remaining_tasks": ["FE-014", "FE-018", "FE-019", "FE-020", "FE-021", "FE-030"],
+			"remaining_scope": "Durable local results are controlled; provider outages/actual target receipts remain open.",
+			"formal_status": "Open; owner/phase acceptance not recorded"
+		},
+		{
+			"id": "REQ-P00-NFR-004",
+			"source": "docs/requirements/CROSS-PHASE-NONFUNCTIONAL-REQUIREMENTS.md",
+			"wording": "Every financial event balances in immutable double-entry postings; stock/audit/evidence records are append-only or versioned.",
+			"scenarios": ["TST-P04-002"],
+			"profile": "finance",
+			"evidence": [
+				"docs/quality/PHASE-02-LOCAL-ACCEPTANCE-EVIDENCE.md",
+				"docs/quality/evidence/phase-02-c12-2026-10-12/verification.json",
+				"docs/quality/evidence/phase-04-c10-2026-10-13/acceptance-audit.md",
+				"docs/quality/evidence/phase-04-c10-2026-10-13/verification.json",
+				"docs/quality/evidence/phase-05-c11-2026-10-14/acceptance-audit.md",
+				"docs/quality/evidence/phase-05-c11-2026-10-14/verification.json"
+			],
+			"controls": ["INV-INV-001", "INV-PAY-001", "POL-FIN-004", "STATE-EARN-001", "EVT-020", "EVT-070"],
+			"remaining_tasks": ["FE-021", "FE-024", "FE-029"],
+			"remaining_scope": "Local mixed economic postings exist; legacy standalone commerce has no retrospective posting or payout eligibility.",
+			"formal_status": "Open; owner/phase acceptance not recorded"
+		},
+		{
+			"id": "REQ-P00-NFR-005",
+			"source": "docs/requirements/CROSS-PHASE-NONFUNCTIONAL-REQUIREMENTS.md",
+			"wording": "Target public flows meet WCAG 2.2 AA, English completeness, pseudo-localization, and accessible captions/no-speech media.",
+			"scenarios": ["TST-P06-004"],
+			"profile": "quality",
+			"evidence": [
+				"docs/quality/PHASE-01-ACCEPTANCE-EVIDENCE.md",
+				"docs/quality/evidence/phase-05-c11-2026-10-14/acceptance-audit.md",
+				"docs/quality/evidence/phase-05-c11-2026-10-14/verification.json"
+			],
+			"controls": ["INV-ACCESS-001"],
+			"remaining_tasks": ["FE-028"],
+			"remaining_scope": "Keyboard/theme/zoom/media self-review is partial; distinct reviewer/native screen-reader/pseudo-localization acceptance missing.",
+			"formal_status": "Open; owner/phase acceptance not recorded"
+		},
+		{
+			"id": "REQ-P00-NFR-006",
+			"source": "docs/requirements/CROSS-PHASE-NONFUNCTIONAL-REQUIREMENTS.md",
+			"wording": "Low-connectivity mode preserves only safe caches/drafts/retries; availability/payment/mutations require live authority.",
+			"scenarios": ["TST-P06-004"],
+			"profile": "quality",
+			"evidence": [
+				"docs/quality/PHASE-02-LOCAL-ACCEPTANCE-EVIDENCE.md",
+				"docs/quality/evidence/phase-02-c12-2026-10-12/verification.json",
+				"docs/quality/evidence/phase-03-c11-2026-10-12/acceptance-audit.md",
+				"docs/quality/evidence/phase-03-c11-2026-10-12/verification.json",
+				"docs/quality/evidence/phase-04-c10-2026-10-13/acceptance-audit.md",
+				"docs/quality/evidence/phase-04-c10-2026-10-13/verification.json",
+				"docs/quality/evidence/phase-05-c10-2026-10-14/verification.json"
+			],
+			"controls": ["INV-ACCESS-001", "INV-CHK-001", "STATE-CHK-001", "STATE-PAY-001", "EVT-030"],
+			"remaining_tasks": ["FE-028", "FE-030"],
+			"remaining_scope": "Feature-specific browser recovery exists; complete safe-cache/offline review across existing surfaces remains open.",
+			"formal_status": "Open; owner/phase acceptance not recorded"
+		},
+		{
+			"id": "REQ-P00-NFR-007",
+			"source": "docs/requirements/CROSS-PHASE-NONFUNCTIONAL-REQUIREMENTS.md",
+			"wording": "Target security maps applicable controls to ASVS 5.0 Level 2 and Junction controls; secrets/PII are minimized/redacted.",
+			"scenarios": ["TST-P06-005"],
+			"profile": "quality",
+			"evidence": [
+				"docs/quality/PHASE-00-LOCAL-ACCEPTANCE-EVIDENCE.md",
+				"docs/quality/evidence/phase-05-c11-2026-10-14/acceptance-audit.md",
+				"docs/quality/evidence/phase-05-c11-2026-10-14/verification.json"
+			],
+			"controls": ["POL-ACCESS-001", "INV-ACCESS-001"],
+			"remaining_tasks": ["FE-029"],
+			"remaining_scope": "Applicable ASVS/Junction controls and distinct security reviewer acceptance remain missing.",
+			"formal_status": "Open; owner/phase acceptance not recorded"
+		},
+		{
+			"id": "REQ-P00-NFR-008",
+			"source": "docs/requirements/CROSS-PHASE-NONFUNCTIONAL-REQUIREMENTS.md",
+			"wording": "Target portfolio capacity is 100 active users, 10 completed checkouts/minute, 10,000 Products, 2,000 Services, 100 Vendors; target SLO is 99.5% internal monthly availability.",
+			"scenarios": ["TST-P06-003"],
+			"profile": "quality",
+			"evidence": [
+				"docs/quality/PHASE-00-LOCAL-ACCEPTANCE-EVIDENCE.md",
+				"docs/quality/evidence/phase-05-c11-2026-10-14/acceptance-audit.md",
+				"docs/quality/evidence/phase-05-c11-2026-10-14/verification.json"
+			],
+			"controls": ["INV-CHK-001"],
+			"remaining_tasks": ["FE-030", "FE-031"],
+			"remaining_scope": "Local lock/slot timings do not prove declared dataset/load, thresholds or monthly SLO measurement.",
+			"formal_status": "Open; owner/phase acceptance not recorded"
+		},
+		{
+			"id": "REQ-P00-NFR-009",
+			"source": "docs/requirements/CROSS-PHASE-NONFUNCTIONAL-REQUIREMENTS.md",
+			"wording": "Target recovery objective is RPO 15 minutes/RTO 4 hours; all drills verify rather than assume it.",
+			"scenarios": ["TST-P06-002"],
+			"profile": "quality",
+			"evidence": [
+				"docs/quality/evidence/phase-05-c11-2026-10-14/acceptance-audit.md",
+				"docs/quality/evidence/phase-05-c11-2026-10-14/verification.json",
+				"docs/data/MEDIA-BACKUP-LIFECYCLE.md"
+			],
+			"controls": ["INV-PAY-001", "INV-POL-001"],
+			"remaining_tasks": ["FE-008", "FE-030", "FE-032"],
+			"remaining_scope": "Local populated restore is partial; off-host clean-host measured RPO/RTO and complete copy disposal unaccepted.",
+			"formal_status": "Open; owner/phase acceptance not recorded"
+		},
+		{
+			"id": "REQ-P00-NFR-010",
+			"source": "docs/requirements/CROSS-PHASE-NONFUNCTIONAL-REQUIREMENTS.md",
+			"wording": "Demo, staging, portfolio production, and future commercial data/credentials/infrastructure are segregated with no data promotion.",
+			"scenarios": ["TST-P00-002", "TST-P06-001"],
+			"profile": "retired",
+			"evidence": [
+				"docs/quality/PHASE-00-LOCAL-ACCEPTANCE-EVIDENCE.md",
+				"docs/quality/evidence/phase-05-c11-2026-10-14/acceptance-audit.md",
+				"docs/quality/evidence/phase-05-c11-2026-10-14/verification.json"
+			],
+			"controls": ["INV-DEMO-001", "STATE-DEMO-001", "API-070..079", "EVT-080"],
+			"remaining_tasks": ["FE-014", "FE-033"],
+			"remaining_scope": "Current target credential/store/processor separation remains open; public synthetic demo and 24-hour purge are Phase 06.",
+			"formal_status": "Open; owner/phase acceptance not recorded"
+		},
+		{
+			"id": "REQ-P01-VND-001",
+			"source": "docs/requirements/PHASE-01-VENDOR-SUPPLY-AND-DISCOVERY.md",
+			"wording": "application must enter a private workspace and cannot publish/transact before Platform approval.",
+			"scenarios": ["TST-P01-001"],
+			"profile": "catalog",
+			"evidence": [
+				"docs/quality/PHASE-01-ACCEPTANCE-EVIDENCE.md",
+				"docs/quality/evidence/phase-05-c11-2026-10-14/acceptance-audit.md",
+				"docs/quality/evidence/phase-05-c11-2026-10-14/verification.json"
+			],
+			"controls": ["POL-CAT-001", "INV-ACCESS-001", "INV-CAT-001", "STATE-VND-001", "API-010..019", "EVT-001"],
+			"remaining_tasks": ["FE-012", "FE-016"],
+			"remaining_scope": "Earlier fixture journeys are dated; current strict target Vendor approval remains to accept.",
+			"formal_status": "Open; owner/phase acceptance not recorded"
+		},
+		{
+			"id": "REQ-P01-CAT-001",
+			"source": "docs/requirements/PHASE-01-VENDOR-SUPPLY-AND-DISCOVERY.md",
+			"wording": "listings are Vendor-owned, fixed-price, simple/variant Products or fixed-duration Services; no shared canonical catalog.",
+			"scenarios": ["TST-P01-001"],
+			"profile": "catalog",
+			"evidence": [
+				"docs/quality/PHASE-01-ACCEPTANCE-EVIDENCE.md",
+				"docs/quality/evidence/phase-03-c11-2026-10-12/acceptance-audit.md",
+				"docs/quality/evidence/phase-03-c11-2026-10-12/verification.json"
+			],
+			"controls": ["POL-CAT-001", "INV-CAT-001", "STATE-LISTING-001", "API-010..019", "EVT-010"],
+			"remaining_tasks": ["FE-016"],
+			"remaining_scope": "Local fixed-price Product/Service definitions exist; target catalog journey open.",
+			"formal_status": "Open; owner/phase acceptance not recorded"
+		},
+		{
+			"id": "REQ-P01-CAT-002",
+			"source": "docs/requirements/PHASE-01-VENDOR-SUPPLY-AND-DISCOVERY.md",
+			"wording": "publication evaluates category/risk/revision and preserves version/audit/reversal path.",
+			"scenarios": ["TST-P01-002"],
+			"profile": "catalog",
+			"evidence": [
+				"docs/quality/PHASE-01-ACCEPTANCE-EVIDENCE.md",
+				"docs/quality/evidence/phase-05-c11-2026-10-14/acceptance-audit.md",
+				"docs/quality/evidence/phase-05-c11-2026-10-14/verification.json"
+			],
+			"controls": ["POL-CAT-002", "INV-CAT-001", "STATE-LISTING-001", "API-010..019", "EVT-010"],
+			"remaining_tasks": ["FE-016"],
+			"remaining_scope": "Current target stale/rejected/prohibited publication and audit proof remains open.",
+			"formal_status": "Open; owner/phase acceptance not recorded"
+		},
+		{
+			"id": "REQ-P01-CSV-001",
+			"source": "docs/requirements/PHASE-01-VENDOR-SUPPLY-AND-DISCOVERY.md",
+			"wording": "CSV uses versioned template, dry-run, preview, row errors, idempotent commit, and safe export.",
+			"scenarios": ["TST-P01-003"],
+			"profile": "catalog",
+			"evidence": ["docs/quality/PHASE-01-ACCEPTANCE-EVIDENCE.md"],
+			"controls": ["POL-CAT-001", "INV-CAT-001", "STATE-LISTING-001", "API-010..019", "EVT-010"],
+			"remaining_tasks": ["FE-016"],
+			"remaining_scope": "Dated dry-run/row-error/replay/export proof exists; current target journey remains open.",
+			"formal_status": "Open; owner/phase acceptance not recorded"
+		},
+		{
+			"id": "REQ-P01-DSC-001",
+			"source": "docs/requirements/PHASE-01-VENDOR-SUPPLY-AND-DISCOVERY.md",
+			"wording": "public discovery separates Product/Service verticals; PostgreSQL truth can rebuild search projection.",
+			"scenarios": ["TST-P01-001"],
+			"profile": "catalog",
+			"evidence": [
+				"docs/quality/PHASE-01-ACCEPTANCE-EVIDENCE.md",
+				"docs/quality/evidence/phase-05-c11-2026-10-14/acceptance-audit.md",
+				"docs/quality/evidence/phase-05-c11-2026-10-14/verification.json"
+			],
+			"controls": ["INV-CAT-001", "STATE-LISTING-001", "API-020..029", "EVT-010"],
+			"remaining_tasks": ["FE-016", "FE-026", "FE-030"],
+			"remaining_scope": "Local PostgreSQL/rebuild and discovery proof exists; search-lag/outage operational drill remains open.",
+			"formal_status": "Open; owner/phase acceptance not recorded"
+		},
+		{
+			"id": "REQ-P01-MEDIA-001",
+			"source": "docs/requirements/PHASE-01-VENDOR-SUPPLY-AND-DISCOVERY.md",
+			"wording": "public short video needs caption or no-speech declaration/description and quarantined processing path.",
+			"scenarios": ["TST-P01-004"],
+			"profile": "media",
+			"evidence": ["docs/quality/PHASE-01-ACCEPTANCE-EVIDENCE.md", "docs/data/MEDIA-BACKUP-LIFECYCLE.md"],
+			"controls": ["POL-CAT-002", "INV-CAT-001", "STATE-MED-001", "API-010..019", "EVT-010"],
+			"remaining_tasks": ["FE-002", "FE-008", "FE-015", "FE-016", "FE-028"],
+			"remaining_scope": "Local root-backed MinIO/scanner/transform proof is not target application-credential acceptance or governing retention adoption.",
+			"formal_status": "Open; owner/phase acceptance not recorded"
+		},
+		{
+			"id": "REQ-P01-UX-001",
+			"source": "docs/requirements/PHASE-01-VENDOR-SUPPLY-AND-DISCOVERY.md",
+			"wording": "the marketplace shell/home makes Products and Services equally discoverable, leads with categories and image-led Listings, and exposes only supported destinations (`DEC-191`\u2013`DEC-193`; `TST-P01-005`).",
+			"scenarios": ["TST-P01-005"],
+			"profile": "catalog",
+			"evidence": ["docs/quality/PHASE-01-ACCEPTANCE-EVIDENCE.md"],
+			"controls": ["INV-CAT-001", "STATE-LISTING-001", "API-020..029", "EVT-010"],
+			"remaining_tasks": ["FE-016", "FE-028"],
+			"remaining_scope": "2026-10-12 Edge matrix accepts local equal-vertical navigation only; independent quality open.",
+			"formal_status": "Open; owner/phase acceptance not recorded"
+		},
+		{
+			"id": "REQ-P01-UX-002",
+			"source": "docs/requirements/PHASE-01-VENDOR-SUPPLY-AND-DISCOVERY.md",
+			"wording": "public results preserve supported query/filter/sort/pagination state through URL sharing, reload, and return navigation; selected filters, full-result ordering, feedback, and recovery remain clear on desktop and mobile (`TST-P01-006`).",
+			"scenarios": ["TST-P01-006"],
+			"profile": "catalog",
+			"evidence": ["docs/quality/PHASE-01-ACCEPTANCE-EVIDENCE.md"],
+			"controls": ["INV-CAT-001", "STATE-LISTING-001", "API-020..029", "EVT-010"],
+			"remaining_tasks": ["FE-016", "FE-028"],
+			"remaining_scope": "Shareable query/full-result ordering/mobile recovery locally recorded; independent accessibility open.",
+			"formal_status": "Open; owner/phase acceptance not recorded"
+		},
+		{
+			"id": "REQ-P01-UX-003",
+			"source": "docs/requirements/PHASE-01-VENDOR-SUPPLY-AND-DISCOVERY.md",
+			"wording": "public cards, dedicated Listing details, and structured Vendor Storefronts present approved imagery, honest prices, Vendor attribution, and available evidence without private-data leakage or fabricated reputation (`TST-P01-007`).",
+			"scenarios": ["TST-P01-007"],
+			"profile": "catalog",
+			"evidence": [
+				"docs/quality/PHASE-01-ACCEPTANCE-EVIDENCE.md",
+				"docs/quality/evidence/phase-05-c11-2026-10-14/acceptance-audit.md",
+				"docs/quality/evidence/phase-05-c11-2026-10-14/verification.json"
+			],
+			"controls": ["INV-CAT-001", "INV-TRUST-001", "STATE-LISTING-001", "STATE-MED-001", "API-020..029", "EVT-010", "EVT-060"],
+			"remaining_tasks": ["FE-016", "FE-026", "FE-028"],
+			"remaining_scope": "2026-10-12 media/price/fallback evidence now supplemented by genuine Phase 05 reputation; target/independent scope open.",
+			"formal_status": "Open; owner/phase acceptance not recorded"
+		},
+		{
+			"id": "REQ-P02-INV-001",
+			"source": "docs/requirements/PHASE-02-GOODS-COMMERCE.md",
+			"wording": "every stock change writes a reasoned immutable movement; derived available stock cannot go negative.",
+			"scenarios": ["TST-P02-001"],
+			"profile": "goods",
+			"evidence": [
+				"docs/quality/PHASE-02-LOCAL-ACCEPTANCE-EVIDENCE.md",
+				"docs/quality/evidence/phase-02-c12-2026-10-12/verification.json",
+				"docs/quality/evidence/phase-04-c10-2026-10-13/acceptance-audit.md",
+				"docs/quality/evidence/phase-04-c10-2026-10-13/verification.json",
+				"docs/quality/evidence/phase-05-c11-2026-10-14/acceptance-audit.md",
+				"docs/quality/evidence/phase-05-c11-2026-10-14/verification.json"
+			],
+			"controls": ["INV-INV-001", "STATE-INV-001", "API-030..039", "EVT-020"],
+			"remaining_tasks": ["FE-022", "FE-031"],
+			"remaining_scope": "Local movement/conservation/no-oversell exists; capacity/complete goods acceptance remains open.",
+			"formal_status": "Open; owner/phase acceptance not recorded"
+		},
+		{
+			"id": "REQ-P02-CHK-001",
+			"source": "docs/requirements/PHASE-02-GOODS-COMMERCE.md",
+			"wording": "a goods quote/hold validates SKU-variant/Location, price, zone, policy and expiry; competing holds cannot oversell.",
+			"scenarios": ["TST-P02-001"],
+			"profile": "goods",
+			"evidence": [
+				"docs/quality/PHASE-02-LOCAL-ACCEPTANCE-EVIDENCE.md",
+				"docs/quality/evidence/phase-02-c12-2026-10-12/verification.json",
+				"docs/quality/evidence/phase-04-c10-2026-10-13/acceptance-audit.md",
+				"docs/quality/evidence/phase-04-c10-2026-10-13/verification.json"
+			],
+			"controls": ["INV-INV-001", "INV-CHK-001", "INV-POL-001", "STATE-CHK-001", "API-030..039", "EVT-020", "EVT-030"],
+			"remaining_tasks": ["FE-018", "FE-022"],
+			"remaining_scope": "Phase 04 now supplies mixed stock/Staff/promotion coordination; actual target payment open.",
+			"formal_status": "Open; owner/phase acceptance not recorded"
+		},
+		{
+			"id": "REQ-P02-ORD-001",
+			"source": "docs/requirements/PHASE-02-GOODS-COMMERCE.md",
+			"wording": "paid goods auto-confirm into Vendor Order components; allowed cancellation affects only selected quantity/line and allocates refund safely.",
+			"scenarios": ["TST-P02-003"],
+			"profile": "goods",
+			"evidence": [
+				"docs/quality/PHASE-02-LOCAL-ACCEPTANCE-EVIDENCE.md",
+				"docs/quality/evidence/phase-02-c12-2026-10-12/verification.json",
+				"docs/quality/evidence/phase-04-c10-2026-10-13/acceptance-audit.md",
+				"docs/quality/evidence/phase-04-c10-2026-10-13/verification.json",
+				"docs/quality/evidence/phase-05-c11-2026-10-14/acceptance-audit.md",
+				"docs/quality/evidence/phase-05-c11-2026-10-14/verification.json"
+			],
+			"controls": ["INV-PUR-001", "INV-PAY-001", "INV-POL-001", "STATE-ORD-001", "API-030..039", "EVT-030", "EVT-040"],
+			"remaining_tasks": ["FE-019", "FE-021", "FE-022"],
+			"remaining_scope": "Local ledger/refund/aftercare dependencies supplied by Phases 04/05; external refund and full served journey open.",
+			"formal_status": "Open; owner/phase acceptance not recorded"
+		},
+		{
+			"id": "REQ-P02-FUL-001",
+			"source": "docs/requirements/PHASE-02-GOODS-COMMERCE.md",
+			"wording": "Customer selects pickup/delivery per Vendor group; address/zone/fee/ETA snapshot before payment.",
+			"scenarios": ["TST-P02-002"],
+			"profile": "goods",
+			"evidence": [
+				"docs/quality/PHASE-02-LOCAL-ACCEPTANCE-EVIDENCE.md",
+				"docs/quality/evidence/phase-02-c12-2026-10-12/verification.json",
+				"docs/quality/evidence/phase-04-c10-2026-10-13/acceptance-audit.md",
+				"docs/quality/evidence/phase-04-c10-2026-10-13/verification.json"
+			],
+			"controls": ["INV-FUL-001", "INV-POL-001", "STATE-FUL-001", "API-030..039", "EVT-040"],
+			"remaining_tasks": ["FE-003", "FE-022", "FE-027"],
+			"remaining_scope": "Selected group/address/zone/fee/ETA snapshots exist; supported Vendor fulfillment UI and real notifications unaccepted.",
+			"formal_status": "Open; owner/phase acceptance not recorded"
+		},
+		{
+			"id": "REQ-P02-FUL-002",
+			"source": "docs/requirements/PHASE-02-GOODS-COMMERCE.md",
+			"wording": "delivery records ordered milestones/proof; failed delivery receives one corrected retry within 48 hours.",
+			"scenarios": ["TST-P02-002", "TST-P02-003"],
+			"profile": "goods",
+			"evidence": [
+				"docs/quality/PHASE-02-LOCAL-ACCEPTANCE-EVIDENCE.md",
+				"docs/quality/evidence/phase-02-c12-2026-10-12/verification.json",
+				"docs/quality/evidence/phase-05-c11-2026-10-14/acceptance-audit.md",
+				"docs/quality/evidence/phase-05-c11-2026-10-14/verification.json"
+			],
+			"controls": ["POL-GOOD-003", "INV-FUL-001", "STATE-FUL-001", "API-030..039", "EVT-040"],
+			"remaining_tasks": ["FE-003", "FE-022", "FE-027"],
+			"remaining_scope": "API code/QR/fallback/one corrected retry proof does not establish served delivery operations or live carrier integration.",
+			"formal_status": "Open; owner/phase acceptance not recorded"
+		},
+		{
+			"id": "REQ-P02-POL-001",
+			"source": "docs/requirements/PHASE-02-GOODS-COMMERCE.md",
+			"wording": "pickup is 72 hours plus a 48-hour grace, then return/inspection/refund treatment; it is not a Booking.",
+			"scenarios": ["TST-P02-002"],
+			"profile": "goods",
+			"evidence": [
+				"docs/quality/PHASE-02-LOCAL-ACCEPTANCE-EVIDENCE.md",
+				"docs/quality/evidence/phase-02-c12-2026-10-12/verification.json",
+				"docs/quality/evidence/phase-05-c11-2026-10-14/acceptance-audit.md",
+				"docs/quality/evidence/phase-05-c11-2026-10-14/verification.json"
+			],
+			"controls": ["POL-GOOD-004", "INV-FUL-001", "INV-POL-001", "STATE-FUL-001", "API-030..039", "EVT-040"],
+			"remaining_tasks": ["FE-003", "FE-022", "FE-027"],
+			"remaining_scope": "72+48-hour backend expiry/inspection recorded; operational/channel proof remains open.",
+			"formal_status": "Open; owner/phase acceptance not recorded"
+		},
+		{
+			"id": "REQ-P02-RET-001",
+			"source": "docs/requirements/PHASE-02-GOODS-COMMERCE.md",
+			"wording": "unused-goods change-of-mind templates are Standard 7 calendar days or Flexible 14 calendar days from verified handoff with no restocking fee; fault/wrong-item/material-misdescription protection is 30 days; policies snapshot per line.",
+			"scenarios": ["TST-P02-003"],
+			"profile": "goods",
+			"evidence": [
+				"docs/quality/PHASE-02-LOCAL-ACCEPTANCE-EVIDENCE.md",
+				"docs/quality/evidence/phase-02-c12-2026-10-12/verification.json",
+				"docs/quality/evidence/phase-04-c10-2026-10-13/acceptance-audit.md",
+				"docs/quality/evidence/phase-04-c10-2026-10-13/verification.json",
+				"docs/quality/evidence/phase-05-c11-2026-10-14/acceptance-audit.md",
+				"docs/quality/evidence/phase-05-c11-2026-10-14/verification.json"
+			],
+			"controls": ["POL-GOOD-001", "POL-GOOD-002", "INV-POL-001", "INV-TRUST-001", "STATE-RET-001", "API-060..069", "EVT-060", "EVT-070"],
+			"remaining_tasks": ["FE-019", "FE-022", "FE-025"],
+			"remaining_scope": "Original 7/14/30 boundaries, later ledger and independent case operations exist locally; full external/served acceptance open.",
+			"formal_status": "Open; owner/phase acceptance not recorded"
+		},
+		{
+			"id": "REQ-P02-UX-001",
+			"source": "docs/requirements/PHASE-02-GOODS-COMMERCE.md",
+			"wording": "Customer Product details make SKU/variant, quantity, Location, price, fulfillment eligibility, and policy context explicit before Add to Cart; missing selections, stock conflicts, and failed reads have safe recovery (`DEC-191`; `TST-P02-004`). The [Marketplace UI/UX specification](../product/MARKETPLACE-UI-UX-SPECIFICATION.md) owns presentation details. This addition is implemented and locally verified under `P02-C06`; independent accessibility and formal phase-exit acceptance remain open.",
+			"scenarios": ["TST-P02-004"],
+			"profile": "ui02",
+			"evidence": [
+				"docs/quality/PHASE-02-LOCAL-ACCEPTANCE-EVIDENCE.md",
+				"docs/quality/evidence/phase-02-c12-2026-10-12/verification.json",
+				"docs/quality/evidence/phase-04-c10-2026-10-13/acceptance-audit.md",
+				"docs/quality/evidence/phase-04-c10-2026-10-13/verification.json",
+				"docs/quality/evidence/phase-05-c10-2026-10-14/verification.json"
+			],
+			"controls": ["INV-INV-001", "INV-POL-001", "STATE-CHK-001", "API-030..039", "EVT-020"],
+			"remaining_tasks": ["FE-022", "FE-028"],
+			"remaining_scope": "Selection recovery exists; no inference that all pickup/delivery/inspection actions have served UI.",
+			"formal_status": "Open; owner/phase acceptance not recorded"
+		},
+		{
+			"id": "REQ-P03-SCH-001",
+			"source": "docs/requirements/PHASE-03-SERVICES-AND-BOOKINGS.md",
+			"wording": "availability evaluates qualifications, hours, exceptions, breaks, buffers, lead time, horizon, Location/mode, and current holds/Bookings.",
+			"scenarios": ["TST-P03-001"],
+			"profile": "booking",
+			"evidence": [
+				"docs/quality/evidence/phase-03-c11-2026-10-12/acceptance-audit.md",
+				"docs/quality/evidence/phase-03-c11-2026-10-12/verification.json",
+				"docs/quality/evidence/phase-04-c10-2026-10-13/acceptance-audit.md",
+				"docs/quality/evidence/phase-04-c10-2026-10-13/verification.json"
+			],
+			"controls": ["INV-BOOK-001", "STATE-BKG-001", "API-040..049", "EVT-050"],
+			"remaining_tasks": ["FE-023", "FE-028"],
+			"remaining_scope": "Local DST/calendars/qualification/current allocations exist; complete current served/independent acceptance open.",
+			"formal_status": "Open; owner/phase acceptance not recorded"
+		},
+		{
+			"id": "REQ-P03-HOLD-001",
+			"source": "docs/requirements/PHASE-03-SERVICES-AND-BOOKINGS.md",
+			"wording": "a named/any Staff allocation is atomic and cannot double-book; waitlist has no reservation/auto-charge effect.",
+			"scenarios": ["TST-P03-001"],
+			"profile": "booking",
+			"evidence": [
+				"docs/quality/evidence/phase-03-c11-2026-10-12/acceptance-audit.md",
+				"docs/quality/evidence/phase-03-c11-2026-10-12/verification.json",
+				"docs/quality/evidence/phase-04-c10-2026-10-13/acceptance-audit.md",
+				"docs/quality/evidence/phase-04-c10-2026-10-13/verification.json"
+			],
+			"controls": ["INV-BOOK-001", "INV-CHK-001", "STATE-CHK-001", "STATE-BKG-001", "API-040..049", "EVT-020", "EVT-050"],
+			"remaining_tasks": ["FE-018", "FE-023"],
+			"remaining_scope": "Local exclusion/private-any Staff and notification-only waitlist exist; target integrated journey open.",
+			"formal_status": "Open; owner/phase acceptance not recorded"
+		},
+		{
+			"id": "REQ-P03-BKG-001",
+			"source": "docs/requirements/PHASE-03-SERVICES-AND-BOOKINGS.md",
+			"wording": "paid Booking confirms immediately, snapshots its commercial/policy/timing context, and supports attendee details without child accounts.",
+			"scenarios": ["TST-P03-002"],
+			"profile": "booking",
+			"evidence": [
+				"docs/quality/evidence/phase-03-c11-2026-10-12/acceptance-audit.md",
+				"docs/quality/evidence/phase-03-c11-2026-10-12/verification.json",
+				"docs/quality/evidence/phase-04-c10-2026-10-13/acceptance-audit.md",
+				"docs/quality/evidence/phase-04-c10-2026-10-13/verification.json",
+				"docs/quality/evidence/phase-05-c11-2026-10-14/acceptance-audit.md",
+				"docs/quality/evidence/phase-05-c11-2026-10-14/verification.json"
+			],
+			"controls": ["INV-PUR-001", "INV-POL-001", "STATE-BKG-001", "API-040..049", "EVT-030", "EVT-050"],
+			"remaining_tasks": ["FE-018", "FE-023"],
+			"remaining_scope": "Phase 04 supplies mixed Purchase economics; optional attendee has no child account; external payment still open.",
+			"formal_status": "Open; owner/phase acceptance not recorded"
+		},
+		{
+			"id": "REQ-P03-BKG-002",
+			"source": "docs/requirements/PHASE-03-SERVICES-AND-BOOKINGS.md",
+			"wording": "any-Staff reassignment sends notice; named-Staff change requires Customer consent or cancellation/refund.",
+			"scenarios": ["TST-P03-002"],
+			"profile": "booking",
+			"evidence": [
+				"docs/quality/evidence/phase-03-c11-2026-10-12/acceptance-audit.md",
+				"docs/quality/evidence/phase-03-c11-2026-10-12/verification.json",
+				"docs/quality/evidence/phase-05-c11-2026-10-14/acceptance-audit.md",
+				"docs/quality/evidence/phase-05-c11-2026-10-14/verification.json"
+			],
+			"controls": ["POL-BKG-004", "INV-BOOK-001", "INV-POL-001", "STATE-BKG-001", "API-040..049", "EVT-050"],
+			"remaining_tasks": ["FE-019", "FE-023", "FE-027"],
+			"remaining_scope": "Named consent/withdrawal/private any notice locally recorded; channel/provider acceptance open.",
+			"formal_status": "Open; owner/phase acceptance not recorded"
+		},
+		{
+			"id": "REQ-P03-BKG-003",
+			"source": "docs/requirements/PHASE-03-SERVICES-AND-BOOKINGS.md",
+			"wording": "amendments can change time/Staff/Location/Option/add-ons, atomically settle delta, retain original on failure, price unchanged components at purchase price and changed/new components at current price.",
+			"scenarios": ["TST-P03-002"],
+			"profile": "booking",
+			"evidence": [
+				"docs/quality/evidence/phase-03-c11-2026-10-12/acceptance-audit.md",
+				"docs/quality/evidence/phase-03-c11-2026-10-12/verification.json",
+				"docs/quality/evidence/phase-04-c10-2026-10-13/acceptance-audit.md",
+				"docs/quality/evidence/phase-04-c10-2026-10-13/verification.json"
+			],
+			"controls": ["POL-BKG-003", "INV-BOOK-001", "INV-POL-001", "INV-PAY-001", "STATE-BKG-001", "API-040..049", "EVT-050", "EVT-070"],
+			"remaining_tasks": ["FE-018", "FE-019", "FE-023"],
+			"remaining_scope": "Local amendment policy/delta and mixed finance exist; do not infer every legacy standalone delta has ledger posting.",
+			"formal_status": "Open; owner/phase acceptance not recorded"
+		},
+		{
+			"id": "REQ-P03-POL-001",
+			"source": "docs/requirements/PHASE-03-SERVICES-AND-BOOKINGS.md",
+			"wording": "Vendor chooses Flexible or Standard snapshot. Flexible refunds 100% at least 24h before start, 50% from 2\u201324h, none under 2h and permits two Customer amendments before 2h; Standard refunds 100% at least 48h, 50% from 12\u201348h, none under 12h and permits one before 12h. Provider cancellation is 100%; Vendor disruption does not consume the Customer allowance.",
+			"scenarios": ["TST-P03-002"],
+			"profile": "booking",
+			"evidence": [
+				"docs/quality/evidence/phase-03-c11-2026-10-12/acceptance-audit.md",
+				"docs/quality/evidence/phase-03-c11-2026-10-12/verification.json",
+				"docs/quality/evidence/phase-04-c10-2026-10-13/acceptance-audit.md",
+				"docs/quality/evidence/phase-04-c10-2026-10-13/verification.json",
+				"docs/quality/evidence/phase-05-c11-2026-10-14/acceptance-audit.md",
+				"docs/quality/evidence/phase-05-c11-2026-10-14/verification.json"
+			],
+			"controls": ["POL-BKG-001", "POL-BKG-002", "POL-BKG-004", "INV-POL-001", "STATE-BKG-001", "API-040..049", "EVT-050", "EVT-070"],
+			"remaining_tasks": ["FE-003", "FE-019", "FE-023"],
+			"remaining_scope": "Exact template boundaries recorded; derived operational windows and live refunds need separate acceptance.",
+			"formal_status": "Open; owner/phase acceptance not recorded"
+		},
+		{
+			"id": "REQ-P03-MTG-001",
+			"source": "docs/requirements/PHASE-03-SERVICES-AND-BOOKINGS.md",
+			"wording": "public demo uses DemoMeet; private staging tests assigned-Staff Google Meet REST; failure retries/reconciles then protected replacement or auto-cancel/full-refund by safety cutoff.",
+			"scenarios": ["TST-P03-003"],
+			"profile": "meeting",
+			"evidence": [
+				"docs/quality/evidence/phase-03-c11-2026-10-12/acceptance-audit.md",
+				"docs/quality/evidence/phase-03-c11-2026-10-12/verification.json"
+			],
+			"controls": ["POL-BKG-004", "INV-BOOK-001", "STATE-MTG-001", "API-040..049", "EVT-050"],
+			"remaining_tasks": ["FE-017", "FE-023"],
+			"remaining_scope": "Controlled adapter only; real assigned-Staff Meet REST open; deployed public DemoMeet is Phase 06-only.",
+			"formal_status": "Open; owner/phase acceptance not recorded"
+		},
+		{
+			"id": "REQ-P03-ATT-001",
+			"source": "docs/requirements/PHASE-03-SERVICES-AND-BOOKINGS.md",
+			"wording": "in-person completion needs code/QR and Staff confirmation; online uses Junction join action and Staff confirmation; no-show is evidence-backed and contestable.",
+			"scenarios": ["TST-P03-003"],
+			"profile": "booking",
+			"evidence": [
+				"docs/quality/evidence/phase-03-c11-2026-10-12/acceptance-audit.md",
+				"docs/quality/evidence/phase-03-c11-2026-10-12/verification.json",
+				"docs/quality/evidence/phase-04-c08-2026-10-13/verification.json",
+				"docs/quality/evidence/phase-05-c11-2026-10-14/acceptance-audit.md",
+				"docs/quality/evidence/phase-05-c11-2026-10-14/verification.json"
+			],
+			"controls": ["POL-BKG-005", "INV-BOOK-001", "INV-TRUST-001", "STATE-BKG-001", "STATE-EARN-001", "API-040..049", "EVT-050", "EVT-070"],
+			"remaining_tasks": ["FE-003", "FE-023", "FE-025"],
+			"remaining_scope": "Phase 04 earning and Phase 05 contest/case coverage supplies earlier seams locally; full current journey open.",
+			"formal_status": "Open; owner/phase acceptance not recorded"
+		},
+		{
+			"id": "REQ-P03-UX-001",
+			"source": "docs/requirements/PHASE-03-SERVICES-AND-BOOKINGS.md",
+			"wording": "Service details expose Option/add-on price and duration, Location/online mode, named/any-qualified Staff, timezone, and authoritative slots before adding a Booking intent; slot loss and failed availability refresh preserve safe selections without claiming a confirmed Booking (`DEC-191`; `TST-P03-004`). The [Marketplace UI/UX specification](../product/MARKETPLACE-UI-UX-SPECIFICATION.md) owns presentation details. Its local selection/recovery scope is verified under C04/C11; independent accessibility and formal target gates remain open.",
+			"scenarios": ["TST-P03-004"],
+			"profile": "ui03",
+			"evidence": [
+				"docs/quality/evidence/phase-03-c11-2026-10-12/acceptance-audit.md",
+				"docs/quality/evidence/phase-03-c11-2026-10-12/verification.json",
+				"docs/quality/evidence/phase-04-c10-2026-10-13/acceptance-audit.md",
+				"docs/quality/evidence/phase-04-c10-2026-10-13/verification.json",
+				"docs/quality/evidence/phase-05-c11-2026-10-14/acceptance-audit.md",
+				"docs/quality/evidence/phase-05-c11-2026-10-14/verification.json"
+			],
+			"controls": ["INV-BOOK-001", "INV-POL-001", "STATE-BKG-001", "API-040..049", "EVT-050"],
+			"remaining_tasks": ["FE-023", "FE-028"],
+			"remaining_scope": "Selection intent and later served help/cancel are proved; complete substitution/waitlist/attendance served journey not inferred.",
+			"formal_status": "Open; owner/phase acceptance not recorded"
+		},
+		{
+			"id": "REQ-P04-CHK-001",
+			"source": "docs/requirements/PHASE-04-UNIFIED-COMMERCE-AND-FINANCE.md",
+			"wording": "mixed Cart supports several Vendors, Product groups, and no more than five quantity-one Booking intents in one quote/hold/payment.",
+			"scenarios": ["TST-P04-001"],
+			"profile": "finance",
+			"evidence": [
+				"docs/quality/evidence/phase-04-c10-2026-10-13/acceptance-audit.md",
+				"docs/quality/evidence/phase-04-c10-2026-10-13/verification.json"
+			],
+			"controls": ["INV-CHK-001", "INV-PUR-001", "STATE-CHK-001", "API-050..059", "EVT-030"],
+			"remaining_tasks": ["FE-018", "FE-024"],
+			"remaining_scope": "Local mixed/five independent appointments exists; target payment integration unaccepted.",
+			"formal_status": "Open; owner/phase acceptance not recorded"
+		},
+		{
+			"id": "REQ-P04-CHK-002",
+			"source": "docs/requirements/PHASE-04-UNIFIED-COMMERCE-AND-FINANCE.md",
+			"wording": "a 15-minute all-or-nothing hold commits exactly once; late provider success auto-refunds/compensates.",
+			"scenarios": ["TST-P04-001", "TST-P04-002"],
+			"profile": "finance",
+			"evidence": [
+				"docs/quality/evidence/phase-04-c10-2026-10-13/acceptance-audit.md",
+				"docs/quality/evidence/phase-04-c10-2026-10-13/verification.json",
+				"docs/quality/evidence/phase-05-c11-2026-10-14/acceptance-audit.md",
+				"docs/quality/evidence/phase-05-c11-2026-10-14/verification.json"
+			],
+			"controls": ["INV-CHK-001", "INV-PAY-001", "STATE-CHK-001", "STATE-PAY-001", "API-050..059", "EVT-030"],
+			"remaining_tasks": ["FE-018", "FE-019", "FE-024"],
+			"remaining_scope": "Local fixed 15-minute parent/late compensation proof exists; actual Stripe/Payment Element remains open.",
+			"formal_status": "Open; owner/phase acceptance not recorded"
+		},
+		{
+			"id": "REQ-P04-PUR-001",
+			"source": "docs/requirements/PHASE-04-UNIFIED-COMMERCE-AND-FINANCE.md",
+			"wording": "Purchase splits to Vendor Orders/Bookings without merging their lifecycles; unaffected components survive partial cancellation/refund.",
+			"scenarios": ["TST-P04-001"],
+			"profile": "finance",
+			"evidence": [
+				"docs/quality/evidence/phase-04-c10-2026-10-13/acceptance-audit.md",
+				"docs/quality/evidence/phase-04-c10-2026-10-13/verification.json",
+				"docs/quality/evidence/phase-05-c11-2026-10-14/acceptance-audit.md",
+				"docs/quality/evidence/phase-05-c11-2026-10-14/verification.json"
+			],
+			"controls": ["INV-PUR-001", "INV-POL-001", "INV-PAY-001", "STATE-ORD-001", "STATE-BKG-001", "API-050..059", "EVT-030", "EVT-070"],
+			"remaining_tasks": ["FE-018", "FE-019", "FE-024"],
+			"remaining_scope": "Immutable original non-tax receipt/independent partial outcomes exist; no commercial/tax claim.",
+			"formal_status": "Open; owner/phase acceptance not recorded"
+		},
+		{
+			"id": "REQ-P04-FIN-001",
+			"source": "docs/requirements/PHASE-04-UNIFIED-COMMERCE-AND-FINANCE.md",
+			"wording": "every economic change posts balanced immutable entries using `Money`; correction is reversal/new posting only.",
+			"scenarios": ["TST-P04-002"],
+			"profile": "finance",
+			"evidence": [
+				"docs/quality/evidence/phase-04-c10-2026-10-13/acceptance-audit.md",
+				"docs/quality/evidence/phase-04-c10-2026-10-13/verification.json",
+				"docs/quality/evidence/phase-05-c11-2026-10-14/acceptance-audit.md",
+				"docs/quality/evidence/phase-05-c11-2026-10-14/verification.json",
+				"docs/quality/evidence/phase-05-c09-2026-10-14/verification.json"
+			],
+			"controls": ["POL-FIN-004", "INV-PAY-001", "STATE-PAY-001", "STATE-EARN-001", "API-050..059", "EVT-070"],
+			"remaining_tasks": ["FE-003", "FE-021", "FE-024", "FE-025"],
+			"remaining_scope": "Phase 05 checked cases/chargeback handling supersede earlier missing-context note locally; external observations remain open.",
+			"formal_status": "Open; owner/phase acceptance not recorded"
+		},
+		{
+			"id": "REQ-P04-FIN-002",
+			"source": "docs/requirements/PHASE-04-UNIFIED-COMMERCE-AND-FINANCE.md",
+			"wording": "Junction\u2019s selected sandbox model is payment merchant for unified charge and Vendors are contractual sellers; ordinary processor/dispute fees are Junction cost.",
+			"scenarios": ["TST-P04-002"],
+			"profile": "finance",
+			"evidence": [
+				"docs/quality/evidence/phase-04-c10-2026-10-13/acceptance-audit.md",
+				"docs/quality/evidence/phase-04-c10-2026-10-13/verification.json",
+				"docs/quality/evidence/phase-05-c11-2026-10-14/acceptance-audit.md",
+				"docs/quality/evidence/phase-05-c11-2026-10-14/verification.json"
+			],
+			"controls": ["POL-FIN-003", "INV-PAY-001", "INV-POL-001", "STATE-PAY-001", "API-050..059", "EVT-070"],
+			"remaining_tasks": ["FE-003", "FE-018", "FE-021"],
+			"remaining_scope": "Model/ordinary fees locally snapshotted; target sandbox acceptance is not legal/merchant/tax approval.",
+			"formal_status": "Open; owner/phase acceptance not recorded"
+		},
+		{
+			"id": "REQ-P04-PRM-001",
+			"source": "docs/requirements/PHASE-04-UNIFIED-COMMERCE-AND-FINANCE.md",
+			"wording": "max one Vendor coupon then one Platform campaign; funding, budget reservation, commission rate/basis, rounding, and receipt context snapshot.",
+			"scenarios": ["TST-P04-003"],
+			"profile": "finance",
+			"evidence": [
+				"docs/quality/evidence/phase-04-c10-2026-10-13/acceptance-audit.md",
+				"docs/quality/evidence/phase-04-c10-2026-10-13/verification.json"
+			],
+			"controls": ["POL-FIN-001", "POL-FIN-002", "INV-POL-001", "STATE-CHK-001", "API-050..059", "EVT-030", "EVT-070"],
+			"remaining_tasks": ["FE-003", "FE-024"],
+			"remaining_scope": "Local effective rates/budget/funding/rounding exist; actual operator policy remains unconfigured.",
+			"formal_status": "Open; owner/phase acceptance not recorded"
+		},
+		{
+			"id": "REQ-P04-PYO-001",
+			"source": "docs/requirements/PHASE-04-UNIFIED-COMMERCE-AND-FINANCE.md",
+			"wording": "Product earnings release after its 7/14 policy window; Booking earnings after 48-hour contest; disputes freeze only affected value; weekly payout batches are idempotent/reconciled.",
+			"scenarios": ["TST-P04-003"],
+			"profile": "finance",
+			"evidence": [
+				"docs/quality/evidence/phase-04-c10-2026-10-13/acceptance-audit.md",
+				"docs/quality/evidence/phase-04-c10-2026-10-13/verification.json",
+				"docs/quality/evidence/phase-04-c08-2026-10-13/verification.json",
+				"docs/quality/evidence/phase-05-c11-2026-10-14/acceptance-audit.md",
+				"docs/quality/evidence/phase-05-c11-2026-10-14/verification.json",
+				"docs/quality/evidence/phase-05-c09-2026-10-14/verification.json"
+			],
+			"controls": ["POL-FIN-003", "POL-FIN-005", "POL-BKG-005", "INV-PAY-001", "STATE-EARN-001", "API-050..059", "EVT-070"],
+			"remaining_tasks": ["FE-003", "FE-020", "FE-021", "FE-024"],
+			"remaining_scope": "Local 7/14+48-hour source earning, scoped freezes and simulated weekly payout exist; real Connect/settlement unaccepted.",
+			"formal_status": "Open; owner/phase acceptance not recorded"
+		},
+		{
+			"id": "REQ-P04-UX-001",
+			"source": "docs/requirements/PHASE-04-UNIFIED-COMMERCE-AND-FINANCE.md",
+			"wording": "unified Cart/checkout/confirmation makes Vendor goods groups and independent appointment intents, merge/repricing conflicts, verification requirements, policy/totals, hold expiry, and uncertain payment outcomes explicit; commitment and recovery reflect authoritative coordinated state (`DEC-191`; `TST-P04-004`). The [Marketplace UI/UX specification](../product/MARKETPLACE-UI-UX-SPECIFICATION.md) owns presentation details and preserves the local authentication exception in `DEC-190` plus its public-release restoration gate. This addition is complete locally under P04-C07; formal phase/public-release acceptance remains open.",
+			"scenarios": ["TST-P04-004"],
+			"profile": "ui04",
+			"evidence": [
+				"docs/quality/evidence/phase-04-c10-2026-10-13/acceptance-audit.md",
+				"docs/quality/evidence/phase-04-c10-2026-10-13/verification.json",
+				"docs/quality/evidence/phase-05-c10-2026-10-14/verification.json"
+			],
+			"controls": ["INV-CHK-001", "INV-POL-001", "STATE-CHK-001", "STATE-PAY-001", "API-050..059", "EVT-030"],
+			"remaining_tasks": ["FE-010", "FE-011", "FE-018", "FE-024", "FE-028"],
+			"remaining_scope": "Fresh controlled Edge outcomes exist; target auth/Payment Element and independent accessibility open.",
+			"formal_status": "Open; owner/phase acceptance not recorded"
+		},
+		{
+			"id": "REQ-P05-CASE-001",
+			"source": "docs/requirements/PHASE-05-TRUST-OPERATIONS-AND-ENGAGEMENT.md",
+			"wording": "SupportCase, ReturnCase, Dispute and moderation cases are scoped to owned components/evidence and preserve policy snapshot/audit.",
+			"scenarios": ["TST-P05-001"],
+			"profile": "cases",
+			"evidence": [
+				"docs/quality/evidence/phase-05-c11-2026-10-14/acceptance-audit.md",
+				"docs/quality/evidence/phase-05-c11-2026-10-14/verification.json"
+			],
+			"controls": ["POL-ACCESS-001", "POL-TRUST-001", "INV-TRUST-001", "STATE-RET-001", "API-060..069", "EVT-060"],
+			"remaining_tasks": ["FE-003", "FE-025"],
+			"remaining_scope": "Owned immutable local intake/decisions exist; actual thresholds and complete operational served journey open.",
+			"formal_status": "Open; owner/phase acceptance not recorded"
+		},
+		{
+			"id": "REQ-P05-RET-001",
+			"source": "docs/requirements/PHASE-05-TRUST-OPERATIONS-AND-ENGAGEMENT.md",
+			"wording": "goods uses 7/14/30 policy; Product exchange is return/refund then a fresh Purchase.",
+			"scenarios": ["TST-P02-003", "TST-P05-001"],
+			"profile": "cases",
+			"evidence": [
+				"docs/quality/PHASE-02-LOCAL-ACCEPTANCE-EVIDENCE.md",
+				"docs/quality/evidence/phase-02-c12-2026-10-12/verification.json",
+				"docs/quality/evidence/phase-04-c10-2026-10-13/acceptance-audit.md",
+				"docs/quality/evidence/phase-04-c10-2026-10-13/verification.json",
+				"docs/quality/evidence/phase-05-c11-2026-10-14/acceptance-audit.md",
+				"docs/quality/evidence/phase-05-c11-2026-10-14/verification.json"
+			],
+			"controls": ["POL-GOOD-001", "POL-GOOD-002", "INV-PAY-001", "INV-TRUST-001", "STATE-RET-001", "API-060..069", "EVT-060", "EVT-070"],
+			"remaining_tasks": ["FE-003", "FE-019", "FE-022", "FE-025"],
+			"remaining_scope": "Local inspection/fresh-purchase exchange/residual original funding exist; external refunds/complete journey open.",
+			"formal_status": "Open; owner/phase acceptance not recorded"
+		},
+		{
+			"id": "REQ-P05-TRUST-001",
+			"source": "docs/requirements/PHASE-05-TRUST-OPERATIONS-AND-ENGAGEMENT.md",
+			"wording": "restricted suspension preserves records/appeal/open obligations and blocks new commitments; high-risk enforcement uses dual control.",
+			"scenarios": ["TST-P05-001", "TST-P05-003"],
+			"profile": "cases",
+			"evidence": [
+				"docs/quality/evidence/phase-05-c11-2026-10-14/acceptance-audit.md",
+				"docs/quality/evidence/phase-05-c11-2026-10-14/verification.json"
+			],
+			"controls": ["POL-ACCESS-001", "POL-TRUST-001", "INV-TRUST-001", "STATE-TRUST-001", "API-060..069", "EVT-001", "EVT-060"],
+			"remaining_tasks": ["FE-003", "FE-012", "FE-025"],
+			"remaining_scope": "Restricted obligations, high-risk distinct approval and independent appeal locally recorded; governing thresholds/current target scope open.",
+			"formal_status": "Open; owner/phase acceptance not recorded"
+		},
+		{
+			"id": "REQ-P05-REV-001",
+			"source": "docs/requirements/PHASE-05-TRUST-OPERATIONS-AND-ENGAGEMENT.md",
+			"wording": "review entitlement follows completed eligible component; Staff feedback stays private and public reviews are moderated/appealable.",
+			"scenarios": ["TST-P05-003"],
+			"profile": "engagement",
+			"evidence": [
+				"docs/quality/evidence/phase-05-c11-2026-10-14/acceptance-audit.md",
+				"docs/quality/evidence/phase-05-c11-2026-10-14/verification.json",
+				"docs/quality/evidence/phase-05-c10-2026-10-14/verification.json"
+			],
+			"controls": ["POL-TRUST-001", "INV-TRUST-001", "STATE-TRUST-001", "API-060..069", "EVT-060"],
+			"remaining_tasks": ["FE-025", "FE-026", "FE-028"],
+			"remaining_scope": "Genuine component entitlement/public aggregates/private Staff feedback and appeal local proof exists; complete independent review open.",
+			"formal_status": "Open; owner/phase acceptance not recorded"
+		},
+		{
+			"id": "REQ-P05-ENG-001",
+			"source": "docs/requirements/PHASE-05-TRUST-OPERATIONS-AND-ENGAGEMENT.md",
+			"wording": "wishlists, saved services/searches, follows/updates, private inquiries and minimal notifications are supported; personalization is explicit opt-in.",
+			"scenarios": ["TST-P05-002", "TST-P05-003"],
+			"profile": "engagement",
+			"evidence": [
+				"docs/quality/evidence/phase-05-c11-2026-10-14/acceptance-audit.md",
+				"docs/quality/evidence/phase-05-c11-2026-10-14/verification.json",
+				"docs/quality/evidence/phase-05-c10-2026-10-14/verification.json"
+			],
+			"controls": ["INV-ACCESS-001", "INV-TRUST-001", "API-020..029", "API-060..069", "EVT-060", "EVT-080"],
+			"remaining_tasks": ["FE-026", "FE-027"],
+			"remaining_scope": "Owned searches/follows/inquiries/default-off consent exist; actual email unaccepted; C-01/02 optional scope undecided.",
+			"formal_status": "Open; owner/phase acceptance not recorded"
+		},
+		{
+			"id": "REQ-P05-PRV-001",
+			"source": "docs/requirements/PHASE-05-TRUST-OPERATIONS-AND-ENGAGEMENT.md",
+			"wording": "export/deletion/pseudonymization preserves minimum transaction, ledger, dispute, and security record integrity.",
+			"scenarios": ["TST-P05-002"],
+			"profile": "rights",
+			"evidence": [
+				"docs/quality/evidence/phase-05-c11-2026-10-14/acceptance-audit.md",
+				"docs/quality/evidence/phase-05-c11-2026-10-14/verification.json",
+				"docs/data/LOCAL-DATA-RIGHTS-WORKFLOW.md",
+				"docs/quality/evidence/phase-05-c08-2026-10-14/verification.json"
+			],
+			"controls": ["INV-ACCESS-001", "INV-PAY-001", "INV-TRUST-001", "API-060..069", "EVT-080"],
+			"remaining_tasks": ["FE-002", "FE-004", "FE-005", "FE-006", "FE-007", "FE-008", "FE-009"],
+			"remaining_scope": "Partial allowlisted export/holds/internal pseudonymization; full historical bytes/processors/all-store/all-copy disposal and policy adoption missing.",
+			"formal_status": "Open; owner/phase acceptance not recorded"
+		},
+		{
+			"id": "REQ-P05-OPS-001",
+			"source": "docs/requirements/PHASE-05-TRUST-OPERATIONS-AND-ENGAGEMENT.md",
+			"wording": "Finance reconciles provider/inbox/Purchase/ledger/payout and opens exceptions instead of editing records.",
+			"scenarios": ["TST-P05-004"],
+			"profile": "finance",
+			"evidence": [
+				"docs/quality/evidence/phase-04-c10-2026-10-13/acceptance-audit.md",
+				"docs/quality/evidence/phase-04-c10-2026-10-13/verification.json",
+				"docs/quality/evidence/phase-05-c11-2026-10-14/acceptance-audit.md",
+				"docs/quality/evidence/phase-05-c11-2026-10-14/verification.json",
+				"docs/quality/evidence/phase-05-c09-2026-10-14/verification.json"
+			],
+			"controls": ["POL-FIN-004", "POL-FIN-005", "POL-ACCESS-001", "INV-PAY-001", "STATE-EARN-001", "API-070..079", "EVT-070"],
+			"remaining_tasks": ["FE-003", "FE-021", "FE-025", "FE-030"],
+			"remaining_scope": "Local mismatch exceptions/checked corrections preserve source history; current fetched external observations/operational drill remain open.",
+			"formal_status": "Open; owner/phase acceptance not recorded"
+		},
+		{
+			"id": "REQ-P05-UX-001",
+			"source": "docs/requirements/PHASE-05-TRUST-OPERATIONS-AND-ENGAGEMENT.md",
+			"wording": "Purchase aftercare displays independent Order/Booking outcomes and only entitled support/cancellation/return/amendment/join/review actions; public reputation derives from eligible moderated reviews and personalization remains explicit opt-in (`DEC-191`, `DEC-193`; `TST-P05-005`). The [Marketplace UI/UX specification](../product/MARKETPLACE-UI-UX-SPECIFICATION.md) owns presentation details. This addition is **complete locally under P05-C10**; formal phase/public-release acceptance remains open.",
+			"scenarios": ["TST-P05-005"],
+			"profile": "ui05",
+			"evidence": [
+				"docs/quality/evidence/phase-05-c11-2026-10-14/acceptance-audit.md",
+				"docs/quality/evidence/phase-05-c11-2026-10-14/verification.json",
+				"docs/quality/evidence/phase-05-c10-2026-10-14/verification.json"
+			],
+			"controls": ["INV-PUR-001", "INV-TRUST-001", "INV-POL-001", "STATE-RET-001", "STATE-BKG-001", "API-060..069", "EVT-060"],
+			"remaining_tasks": ["FE-025", "FE-026", "FE-028"],
+			"remaining_scope": "C10/C11 served aftercare/review/consent proof is scoped; all supported action parity/independent accessibility open.",
+			"formal_status": "Open; owner/phase acceptance not recorded"
+		}
+	],
+	"profiles": {
+		"auth": {
+			"recorded_scope": "2026-10-06 local real-account/Google callback and served scope regression; DEC-190 defers local adult/MFA enforcement.",
+			"dimensions": {
+				"adverse": "Foreign/revoked membership and verification denial recorded; target strict journey open.",
+				"retry": "Controlled invalid_code then fresh callback succeeds; live retry user-confirmed.",
+				"concurrency": "Not established as a complete current auth race matrix; FE-012/029.",
+				"offline": "No offline authentication authority; complete target recovery review open FE-028/029."
+			}
+		},
+		"contract": {
+			"recorded_scope": "Current versioned contracts, local migrations and built HTTP are recorded in later acceptance suites.",
+			"dimensions": {
+				"adverse": "Canonical HTTP errors and contract isolation recorded.",
+				"retry": "Migration reapply, supported populated upgrade and local restore recorded.",
+				"concurrency": "Transactional rollback/concurrent business commands recorded; mixed-version target acceptance open.",
+				"offline": "No offline contract guarantee; served flow-specific evidence in UI rows."
+			}
+		},
+		"events": {
+			"recorded_scope": "Current durable inbox/outbox and actual local worker regression; provider results controlled.",
+			"dimensions": {
+				"adverse": "Duplicate/out-of-order/unknown results and rollback recorded.",
+				"retry": "Leases, retry and compensation recorded; actual end-to-end target catalog delivery remains FE-014.",
+				"concurrency": "Concurrent reservation/payment cases recorded in Phase 04/05 suites.",
+				"offline": "Reconnect/replay local evidence recorded; Redis-loss/backlog operational acceptance remains FE-030."
+			}
+		},
+		"retired": {
+			"recorded_scope": "Current retired runtime/schema absence is documented; original synthetic acceptance is historical only.",
+			"dimensions": {
+				"adverse": "Route/schema retirement recorded, not public-demo acceptance.",
+				"retry": "Current complete absence/upgrade revalidation remains FE-014.",
+				"concurrency": "Not applicable to an absence assertion; no concurrent runtime mutation claimed.",
+				"offline": "No supported offline synthetic runtime; Phase 06 demo remains separate."
+			}
+		},
+		"audit": {
+			"recorded_scope": "This FE-001 baseline maps all Phase 00\u201305 requirements; owner acceptance pending.",
+			"dimensions": {
+				"adverse": "Missing mappings, paths and source drift checked structurally.",
+				"retry": "Audit checker is repeatable; later change reopens review.",
+				"concurrency": "Not applicable to static evidence review.",
+				"offline": "Not applicable to static evidence review."
+			}
+		},
+		"catalog": {
+			"recorded_scope": "Dated local Vendor/catalog/CSV/media tests and 2026-10-12 served Edge matrix; earlier personas remain historical.",
+			"dimensions": {
+				"adverse": "Pending/prohibited/stale/rejected publication and revoked media recorded.",
+				"retry": "CSV replay, query reload/recovery and projection rebuild recorded.",
+				"concurrency": "Stale revision/idempotency covered; complete current target race acceptance FE-016.",
+				"offline": "Discovery outage/recovery recorded; no offline publication authority."
+			}
+		},
+		"media": {
+			"recorded_scope": "Local quarantine, ClamAV/FFmpeg, caption/no-speech, revocation and backup lifecycle proof.",
+			"dimensions": {
+				"adverse": "EICAR/checksum/oversize/caption rejection recorded.",
+				"retry": "Local processor/backup retry and restore recorded; target copies open.",
+				"concurrency": "Local lifecycle races/guards recorded; target credential/isolation acceptance FE-015.",
+				"offline": "No offline upload/publication authority; independent media accessibility remains FE-028."
+			}
+		},
+		"goods": {
+			"recorded_scope": "Phase 02 local immutable inventory, quote/hold, paid goods and fulfillment/returns; later mixed finance and aftercare supply additional scope.",
+			"dimensions": {
+				"adverse": "Invalid selection/proof/quantity, policy boundaries and rollback recorded.",
+				"retry": "Same-key replay, expiry, corrected retry and refund recovery recorded.",
+				"concurrency": "Last-unit holds/stock/payment, claims and cancellation races recorded.",
+				"offline": "Served selection/Cart recovery recorded separately; full Vendor fulfillment UI is unproved (FE-022)."
+			}
+		},
+		"ui02": {
+			"recorded_scope": "Served Edge Product selection and safe Cart/offline recovery; later unified checkout and Customer aftercare extend it.",
+			"dimensions": {
+				"adverse": "Stock loss/read failure and unavailable recovery recorded.",
+				"retry": "Reload and payment-bridge recovery recorded.",
+				"concurrency": "UI evidence is not concurrency proof; goods database suite supplies stock races.",
+				"offline": "Safe draft/reconnect with live authoritative reserve/payment recorded; full fulfillment journeys remain FE-022."
+			}
+		},
+		"booking": {
+			"recorded_scope": "Local scheduling/allocation, purchased policy, amendments/substitution and attendance; later mixed ledger/aftercare extends controlled economics.",
+			"dimensions": {
+				"adverse": "DST/cutoffs/invalid consent/authority and original-preserving failures recorded.",
+				"retry": "Hold release/expiry, delta/refund and substitution replay recorded.",
+				"concurrency": "Staff exclusion/holds, replacement rollback and contest races recorded.",
+				"offline": "Served selection/slot loss/offline recovery recorded separately; complete served lifecycle needs FE-023."
+			}
+		},
+		"meeting": {
+			"recorded_scope": "Local controlled assigned-Staff meeting provider/worker proof; real Meet REST and deployed DemoMeet unaccepted.",
+			"dimensions": {
+				"adverse": "Provision/replacement/cutoff/withdrawal failures recorded.",
+				"retry": "Lease/retry/stale results and compensation recorded.",
+				"concurrency": "Local stale result/protected replacement interleavings recorded; real provider semantics open FE-017.",
+				"offline": "Join authority remains live; offline/real-provider journey not accepted."
+			}
+		},
+		"ui03": {
+			"recorded_scope": "Fresh local Edge Service selection, timezone, read/slot loss and intent Cart evidence; C11/C05 aftercare adds Booking help/cancel.",
+			"dimensions": {
+				"adverse": "Read loss and lost slot preserve safe selection.",
+				"retry": "Intent edit/remove/reload recorded.",
+				"concurrency": "UI does not prove capacity races; allocation suite supplies exclusion proof.",
+				"offline": "Selection offline/reconnect recorded; complete served lifecycle remains FE-023."
+			}
+		},
+		"finance": {
+			"recorded_scope": "Phase 04 mixed Cart/hold/Purchase, source-bound immutable ledger/promotions, controlled compensation and weekly payout; Phase 05 adds case operations.",
+			"dimensions": {
+				"adverse": "Sixth intent, funding mismatch, imbalance, stale/unauthorized decisions denied in recorded scope.",
+				"retry": "Verified inbox/replay, unknown/late compensation and stable transfer retries recorded.",
+				"concurrency": "Stock/Staff/budget atomic contention, refund/payout scope races recorded.",
+				"offline": "Served Cart/payment recovery recorded separately; target financial provider acceptance remains FE-018\u2013021."
+			}
+		},
+		"ui04": {
+			"recorded_scope": "Fresh desktop/mobile Edge Cart merge/repricing, expiry/unavailable/unknown/late-refunded outcomes and original receipt.",
+			"dimensions": {
+				"adverse": "Unavailable selection, expired hold, verified-adult fixture gate and late refund recorded.",
+				"retry": "Lost hold response/same-key/reload and authoritative unknown recovery recorded.",
+				"concurrency": "UI is not atomicity proof; mixed hold/payment suites supply it.",
+				"offline": "Offline/unknown payment recovery recorded; normal DEC-190 account enforcement and target Payment Element remain open."
+			}
+		},
+		"cases": {
+			"recorded_scope": "Phase 05 exact-component intake, original policy, private evidence, recent-MFA distinct Finance outcomes, Trust restrictions and appeals.",
+			"dimensions": {
+				"adverse": "Cross-owner/stale/evidence/decision denial and original funding preserved.",
+				"retry": "Case/refund replay, immutable history and checked independent review recorded.",
+				"concurrency": "Refund/claim/restriction/earning freeze and current authority races recorded.",
+				"offline": "Customer aftercare lost response/reload/offline recovery recorded; complete operational UI/channel coverage remains FE-025."
+			}
+		},
+		"engagement": {
+			"recorded_scope": "Phase 05 genuine completed-component reviews, private Staff feedback, scoped saved/follow/inquiry, explicit personalization consent and controlled notifications.",
+			"dimensions": {
+				"adverse": "Ineligible/duplicate review, foreign scope, suppression and opt-out recorded.",
+				"retry": "Moderation/appeal/content and notification sink retry recorded.",
+				"concurrency": "Local entitlement/current consent races covered only as cited; complete channel behavior open FE-027.",
+				"offline": "Served consent/review/reload/offline recovery recorded; no inferred delivery/read."
+			}
+		},
+		"rights": {
+			"recorded_scope": "C08 owned recent-auth requests/downloads, allowlisted export, preservation holds and internal disposable pseudonymization; full rights acceptance missing.",
+			"dimensions": {
+				"adverse": "Ownership/recent-auth and governing_policy_not_adopted denial recorded.",
+				"retry": "Request conflicts/download expiry/worker retry recorded within allowlist.",
+				"concurrency": "Local holds/requests guards recorded; approved field/store-specific disposal races unproved.",
+				"offline": "No offline export/delete authority; full propagation/restore completeness remains FE-004\u2013009."
+			}
+		},
+		"ui05": {
+			"recorded_scope": "C10/C11 served desktop/mobile genuine review/consent, exact aftercare, Booking help/cancel, fractional receipt/refund and recovery.",
+			"dimensions": {
+				"adverse": "Invalid return/cross-owner/label recovery recorded.",
+				"retry": "Lost response/same-key, reopen/reload and unaffected components recorded.",
+				"concurrency": "UI does not prove operational races; Phase 05 database suites provide scoped proof.",
+				"offline": "Offline/reload recovery recorded; independent accessibility and broader action parity remain FE-025/028."
+			}
+		},
+		"quality": {
+			"recorded_scope": "Partial local self-review/isolated regression exists; formal shared acceptance is open.",
+			"dimensions": {
+				"adverse": "Only feature-specific adverse checks exist; independent scope not accepted.",
+				"retry": "Only feature-specific retries exist; complete operational drill not accepted.",
+				"concurrency": "No complete target load/failure/recovery proof.",
+				"offline": "Only feature-specific served offline proof exists; cross-flow independent acceptance open."
+			}
+		}
+	},
+	"sources": [
+		{
+			"path": "docs/data/LOCAL-DATA-RIGHTS-WORKFLOW.md",
+			"sha256": "320ee66f797cc6c7d8c42963b091167e9290bdefe17dd2660649b0b738823dfd"
+		},
+		{
+			"path": "docs/data/MEDIA-BACKUP-LIFECYCLE.md",
+			"sha256": "bd7eafa3560a645cb329c77101262abca6749d88c24b2e03e945503d0a9c1366"
+		},
+		{
+			"path": "docs/domain/CROSS-CONTEXT-INVARIANTS.md",
+			"sha256": "2cb5445c187526e241509711da6183961ebbf4e43ec5ea3ffe733cf02669fea5"
+		},
+		{
+			"path": "docs/domain/POLICY-CATALOG-AND-SNAPSHOTS.md",
+			"sha256": "5852de37e680dc87ac1166deeaaa0d3a5fbbe3eb09388ea80ccaba5ed3b5cdd2"
+		},
+		{
+			"path": "docs/interfaces/API-CAPABILITY-CATALOG.md",
+			"sha256": "7b6232b39665470e80383a91609d4633ab85ef41957c54d9950553d8251da197"
+		},
+		{
+			"path": "docs/interfaces/EVENT-CATALOG.md",
+			"sha256": "3c8ccb99d895a32498bbe5b7f0b784ac6252c0c49cd71e85f4a79bbaec065e96"
+		},
+		{
+			"path": "docs/quality/PHASE-00-LOCAL-ACCEPTANCE-EVIDENCE.md",
+			"sha256": "68d0dfa4e35bc45451adabe00d8738cf45d0fee69470316b7592b4e51a812ef7"
+		},
+		{
+			"path": "docs/quality/PHASE-01-ACCEPTANCE-EVIDENCE.md",
+			"sha256": "74714bfef565174e1b1d747c4393ceda058e80ae6c8c264546ac24a8c85981ee"
+		},
+		{
+			"path": "docs/quality/PHASE-02-LOCAL-ACCEPTANCE-EVIDENCE.md",
+			"sha256": "160f779a596703bc0f12a81497250ebe7c065e4cab1b139a94a3667a83559c17"
+		},
+		{
+			"path": "docs/quality/PHASE-ACCEPTANCE-CATALOG.md",
+			"sha256": "adfd3e5177edc13947e887b3e4fd1b24d0f60c73586005bba9231fcfe0e75e8b"
+		},
+		{
+			"path": "docs/quality/evidence/phase-02-c12-2026-10-12/verification.json",
+			"sha256": "9cd9446a673f4c9a6c6ab6c497e388765f1bf464d9ab338b8c2f0c92bb59a8a1"
+		},
+		{
+			"path": "docs/quality/evidence/phase-03-c11-2026-10-12/acceptance-audit.md",
+			"sha256": "ee4e15d96912bba1bfa039c06a42547507038a8e3bd3f9aba3cab384abc0a2e9"
+		},
+		{
+			"path": "docs/quality/evidence/phase-03-c11-2026-10-12/verification.json",
+			"sha256": "d7db54f233b1589ef0ef5268c237e7e2365a71b1e02740704871616483688e6d"
+		},
+		{
+			"path": "docs/quality/evidence/phase-04-c08-2026-10-13/verification.json",
+			"sha256": "0f912418b5bb59748c4f72add8fe8de90f4805f70b7aa2acafebae001e310397"
+		},
+		{
+			"path": "docs/quality/evidence/phase-04-c10-2026-10-13/acceptance-audit.md",
+			"sha256": "1fb753d85973f7a3dd11c054aebbd3ba9199deb3aa4bc522922e10b2c56e1295"
+		},
+		{
+			"path": "docs/quality/evidence/phase-04-c10-2026-10-13/verification.json",
+			"sha256": "a6fa865688e353dd707f1ffbf4bf94a85da3cd1486a9b36433f3813a4bc80e40"
+		},
+		{
+			"path": "docs/quality/evidence/phase-05-c08-2026-10-14/verification.json",
+			"sha256": "2f4a40174fbee13d4bdf0a47b110d4ac311709c26cdfede70c1c9046ab286694"
+		},
+		{
+			"path": "docs/quality/evidence/phase-05-c09-2026-10-14/verification.json",
+			"sha256": "5c6a25b31d8598df6419553a8891db0891af0d185f5a799739e51bf8a5d42942"
+		},
+		{
+			"path": "docs/quality/evidence/phase-05-c10-2026-10-14/verification.json",
+			"sha256": "b46f9b76674c0969ed50901f7a9fdb45c86b5ebeb8eec6670f7af1d5bead7087"
+		},
+		{
+			"path": "docs/quality/evidence/phase-05-c11-2026-10-14/acceptance-audit.md",
+			"sha256": "726ede6c5a50b1a0384b79aaed45caf977f406693f51fdb953cf0679d94235de"
+		},
+		{
+			"path": "docs/quality/evidence/phase-05-c11-2026-10-14/verification.json",
+			"sha256": "104926118afaf8700dc38c12eb73585bc69e9324b5c9923570676d7f373ec101"
+		},
+		{
+			"path": "docs/requirements/CROSS-PHASE-NONFUNCTIONAL-REQUIREMENTS.md",
+			"sha256": "e906ff55a363c04d1b4c54f9d5ca5fffa6e129e15d90f988d4e81e44044e7059"
+		},
+		{
+			"path": "docs/requirements/PHASE-00-PLATFORM-FOUNDATION.md",
+			"sha256": "e5fb1a04b35df4e8e16ced19a2c174089955717f5d702f05df4a3de894ca1de8"
+		},
+		{
+			"path": "docs/requirements/PHASE-01-VENDOR-SUPPLY-AND-DISCOVERY.md",
+			"sha256": "a0f255a8e5d043aabe515601b78701089360f6804036451b3b1ba9ff0fb3e3a1"
+		},
+		{
+			"path": "docs/requirements/PHASE-02-GOODS-COMMERCE.md",
+			"sha256": "7071c467f99363a9ce947ef32848390d5f882fa3098fb03ea545468dfe710d73"
+		},
+		{
+			"path": "docs/requirements/PHASE-03-SERVICES-AND-BOOKINGS.md",
+			"sha256": "dda5fffc358994dd26ee3d8825d638d72b568a46ab8cd47238591d5c885f5829"
+		},
+		{
+			"path": "docs/requirements/PHASE-04-UNIFIED-COMMERCE-AND-FINANCE.md",
+			"sha256": "4a1faddc7e804f20f0aa96a23d73f75fda1e1e52d5d67a54073277587c00e0d3"
+		},
+		{
+			"path": "docs/requirements/PHASE-05-TRUST-OPERATIONS-AND-ENGAGEMENT.md",
+			"sha256": "bf65be72fb2d54f0b793e5428670cf8c5d49a0767a3adf18caa87511eb694c54"
+		},
+		{
+			"path": "docs/state-machines/STATE-MACHINE-INDEX.md",
+			"sha256": "4c20ba31c3f0a00e8c3b8ccd7fc80806a021369f2b82d4cb8610d50d331bca9a"
+		}
+	]
+}

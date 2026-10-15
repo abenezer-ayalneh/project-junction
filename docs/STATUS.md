@@ -10,7 +10,7 @@ The Phase 01 Vendor supply/discovery API and PostgreSQL slice has integration an
 
 ## Remaining formal exit validation
 
-**Tracker prepared — 2026-10-14:** [Phase 00–05 remaining formal exit evidence](./quality/PHASE-00-05-REMAINING-FORMAL-EXIT-EVIDENCE.md) consolidates 40 required validation/decision tasks and three conditional provider-scope items. No task has started and no formal gate is closed by this inventory. **First validation task: `FE-001`**, a current requirement/scenario/evidence coverage audit. Execute exactly one task per request and validate it before advancing; preserve blocked dependencies. All development/testing remains local. Future target acceptance requires an explicit staging request; the environment recommendation is not authorization. `P06-C01` remains blocked under its existing entry audit.
+**FE-001 awaiting owner review — 2026-10-15:** The [Phase 00–05 formal-exit tracker](./quality/PHASE-00-05-REMAINING-FORMAL-EXIT-EVIDENCE.md) has a locally checked [coverage baseline v1](./quality/evidence/formal-exit/fe-001-2026-10-15/README.md): 58 requirements, 34 associated scenarios, normative mappings and dated local evidence with remaining gaps. Later Phase 04 ledger/earnings and Phase 05 aftercare/operations reconcile earlier dependency notes without accepting external providers, complete privacy/disposal, independent reviews or target recovery. **0/40 tasks validated; FE-001 remains active pending owner acceptance.** C-01–03 remain pending owner scope decisions; no task was waived or added. Resume FE-001 review before FE-002. All work was local; no runtime/provider acceptance or staging work occurred. `P06-C01` remains blocked; all formal phase/public-release gates remain open.
 
 ## Active implementation chunk
 

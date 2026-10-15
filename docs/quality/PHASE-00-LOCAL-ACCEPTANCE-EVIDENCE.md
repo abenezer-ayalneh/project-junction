@@ -86,3 +86,7 @@ The user completed the local browser consent flow with a verified email/password
 Read-only local database audit on 2026-10-05, before the latest browser retry, found one Better Auth identity with both credential and Google provider accounts, six credential-only identities, and one Google-only identity. The linked identity had no matching Junction `User`, active Vendor membership, or reviewer grant. A second aggregate after the successful retry found the three existing Junction Users aligned with credential-only identities, with two active Vendor memberships and no active reviewer grants; the Google-linked identity still had no matching Junction User or memberships. This shows no Junction role was created for that linked identity, but it does not prove preservation of a pre-existing membership. The browser success is user-reported; no account-specific before/after permission comparison was made.
 
 The staged MFA and Didit code and regression coverage remain preserved. Local acceptance must never be represented as public-release or provider acceptance.
+
+## Formal exit coverage reconciliation — 2026-10-15
+
+[FE-001 coverage baseline v1](./evidence/formal-exit/fe-001-2026-10-15/README.md) maps this phase's requirements and dated evidence to current scenario/control associations and remaining formal tasks. Later local finance/aftercare dependencies are reconciled there; earlier records above retain their historical scope. Owner review is pending. This documentation audit adds no runtime acceptance and closes no formal gate.

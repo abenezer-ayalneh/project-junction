@@ -245,3 +245,10 @@ This is the authoritative inventory. `Owner` means normative owner, not a person
 ## Legacy working papers (non-normative)
 
 The following documents were normalization working papers produced during this documentation pass. They are retained for history but have **no normative force**; consult the uppercase-file suite above. `docs/architecture/data-ownership-and-persistence.md`; `docs/contexts/context-map.md`; `docs/contexts/cross-context-contracts.md`; `docs/contexts/glossary.md`; `docs/contexts/invariants.md`; `docs/domain/catalog-discovery-storefronts.md`; `docs/domain/checkout-orders.md`; `docs/domain/identity-vendors.md`; `docs/domain/inventory-locations-fulfillment.md`; `docs/domain/messaging-notifications-moderation.md`; `docs/domain/payments-ledger-payouts.md`; `docs/domain/pricing-promotions-receipts.md`; `docs/domain/privacy-data-lifecycle.md`; `docs/domain/returns-disputes-support-reviews.md`; `docs/domain/services-bookings.md`; `docs/product/portfolio-demo.md`; `docs/product/production-description.md`; `docs/product/project-charter.md`; `docs/product/release-roadmap.md`; `docs/requirements/journeys-acceptance.md`; `docs/requirements/multiphase-requirements.md`; `docs/requirements/non-functional-requirements.md`; `docs/requirements/personas-permissions.md`; and `docs/requirements/scope-exclusions.md`.
+
+## Formal exit audit artifacts
+
+| Document                                                                 | Status   | Scope                                                 | Owner   | Deps                         |
+| ------------------------------------------------------------------------ | -------- | ----------------------------------------------------- | ------- | ---------------------------- |
+| `docs/quality/evidence/formal-exit/fe-001-2026-10-15/README.md`          | Evidence | FE-001 local audit v1; awaiting owner review          | quality | Phase 00–05 evidence/catalog |
+| `docs/quality/evidence/formal-exit/fe-001-2026-10-15/coverage-matrix.md` | Evidence | 58 requirements, 34 associated scenarios; formal gaps | quality | FE-001 JSON source hashes    |

@@ -160,3 +160,7 @@ Local verification:
 The final uninterrupted run passes 365 PostgreSQL cases across 24 isolated suites, built HTTP/actual worker and fresh Edge desktop/mobile plus unavailable-stock/expired-hold/late-refund boundaries. Five-project Nx lint/typecheck/unit checks pass (123 tests, one unrelated worker skip), web build and 50-migration compatibility/populated upgrade/restore pass. Initial timeout diagnostic history is retained; final full verification passes the previously timed-out case. Actual local schema has no Finance or mixed commerce seeded. [Verification](./evidence/phase-04-c10-2026-10-13/verification.json).
 
 No local Phase 04 chunk remains. Local simulation does not accept target Stripe sandbox/Connect/transfer fetching, formal Phase 02–03 entry/exit, real Meet, independent accessibility, governing retention, target storage/recovery or public release. All development/testing is local; no live funds, remote deployment or Phase 05 work.
+
+## Formal exit coverage reconciliation — 2026-10-15
+
+[FE-001 coverage baseline v1](./evidence/formal-exit/fe-001-2026-10-15/README.md) maps this phase's requirements and dated evidence to current scenario/control associations and remaining formal tasks. Later local finance/aftercare dependencies are reconciled there; earlier records above retain their historical scope. Owner review is pending. This documentation audit adds no runtime acceptance and closes no formal gate.

@@ -49,3 +49,7 @@ The marketplace additions have these chains; all acceptance evidence remains fut
 `REQ-P00-IAM/API/DATA/EVT/DEMO-*` → `TST-P00-001`–`005` → `EVD-REQ-P00-20260921`: [requirement-level evidence and remaining gaps](../quality/PHASE-00-DURABILITY-EVIDENCE.md). This is partial local evidence, not blanket acceptance of the grouped chains above.
 
 `REQ-P00-IAM-001` / `REQ-P00-NFR-002` → `TST-P00-001` and implemented `TST-SEC-012` paths → [resource-ID boundary inventory](../security/PHASE-00-RESOURCE-ID-INVENTORY.md) and the 2026-09-23 [PostgreSQL/runtime evidence](../quality/PHASE-00-DURABILITY-EVIDENCE.md). The proof covers real foreign IDs, current membership/role and restricted Vendor state, HTTP denials, and Socket.IO room isolation; signed-media URL reuse, deleted Vendor/Listing/Location behavior, future Location-scoped mutations, and user-addressable job replay remain unimplemented or unproved.
+
+## Current evidence reconciliation — 2026-10-15
+
+The grouped specification chains and historical implementation notes above are not current acceptance decisions. [FE-001 coverage baseline v1](../quality/evidence/formal-exit/fe-001-2026-10-15/README.md) provides requirement-level wording/scenario/control/evidence mappings across Phases 00–05, reconciles later local finance and aftercare proof, and retains missing formal evidence explicitly. Owner acceptance is pending; no formal gate is closed.

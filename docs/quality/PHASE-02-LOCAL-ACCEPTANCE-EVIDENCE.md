@@ -51,3 +51,7 @@ pnpm contracts:check
 ```
 
 The full target requires the local `MEDIA_S3_ENDPOINT`, region and fixture credentials. `FOUNDATION_BROWSER_GOODS=1`, a local `PLAYWRIGHT_MODULE_PATH`, `GOODS_BROWSER_EVIDENCE_DIR`, and `FOUNDATION_TEST_NAME='records scoped inventory'` enable the served Edge journey with isolated API fixtures; build the web target first and keep port 3000 free. Fixture accounts, schemas and browser processes are cleaned up. No package store is committed.
+
+## Formal exit coverage reconciliation — 2026-10-15
+
+[FE-001 coverage baseline v1](./evidence/formal-exit/fe-001-2026-10-15/README.md) maps this phase's requirements and dated evidence to current scenario/control associations and remaining formal tasks. Later local finance/aftercare dependencies are reconciled there; earlier records above retain their historical scope. Owner review is pending. This documentation audit adds no runtime acceptance and closes no formal gate.

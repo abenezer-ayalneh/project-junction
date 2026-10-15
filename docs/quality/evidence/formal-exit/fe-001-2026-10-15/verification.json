@@ -1,0 +1,72 @@
+{
+	"evidence_id": "EVD-REQ-FE001-20261015",
+	"date": "2026-10-15",
+	"source_commit": "055cdfd780bba58ef21f4966740129051345f384",
+	"environment": "Local static evidence review on user machine; no runtime/provider/remote acceptance executed",
+	"operator": "Codex",
+	"status": "Technical checks passed; awaiting owner review",
+	"owner_acceptance": null,
+	"counts": {
+		"requirements": 58,
+		"associated_scenarios": 34,
+		"source_hashes": 29,
+		"artifact_links": 295,
+		"required_tasks_validated": 0,
+		"required_tasks_total": 40
+	},
+	"checks": [
+		{
+			"command": "node docs/quality/evidence/formal-exit/fe-001-2026-10-15/check-audit.mjs",
+			"exit_code": 0,
+			"output": "FE-001 audit passed: 58 requirements, 34 associated scenarios, 29 source hashes, 295 artifact links; owner review pending."
+		},
+		{
+			"command": "pnpm docs:check",
+			"exit_code": 0,
+			"output": "> project-junction@0.0.0 docs:check /Users/abeni/Documents/projects/misc/project-junction\n> node tools/docs-check.mjs\n\nPhase 00 documentation audit passed: 16 requirement mappings, 5 acceptance scenarios, 189 manifest documents, and 127 target-status labels."
+		},
+		{
+			"command": "pnpm contracts:check",
+			"exit_code": 0,
+			"output": "> project-junction@0.0.0 contracts:check /Users/abeni/Documents/projects/misc/project-junction\n> node tools/contracts-check.mjs\n\nPublic contract isolation check passed."
+		},
+		{
+			"command": "pnpm exec eslint docs/quality/evidence/formal-exit/fe-001-2026-10-15/check-audit.mjs",
+			"exit_code": 0,
+			"output": ""
+		},
+		{
+			"command": "git diff --check",
+			"exit_code": 0,
+			"output": ""
+		}
+	],
+	"formatting": "Final pnpm exec prettier --check on all changed documents and the evidence directory passed.",
+	"issues_corrected": [
+		"Initial matrix extraction omitted non-bulleted UX definitions; extractor corrected before completeness check.",
+		"Copied source-relative links rebased for the generated matrix; all 295 artifact links now resolve.",
+		"Checker import ordering and generated matrix formatting corrected."
+	],
+	"runtime_tests": "Not rerun: documentation-only audit; dated runtime records cited without new acceptance claims.",
+	"fixtures": "None created; no cleanup required.",
+	"scope_decisions": "C-01/C-02/C-03 pending owner decisions; no waiver/promotion; denominator unchanged.",
+	"next": "Resume FE-001 owner review; do not advance.",
+	"artifacts": [
+		{
+			"path": "docs/quality/evidence/formal-exit/fe-001-2026-10-15/README.md",
+			"sha256": "6edb5a888295fe715a419186c554e81b533d0fcbeae20dabc18d9186894e1aca"
+		},
+		{
+			"path": "docs/quality/evidence/formal-exit/fe-001-2026-10-15/coverage-matrix.md",
+			"sha256": "39d98c941247f93950e2f22a6639681dfaa9c087fd29f7ee9a74a5fc37c12b84"
+		},
+		{
+			"path": "docs/quality/evidence/formal-exit/fe-001-2026-10-15/coverage-matrix.json",
+			"sha256": "9fbb957b849318a361ccfbfd558a6ee1599dbf9678071afd491fa09faa0146f8"
+		},
+		{
+			"path": "docs/quality/evidence/formal-exit/fe-001-2026-10-15/check-audit.mjs",
+			"sha256": "fed6d182a6c36a889c095818b7b99449594cef716b5c4c21d1d456ee4f674283"
+		}
+	]
+}
