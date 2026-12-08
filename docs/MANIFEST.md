@@ -10,7 +10,7 @@ This is the authoritative inventory. `Owner` means normative owner, not a person
 | Document                                                  | Status     | Purpose                                | Owner               | Deps                            |
 | --------------------------------------------------------- | ---------- | -------------------------------------- | ------------------- | ------------------------------- |
 | `README.md`                                               | Baseline   | entry, boundary, navigation            | repository entry    | Manifest, Status                |
-| `CONTEXT-MAP.md`                                          | Baseline   | bounded-context map                    | context map         | eight glossaries                |
+| `GLOSSARY-MAP.md`                                         | Baseline   | bounded-context map                    | context map         | eight glossaries                |
 | `docs/INDEX.md`                                           | Baseline   | reader navigation                      | index               | Manifest                        |
 | `docs/STATUS.md`                                          | Baseline   | current-vs-target claim rules          | governance          | Decision Register               |
 | `docs/MANIFEST.md`                                        | Baseline   | complete inventory                     | governance          | all documents                   |
@@ -60,16 +60,16 @@ This is the authoritative inventory. `Owner` means normative owner, not a person
 
 ## Context glossaries
 
-| Document                                                   | Status  | Purpose                           | Owner            | Deps                    |
-| ---------------------------------------------------------- | ------- | --------------------------------- | ---------------- | ----------------------- |
-| `docs/contexts/identity-access-and-vendors/CONTEXT.md`     | S/NE/NV | canonical identity/Vendor terms   | context glossary | roles                   |
-| `docs/contexts/catalog-inventory-and-locations/CONTEXT.md` | S/NE/NV | canonical catalog/location terms  | context glossary | catalog/location domain |
-| `docs/contexts/scheduling-and-booking/CONTEXT.md`          | S/NE/NV | canonical scheduling terms        | context glossary | Booking domain          |
-| `docs/contexts/cart-and-checkout/CONTEXT.md`               | S/NE/NV | canonical Cart/Checkout terms     | context glossary | Checkout domain         |
-| `docs/contexts/ordering-and-fulfillment/CONTEXT.md`        | S/NE/NV | canonical Order/fulfillment terms | context glossary | fulfillment domain      |
-| `docs/contexts/payments-ledger-and-payout/CONTEXT.md`      | S/NE/NV | canonical finance terms           | context glossary | ledger domain           |
-| `docs/contexts/trust-support-and-moderation/CONTEXT.md`    | S/NE/NV | canonical case/trust terms        | context glossary | trust domain            |
-| `docs/contexts/discovery-engagement-and-demo/CONTEXT.md`   | S/NE/NV | canonical projection/demo terms   | context glossary | engagement/demo         |
+| Document                                                    | Status  | Purpose                           | Owner            | Deps                    |
+| ----------------------------------------------------------- | ------- | --------------------------------- | ---------------- | ----------------------- |
+| `docs/contexts/identity-access-and-vendors/GLOSSARY.md`     | S/NE/NV | canonical identity/Vendor terms   | context glossary | roles                   |
+| `docs/contexts/catalog-inventory-and-locations/GLOSSARY.md` | S/NE/NV | canonical catalog/location terms  | context glossary | catalog/location domain |
+| `docs/contexts/scheduling-and-booking/GLOSSARY.md`          | S/NE/NV | canonical scheduling terms        | context glossary | Booking domain          |
+| `docs/contexts/cart-and-checkout/GLOSSARY.md`               | S/NE/NV | canonical Cart/Checkout terms     | context glossary | Checkout domain         |
+| `docs/contexts/ordering-and-fulfillment/GLOSSARY.md`        | S/NE/NV | canonical Order/fulfillment terms | context glossary | fulfillment domain      |
+| `docs/contexts/payments-ledger-and-payout/GLOSSARY.md`      | S/NE/NV | canonical finance terms           | context glossary | ledger domain           |
+| `docs/contexts/trust-support-and-moderation/GLOSSARY.md`    | S/NE/NV | canonical case/trust terms        | context glossary | trust domain            |
+| `docs/contexts/discovery-engagement-and-demo/GLOSSARY.md`   | S/NE/NV | canonical projection/demo terms   | context glossary | engagement/demo         |
 
 ## Domain and policy
 

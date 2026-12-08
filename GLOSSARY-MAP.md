@@ -1,17 +1,17 @@
-# Project Junction Context Map
+# Project Junction Glossary Map
 
 Project Junction is a multi-context marketplace. This map points to the glossary for each context and records the intentional boundaries between them. The glossaries define language only; behavior belongs in the linked domain and requirements documents.
 
 ## Contexts
 
-- [Identity, Access, and Vendors](./docs/contexts/identity-access-and-vendors/CONTEXT.md) — User identities, Vendor membership, verification, roles, and access grants.
-- [Catalog, Inventory, and Locations](./docs/contexts/catalog-inventory-and-locations/CONTEXT.md) — Vendor-owned offerings, variants, stock, Locations, and discovery inputs.
-- [Scheduling and Booking](./docs/contexts/scheduling-and-booking/CONTEXT.md) — Service options, Staff availability, appointment allocation, and attendance.
-- [Cart and Checkout](./docs/contexts/cart-and-checkout/CONTEXT.md) — Customer intent, pricing snapshots, atomic holds, and Purchase creation.
-- [Ordering and Fulfillment](./docs/contexts/ordering-and-fulfillment/CONTEXT.md) — Vendor Orders, pickup, delivery, and handoff evidence.
-- [Payments, Ledger, and Payout](./docs/contexts/payments-ledger-and-payout/CONTEXT.md) — Provider-facing payment events, immutable accounting, earnings, and payout batches.
-- [Trust, Support, and Moderation](./docs/contexts/trust-support-and-moderation/CONTEXT.md) — Returns, disputes, reviews, Support Cases, evidence, and enforcement.
-- [Discovery, Engagement, and Demo](./docs/contexts/discovery-engagement-and-demo/CONTEXT.md) — Search projections, notifications, follows, analytics, public demo workspaces, and synthetic personas.
+- [Identity, Access, and Vendors](./docs/contexts/identity-access-and-vendors/GLOSSARY.md) — User identities, Vendor membership, verification, roles, and access grants.
+- [Catalog, Inventory, and Locations](./docs/contexts/catalog-inventory-and-locations/GLOSSARY.md) — Vendor-owned offerings, variants, stock, Locations, and discovery inputs.
+- [Scheduling and Booking](./docs/contexts/scheduling-and-booking/GLOSSARY.md) — Service options, Staff availability, appointment allocation, and attendance.
+- [Cart and Checkout](./docs/contexts/cart-and-checkout/GLOSSARY.md) — Customer intent, pricing snapshots, atomic holds, and Purchase creation.
+- [Ordering and Fulfillment](./docs/contexts/ordering-and-fulfillment/GLOSSARY.md) — Vendor Orders, pickup, delivery, and handoff evidence.
+- [Payments, Ledger, and Payout](./docs/contexts/payments-ledger-and-payout/GLOSSARY.md) — Provider-facing payment events, immutable accounting, earnings, and payout batches.
+- [Trust, Support, and Moderation](./docs/contexts/trust-support-and-moderation/GLOSSARY.md) — Returns, disputes, reviews, Support Cases, evidence, and enforcement.
+- [Discovery, Engagement, and Demo](./docs/contexts/discovery-engagement-and-demo/GLOSSARY.md) — Search projections, notifications, follows, analytics, public demo workspaces, and synthetic personas.
 
 ## Relationships
 

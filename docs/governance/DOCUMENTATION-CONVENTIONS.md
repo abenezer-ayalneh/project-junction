@@ -4,7 +4,7 @@
 
 Each decision has one normative home. Other documents link to that home instead of restating the rule. This prevents policy, requirements, and architecture from drifting apart.
 
-The current normative library is exactly the required suite listed in `docs/MANIFEST.md` (plus the root `README.md` and `CONTEXT-MAP.md`). Earlier lowercase working papers created while the conversation was being normalized are retained as non-normative historical drafts only. They are not an authority, may contain superseded wording, and must not be used to infer a decision or requirement. The manifest’s `legacy working papers` section names them explicitly.
+The current normative library is exactly the required suite listed in `docs/MANIFEST.md` (plus the root `README.md` and `GLOSSARY-MAP.md`). Earlier lowercase working papers created while the conversation was being normalized are retained as non-normative historical drafts only. They are not an authority, may contain superseded wording, and must not be used to infer a decision or requirement. The manifest’s `legacy working papers` section names them explicitly.
 
 ## Status metadata
 

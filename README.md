@@ -43,7 +43,7 @@ The earlier merchant-owned social-checkout concept remains parked, is not Projec
 ## Documentation conventions
 
 - Markdown in this repository is the target source of truth.
-- `CONTEXT.md` files define domain language only.
+- `GLOSSARY.md` files define domain language only.
 - Requirements, policies, APIs, state machines, and operations have separate authoritative owners.
 - Decision provenance is tracked in the governance documents; assistant-derived defaults are never represented as User-confirmed choices.
 - The planned future package namespace is `@junction/*`; current local packages use `contracts` and `platform-core`.
